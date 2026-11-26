@@ -1,0 +1,11 @@
+prose      c1  aggregate    66.0 tok/s  per-stream   66.5  ttft 0.185 s  failed 0
+prose      c8  aggregate   205.3 tok/s  per-stream   28.5  ttft 0.395 s  failed 0
+prose      c24 aggregate   375.6 tok/s  per-stream   17.5  ttft 1.134 s  failed 0
+code       c1  aggregate    74.3 tok/s  per-stream   79.3  ttft 0.189 s  failed 0
+code       c8  aggregate   207.7 tok/s  per-stream   29.4  ttft 0.405 s  failed 0
+code       c24 aggregate   408.5 tok/s  per-stream   18.9  ttft 0.562 s  failed 0
+wrote $BENCH_ROOT/results/knapcio-boxB/decode.json
+| prompt type | c1 | c8 | c24 |
+|---|---:|---:|---:|
+| prose | 66.5 | 205.3 (28.5) | 375.6 (17.5) |
+| code | 79.3 | 207.7 (29.4) | 408.5 (18.9) |

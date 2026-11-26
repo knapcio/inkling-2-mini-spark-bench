@@ -1,0 +1,11 @@
+prose      c1  aggregate    43.2 tok/s  per-stream   44.9  ttft 0.143 s  failed 0
+prose      c8  aggregate   129.8 tok/s  per-stream   17.6  ttft 0.355 s  failed 0
+prose      c24 aggregate   274.8 tok/s  per-stream   12.6  ttft 0.998 s  failed 0
+code       c1  aggregate    58.1 tok/s  per-stream   59.0  ttft 0.178 s  failed 0
+code       c8  aggregate   158.0 tok/s  per-stream   22.1  ttft 0.397 s  failed 0
+code       c24 aggregate   305.7 tok/s  per-stream   14.5  ttft 1.543 s  failed 0
+wrote $BENCH_ROOT/results/alssndr0-boxB/decode.json
+| prompt type | c1 | c8 | c24 |
+|---|---:|---:|---:|
+| prose | 44.9 | 129.8 (17.6) | 274.8 (12.6) |
+| code | 59.0 | 158.0 (22.1) | 305.7 (14.5) |

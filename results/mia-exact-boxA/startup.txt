@@ -1,0 +1,8 @@
+recipe mia-exact label mia-exact-boxA host box-A start 2026-11-26T15:05:24+01:00
+pre MemAvailable 117 GiB
+0 %, 208 MHz, 3003 MHz, 50
+ready_s 63
+MemAvailable:   21490904 kB
+image sha256:207c5c300bac642ffc09da356bceddc5a390c332651c8e4a3bc176f6863f1d9a tensorfold-inkling2:c4-dc2ca8a
+end 2026-11-26T16:21:31+01:00 post-containers: [none of this recipe] MemAvailable 117.2 GiB
+DONE

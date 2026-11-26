@@ -1,0 +1,3 @@
+[inkqc sxuff-boxB seed 1] 286/295 {'gsm8k': [197, 200], 'qeval': [69, 75], 'lc': [20, 20]} in 690.5 s; length 4, failed 0
+[inkqc sxuff-boxB seed 2] 286/295 {'gsm8k': [198, 200], 'qeval': [68, 75], 'lc': [20, 20]} in 558.1 s; length 5, failed 0
+[inkqc sxuff-boxB seed 3] 288/295 {'gsm8k': [197, 200], 'qeval': [71, 75], 'lc': [20, 20]} in 529.2 s; length 3, failed 0

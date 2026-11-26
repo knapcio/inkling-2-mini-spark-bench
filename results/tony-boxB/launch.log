@@ -1,0 +1,16 @@
+stock files from vllm/vllm-openai:inkling-2-mini:
+stock/dflash2_speculator.py: OK
+stock/eagle3_utils.py: OK
+stock/qwen3_dflash.py: OK
+stock/qwen3_dflash2.py: OK
+patched files:
+dflash2_speculator.py: OK
+eagle3_utils.py: OK
+qwen3_dflash.py: OK
+qwen3_dflash2.py: OK
+ready: $BENCH_ROOT/src/tony/dflash2
++ docker run -d --name inkling2mini --gpus all --ipc=host --restart no -p 127.0.0.1:18120:8000 -v $HOME/models/Inkling-2-Mini:/models/Inkling-2-Mini:ro -v $HOME/models/Inkling-2-Mini-DFlash2:/models/dflash2:ro -v $BENCH_ROOT/src/tony/dflash2/qwen3_dflash.py:/usr/local/lib/python3.14/dist-packages/vllm/model_executor/models/qwen3_dflash.py:ro -v $BENCH_ROOT/src/tony/dflash2/qwen3_dflash2.py:/usr/local/lib/python3.14/dist-packages/vllm/model_executor/models/qwen3_dflash2.py:ro -v $BENCH_ROOT/src/tony/dflash2/dflash2_speculator.py:/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py:ro -v $BENCH_ROOT/src/tony/dflash2/eagle3_utils.py:/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/spec_decode/eagle/eagle3_utils.py:ro vllm/vllm-openai@sha256:c2dc759f5984f69c1e2418c6af7c26eb756f5ed2a8934c768ae1253645d1449e /models/Inkling-2-Mini --served-model-name inkling-2-mini-nvfp4 inkling-2-mini --tensor-parallel-size 1 --max-model-len 262144 --gpu-memory-utilization 0.80 --reasoning-parser inkling --enable-auto-tool-choice --tool-call-parser inkling --speculative-config '{"method":"dflash","model":"/models/dflash2","num_speculative_tokens":7}'
+31922c12b9a4d259d8e9518ab071d65ee3f6f9ec406bb12562d60522d2f9c616
++ set +x
+inkling2mini
+inkling2mini

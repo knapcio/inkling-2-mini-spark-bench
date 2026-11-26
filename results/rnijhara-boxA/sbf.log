@@ -1,0 +1,2 @@
+rnijhara-boxA: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 51.13, "geomean_tok_s": 51.18, "aggregate_tok_s": 49.62, "median_ttft_ms": 162.8, "truncated_frac": 0.932, "reasoning_token_frac": 0.655, "reasoning_char_frac": 0.715, "median_step_ms": 42.3, "median_tokens_per_step": 2.198, "steps_source": "response", "median_accept_rate": 0.3994, "median_draft_per_step": 3.0}, "sentinel": {"n": 4, "identical_text": 4, "drift_pct_identical": -0.329, "drift_pct_all": -0.329}}
+wrote $BENCH_ROOT/results/rnijhara-boxA/speedbench.json (6.9 min)

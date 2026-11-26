@@ -1,0 +1,35 @@
+== 2026-11-26T13:43:37+01:00 speedbench full
+sxuff-boxB: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 43.09, "geomean_tok_s": 45.24, "aggregate_tok_s": 42.4, "median_ttft_ms": 152.7, "truncated_frac": 0.89, "reasoning_token_frac": 0.676, "reasoning_char_frac": 0.75, "median_step_ms": 54.9, "median_tokens_per_step": 2.383, "steps_source": "metrics", "median_accept_rate": 0.1976, "median_draft_per_step": 7.0, "median_step_ms_server": 54.516}, "sentinel": {"n": 4, "identical_text": 4, "drift_pct_identical": -0.399, "drift_pct_all": -0.399}}
+wrote $BENCH_ROOT/results/sxuff-boxB/speedbench.json (8.4 min)
+== 2026-11-26T13:52:01+01:00 thinking load
+{"label": "sxuff-boxB-c1", "started": "2026-11-26T13:52:01+01:00", "concurrency": 1, "requests": 3, "failed": 0, "max_tokens": 2048, "temperature": 0.8, "effort": "high", "wall_s": 79.05, "completion_tokens": 4764, "aggregate_tok_s": 60.3, "per_request_decode_tok_s_median": 62.7, "ttft_median_s": 0.23, "length_finishes": 2}
+{"label": "sxuff-boxB-c8", "started": "2026-11-26T13:53:20+01:00", "concurrency": 8, "requests": 16, "failed": 0, "max_tokens": 4096, "temperature": 0.8, "effort": "high", "wall_s": 254.51, "completion_tokens": 55485, "aggregate_tok_s": 218.0, "per_request_decode_tok_s_median": 30.9, "ttft_median_s": 1.73, "length_finishes": 12}
+{"label": "sxuff-boxB-c24", "started": "2026-11-26T13:57:35+01:00", "concurrency": 24, "requests": 48, "failed": 0, "max_tokens": 4096, "temperature": 0.8, "effort": "high", "wall_s": 701.13, "completion_tokens": 164308, "aggregate_tok_s": 234.3, "per_request_decode_tok_s_median": 30.6, "ttft_median_s": 191.84, "length_finishes": 37}
+== 2026-11-26T14:09:16+01:00 decode table
+code       c1  aggregate    41.8 tok/s  per-stream   42.5  ttft 0.198 s  failed 0
+code       c8  aggregate   133.9 tok/s  per-stream   19.7  ttft 1.536 s  failed 0
+code       c24 aggregate   154.6 tok/s  per-stream   21.0  ttft 25.095 s  failed 0
+wrote $BENCH_ROOT/results/sxuff-boxB/decode.json
+| prompt type | c1 | c8 | c24 |
+|---|---:|---:|---:|
+| prose | 35.9 | 122.5 (16.8) | 131.5 (17.9) |
+| code | 42.5 | 133.9 (19.7) | 154.6 (21.0) |
+== 2026-11-26T14:14:18+01:00 longctx
+32K      32702.0  9.725      3362.7      0.236        None      60.2 [43.9, 82.6]        -         -
+128K     130920.0 51.311     2551.5      50.949       None      36.5 [30.9, 43.1]        -         -
+wrote $BENCH_ROOT/results/sxuff-boxB/longctx.json (5.6 min)
+== 2026-11-26T14:19:52+01:00 needle
+needle 128K                  PASS  {"prompt_tokens": 128023, "seconds": 51.1, "expected": "JUNIPER-COBALT-2002", "answer": "JUNIPER-COBALT-2002"}
+1 / 1 passed
+needle 240K                  PASS  {"prompt_tokens": 240104, "seconds": 122.9, "expected": "WILLOW-FALCON-3624", "answer": "WILLOW-FALCON-3624"}
+1 / 1 passed
+== 2026-11-26T14:22:46+01:00 quality guard
+sxuff-boxB-guard: {"failed": 0, "valid_decode": 30, "ALL": {"n": 30, "median_tok_s": 43.15, "geomean_tok_s": 45.75, "aggregate_tok_s": 43.2, "median_ttft_ms": 151.4, "truncated_frac": 0.967, "reasoning_token_frac": 0.77, "reasoning_char_frac": 0.829, "median_step_ms": 54.36, "median_tokens_per_step": 2.374, "steps_source": "stream"}, "sentinel": {"n": 2, "identical_text": 2, "drift_pct_identical": 0.338, "drift_pct_all": 0.338}}
+sxuff-boxB-guard: quality guard 30/30 passed
+wrote $BENCH_ROOT/results/sxuff-boxB/guard.json (2.6 min)
+== 2026-11-26T14:25:24+01:00 quality inkqc
+[inkqc sxuff-boxB seed 1] 286/295 {'gsm8k': [197, 200], 'qeval': [69, 75], 'lc': [20, 20]} in 690.5 s; length 4, failed 0
+[inkqc sxuff-boxB seed 2] 286/295 {'gsm8k': [198, 200], 'qeval': [68, 75], 'lc': [20, 20]} in 558.1 s; length 5, failed 0
+[inkqc sxuff-boxB seed 3] 288/295 {'gsm8k': [197, 200], 'qeval': [71, 75], 'lc': [20, 20]} in 529.2 s; length 3, failed 0
+== 2026-11-26T14:55:03+01:00 done
+worst MemAvailable: 2026-11-26T14:35:21+01:00	40.77

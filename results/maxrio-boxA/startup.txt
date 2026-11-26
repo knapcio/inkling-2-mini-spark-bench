@@ -1,0 +1,8 @@
+recipe maxrio label maxrio-boxA host box-A start 2026-11-26T17:44:53+01:00
+pre MemAvailable 117 GiB
+0 %, 208 MHz, 3003 MHz, 55
+ready_s 32
+MemAvailable:   11194720 kB
+image sha256:2140e699b3beaf7f96a0081fd9c9406bc3832b435cdb60dfa2d261f7d2f34a1c nvcr.io/nvidia/pytorch@sha256:2140e699b3beaf7f96a0081fd9c9406bc3832b435cdb60dfa2d261f7d2f34a1c
+end 2026-11-26T19:33:56+01:00 post-containers: [none of this recipe] MemAvailable 117.9 GiB
+DONE

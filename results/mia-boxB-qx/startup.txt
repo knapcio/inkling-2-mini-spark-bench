@@ -1,0 +1,8 @@
+recipe mia label mia-boxB-qx host box-B start 2026-11-26T17:04:48+01:00
+pre MemAvailable 117 GiB
+0 %, 208 MHz, 3003 MHz, 42
+ready_s 62
+MemAvailable:   57732876 kB
+image sha256:86275b6a2c9290fa716630248577acfaf4bb54adffb99aa06945c2691a1a6444 tensorfold-inkling2:c4-dc2ca8a
+end 2026-11-26T18:03:00+01:00 post-containers: [none of this recipe] MemAvailable 116.9 GiB
+DONE

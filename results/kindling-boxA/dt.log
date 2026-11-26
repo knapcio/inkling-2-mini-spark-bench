@@ -1,0 +1,9 @@
+prose      c1  aggregate    34.6 tok/s  per-stream 1201.2  ttft 2.953 s  failed 1
+prose      c8  aggregate   139.8 tok/s  per-stream   38.9  ttft 7.124 s  failed 0
+code       c1  aggregate    None tok/s  per-stream   None  ttft None s  failed 3
+code       c8  aggregate     9.6 tok/s  per-stream  447.9  ttft 10.969 s  failed 15
+wrote $BENCH_ROOT/results/kindling-boxA/decode.json
+| prompt type | c1 | c8 |
+|---|---:|---:|
+| prose | 1201.2 | 139.8 (38.9) |
+| code | None | 9.6 (447.9) |

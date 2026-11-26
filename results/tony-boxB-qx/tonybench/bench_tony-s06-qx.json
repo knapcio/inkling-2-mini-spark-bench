@@ -1,0 +1,1476 @@
+{
+ "label": "tony-boxB-qx",
+ "model": "inkling-2-mini",
+ "ts": "2026-11-26 16:27",
+ "settings": {
+  "temperature": 0,
+  "chat_template_kwargs": {
+   "enable_thinking": false,
+   "reasoning_effort": "none"
+  },
+  "max_tokens": 1024
+ },
+ "types": {
+  "coding": {
+   "c1": {
+    "decode_med_tok_s": 94.6,
+    "ttft_med_s": 0.206,
+    "tokens_med": 281,
+    "auto_score": 1.0,
+    "spec": {
+     "drafts": 372,
+     "accepted": 1675,
+     "requests": 5,
+     "acceptance_length": 5.503,
+     "draft_acceptance_rate": 0.6432,
+     "per_pos_rate": [
+      0.901,
+      0.793,
+      0.669,
+      0.605,
+      0.562,
+      0.508,
+      0.465
+     ]
+    },
+    "foreign_requests": 0,
+    "items": [
+     {
+      "ttft_s": 0.206,
+      "ttft_content_s": 1.969,
+      "wall_s": 2.876,
+      "completion_tokens": 281,
+      "prompt_tokens": 51,
+      "decode_tok_s": 104.9,
+      "finish": "stop",
+      "reasoning_chars": 580,
+      "output": "```python\ndef merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals = sorted(intervals, key=lambda x: x[0])\n    merged = []\n    for start, end in intervals:\n        if merged and start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n```",
+      "id": "code1",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 46,
+       "accepted": 235,
+       "requests": 1,
+       "acceptance_length": 6.109,
+       "draft_acceptance_rate": 0.7298,
+       "per_pos_rate": [
+        0.913,
+        0.913,
+        0.783,
+        0.717,
+        0.652,
+        0.587,
+        0.543
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.217,
+      "ttft_content_s": 9.501,
+      "wall_s": 10.887,
+      "completion_tokens": 897,
+      "prompt_tokens": 88,
+      "decode_tok_s": 84.0,
+      "finish": "stop",
+      "reasoning_chars": 2158,
+      "output": "```python\nimport re\n\ndef parse_duration(s):\n    match = re.fullmatch(r'(?:(\\d+)h)?(?:(\\d+)m)?(?:(\\d+)s)?', s)\n    if not match or (match.group(1) is None and match.group(2) is None and match.group(3) is None):\n        raise ValueError('Invalid duration string')\n    h = int(match.group(1) or 0)\n    m = int(match.group(2) or 0)\n    sec = int(match.group(3) or 0)\n    return h * 3600 + m * 60 + sec\n```",
+      "id": "code2",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 178,
+       "accepted": 720,
+       "requests": 1,
+       "acceptance_length": 5.045,
+       "draft_acceptance_rate": 0.5778,
+       "per_pos_rate": [
+        0.854,
+        0.73,
+        0.618,
+        0.522,
+        0.483,
+        0.438,
+        0.399
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.19,
+      "ttft_content_s": 2.042,
+      "wall_s": 2.685,
+      "completion_tokens": 237,
+      "prompt_tokens": 52,
+      "decode_tok_s": 94.6,
+      "finish": "stop",
+      "reasoning_chars": 603,
+      "output": "```python\nimport collections\n\ndef top_k_frequent(words, k):\n    counts = collections.Counter(words)\n    return [word for word, _ in sorted(counts.items(), key=lambda item: (-item[1], item[0]))[:k]]\n```",
+      "id": "code3",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 43,
+       "accepted": 194,
+       "requests": 1,
+       "acceptance_length": 5.512,
+       "draft_acceptance_rate": 0.6445,
+       "per_pos_rate": [
+        0.93,
+        0.791,
+        0.651,
+        0.605,
+        0.581,
+        0.512,
+        0.442
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.234,
+      "ttft_content_s": 2.017,
+      "wall_s": 2.827,
+      "completion_tokens": 222,
+      "prompt_tokens": 137,
+      "decode_tok_s": 85.2,
+      "finish": "stop",
+      "reasoning_chars": 458,
+      "output": "```python\ndef binary_search(a, target):\n    lo, hi = 0, len(a)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if a[mid] == target:\n            return mid\n        if a[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid\n    return -1\n```",
+      "id": "code4",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 44,
+       "accepted": 178,
+       "requests": 1,
+       "acceptance_length": 5.045,
+       "draft_acceptance_rate": 0.5779,
+       "per_pos_rate": [
+        0.932,
+        0.773,
+        0.523,
+        0.5,
+        0.477,
+        0.455,
+        0.386
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.182,
+      "ttft_content_s": 2.672,
+      "wall_s": 3.778,
+      "completion_tokens": 409,
+      "prompt_tokens": 42,
+      "decode_tok_s": 113.5,
+      "finish": "stop",
+      "reasoning_chars": 743,
+      "output": "```python\ndef roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    for i, ch in enumerate(s):\n        value = values[ch]\n        if i + 1 < len(s) and value < values[s[i + 1]]:\n            total -= value\n        else:\n            total += value\n    return total\n```",
+      "id": "code5",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 61,
+       "accepted": 348,
+       "requests": 1,
+       "acceptance_length": 6.705,
+       "draft_acceptance_rate": 0.815,
+       "per_pos_rate": [
+        0.984,
+        0.902,
+        0.852,
+        0.836,
+        0.77,
+        0.689,
+        0.672
+       ]
+      }
+     }
+    ]
+   },
+   "levels": []
+  },
+  "math": {
+   "c1": {
+    "decode_med_tok_s": 81.3,
+    "ttft_med_s": 0.224,
+    "tokens_med": 315,
+    "auto_score": 1.0,
+    "spec": {
+     "drafts": 335,
+     "accepted": 1274,
+     "requests": 5,
+     "acceptance_length": 4.803,
+     "draft_acceptance_rate": 0.5433,
+     "per_pos_rate": [
+      0.857,
+      0.701,
+      0.594,
+      0.525,
+      0.448,
+      0.358,
+      0.319
+     ]
+    },
+    "foreign_requests": 0,
+    "items": [
+     {
+      "ttft_s": 0.19,
+      "ttft_content_s": 3.114,
+      "wall_s": 4.79,
+      "completion_tokens": 424,
+      "prompt_tokens": 69,
+      "decode_tok_s": 92.0,
+      "finish": "stop",
+      "reasoning_chars": 573,
+      "output": "Let Ben\u2019s current age be \\(b\\).  \nAna is twice as old as Ben, so Ana\u2019s current age is \\(2b\\).\n\nIn 6 years:\n- Ana will be \\(2b + 6\\)\n- Ben will be \\(b + 6\\)\n\nSet up the equation:\n\\[\n2b + 6 = 1.5(b + 6)\n\\]\n\nExpand:\n\\[\n2b + 6 = 1.5b + 9\n\\]\n\nSubtract \\(1.5b\\) from both sides:\n\\[\n0.5b + 6 = 9\n\\]\n\nSubtract 6:\n\\[\n0.5b = 3\n\\]\n\nDivide by 0.5:\n\\[\nb = 6\n\\]\n\nANSWER: 6 years old",
+      "id": "math1",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 79,
+       "accepted": 345,
+       "requests": 1,
+       "acceptance_length": 5.367,
+       "draft_acceptance_rate": 0.6239,
+       "per_pos_rate": [
+        0.873,
+        0.759,
+        0.62,
+        0.62,
+        0.557,
+        0.481,
+        0.456
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.224,
+      "ttft_content_s": 1.929,
+      "wall_s": 2.967,
+      "completion_tokens": 224,
+      "prompt_tokens": 66,
+      "decode_tok_s": 81.3,
+      "finish": "stop",
+      "reasoning_chars": 455,
+      "output": "There are \\(2^4 = 16\\) total possible outcomes when flipping a fair coin 4 times.\n\nThe number of ways to get exactly 2 heads is:\n\\[\n\\binom{4}{2}=\\frac{4!}{2!2!}=6\n\\]\n\nSo the probability is:\n\\[\n\\frac{6}{16}=\\frac{3}{8}\n\\]\n\nANSWER: 3/8",
+      "id": "math2",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 48,
+       "accepted": 176,
+       "requests": 1,
+       "acceptance_length": 4.667,
+       "draft_acceptance_rate": 0.5238,
+       "per_pos_rate": [
+        0.896,
+        0.708,
+        0.604,
+        0.5,
+        0.396,
+        0.292,
+        0.271
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.232,
+      "ttft_content_s": 3.928,
+      "wall_s": 4.961,
+      "completion_tokens": 361,
+      "prompt_tokens": 94,
+      "decode_tok_s": 76.1,
+      "finish": "stop",
+      "reasoning_chars": 831,
+      "output": "Cost of 7 notebooks: \\(7 \\times 3.40 = 23.80\\) dollars  \nChange from $50: \\(50.00 - 23.80 = 26.20\\) dollars  \nRefund for 2 returned notebooks: \\(2 \\times 3.40 = 6.80\\) dollars  \nTotal left: \\(26.20 + 6.80 = 33.00\\) dollars  \n\nANSWER: 33.00",
+      "id": "math3",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 80,
+       "accepted": 282,
+       "requests": 1,
+       "acceptance_length": 4.525,
+       "draft_acceptance_rate": 0.5036,
+       "per_pos_rate": [
+        0.825,
+        0.688,
+        0.588,
+        0.475,
+        0.425,
+        0.287,
+        0.237
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.234,
+      "ttft_content_s": 3.426,
+      "wall_s": 4.563,
+      "completion_tokens": 315,
+      "prompt_tokens": 88,
+      "decode_tok_s": 72.5,
+      "finish": "stop",
+      "reasoning_chars": 847,
+      "output": "The trains move toward each other, so their closing speed is:\n\n70 km/h + 80 km/h = 150 km/h\n\nThey start 300 km apart, so the time until they meet is:\n\n300 km \u00f7 150 km/h = 2 h\n\nThe bird flies at 120 km/h for that whole time:\n\n120 km/h \u00d7 2 h = 240 km\n\nANSWER: 240 km",
+      "id": "math4",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 74,
+       "accepted": 241,
+       "requests": 1,
+       "acceptance_length": 4.257,
+       "draft_acceptance_rate": 0.4653,
+       "per_pos_rate": [
+        0.811,
+        0.622,
+        0.514,
+        0.419,
+        0.351,
+        0.297,
+        0.243
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.211,
+      "ttft_content_s": 2.078,
+      "wall_s": 3.225,
+      "completion_tokens": 284,
+      "prompt_tokens": 53,
+      "decode_tok_s": 93.9,
+      "finish": "stop",
+      "reasoning_chars": 370,
+      "output": "Since \\(7 \\equiv 2 \\pmod{5}\\),\n\n\\[\n7^{100} \\equiv 2^{100} \\pmod{5}.\n\\]\n\nThe powers of \\(2\\) modulo \\(5\\) cycle as:\n\n\\[\n2,4,3,1\n\\]\n\nwith period \\(4\\). Since \\(100\\) is divisible by \\(4\\),\n\n\\[\n2^{100} \\equiv 1 \\pmod{5}.\n\\]\n\nANSWER: 1",
+      "id": "math5",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 54,
+       "accepted": 230,
+       "requests": 1,
+       "acceptance_length": 5.259,
+       "draft_acceptance_rate": 0.6085,
+       "per_pos_rate": [
+        0.907,
+        0.741,
+        0.667,
+        0.63,
+        0.5,
+        0.426,
+        0.389
+       ]
+      }
+     }
+    ]
+   },
+   "levels": []
+  },
+  "json": {
+   "c1": {
+    "decode_med_tok_s": 90.2,
+    "ttft_med_s": 0.227,
+    "tokens_med": 158,
+    "auto_score": 1.0,
+    "spec": {
+     "drafts": 154,
+     "accepted": 666,
+     "requests": 5,
+     "acceptance_length": 5.325,
+     "draft_acceptance_rate": 0.6178,
+     "per_pos_rate": [
+      0.883,
+      0.766,
+      0.701,
+      0.61,
+      0.519,
+      0.461,
+      0.383
+     ]
+    },
+    "foreign_requests": 0,
+    "items": [
+     {
+      "ttft_s": 0.226,
+      "ttft_content_s": 2.364,
+      "wall_s": 2.791,
+      "completion_tokens": 223,
+      "prompt_tokens": 101,
+      "decode_tok_s": 86.5,
+      "finish": "stop",
+      "reasoning_chars": 552,
+      "output": "{\"invoice_id\":4471,\"customer\":\"Marta Ruiz\",\"issued\":\"2026-03-14\",\"amount\":1250.5,\"due_days\":30}",
+      "id": "json1",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 44,
+       "accepted": 179,
+       "requests": 1,
+       "acceptance_length": 5.068,
+       "draft_acceptance_rate": 0.5812,
+       "per_pos_rate": [
+        0.864,
+        0.727,
+        0.636,
+        0.591,
+        0.477,
+        0.432,
+        0.341
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.224,
+      "ttft_content_s": 1.538,
+      "wall_s": 1.914,
+      "completion_tokens": 189,
+      "prompt_tokens": 66,
+      "decode_tok_s": 111.2,
+      "finish": "stop",
+      "reasoning_chars": 340,
+      "output": "[{\"name\":\"apple\",\"qty\":3,\"price\":0.5},{\"name\":\"pear\",\"qty\":2,\"price\":0.75}]",
+      "id": "json2",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 29,
+       "accepted": 161,
+       "requests": 1,
+       "acceptance_length": 6.552,
+       "draft_acceptance_rate": 0.7931,
+       "per_pos_rate": [
+        1.0,
+        0.931,
+        0.931,
+        0.793,
+        0.655,
+        0.655,
+        0.586
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.227,
+      "ttft_content_s": 1.582,
+      "wall_s": 1.823,
+      "completion_tokens": 104,
+      "prompt_tokens": 69,
+      "decode_tok_s": 64.5,
+      "finish": "stop",
+      "reasoning_chars": 320,
+      "output": "{\"user\":\"sam\",\"tags\":[\"a\",\"b\"],\"active\":true}",
+      "id": "json3",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 28,
+       "accepted": 76,
+       "requests": 1,
+       "acceptance_length": 3.714,
+       "draft_acceptance_rate": 0.3878,
+       "per_pos_rate": [
+        0.714,
+        0.536,
+        0.464,
+        0.357,
+        0.286,
+        0.214,
+        0.143
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.236,
+      "ttft_content_s": 1.563,
+      "wall_s": 1.752,
+      "completion_tokens": 158,
+      "prompt_tokens": 86,
+      "decode_tok_s": 103.6,
+      "finish": "stop",
+      "reasoning_chars": 336,
+      "output": "{\"Oslo\": 4, \"Cairo\": 31, \"Lima\": 19.5}",
+      "id": "json4",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 26,
+       "accepted": 134,
+       "requests": 1,
+       "acceptance_length": 6.154,
+       "draft_acceptance_rate": 0.7363,
+       "per_pos_rate": [
+        0.923,
+        0.885,
+        0.846,
+        0.731,
+        0.692,
+        0.577,
+        0.5
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.234,
+      "ttft_content_s": 1.436,
+      "wall_s": 1.797,
+      "completion_tokens": 142,
+      "prompt_tokens": 81,
+      "decode_tok_s": 90.2,
+      "finish": "stop",
+      "reasoning_chars": 337,
+      "output": "{\"id\":7,\"name\":\"Widget\",\"price\":19.99,\"in_stock\":true,\"tags\":[\"tools\",\"home\"]}",
+      "id": "json5",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 27,
+       "accepted": 116,
+       "requests": 1,
+       "acceptance_length": 5.296,
+       "draft_acceptance_rate": 0.6138,
+       "per_pos_rate": [
+        0.926,
+        0.778,
+        0.667,
+        0.593,
+        0.519,
+        0.444,
+        0.37
+       ]
+      }
+     }
+    ]
+   },
+   "levels": []
+  },
+  "html": {
+   "c1": {
+    "decode_med_tok_s": 82.7,
+    "ttft_med_s": 0.229,
+    "tokens_med": 417,
+    "auto_score": 0.86,
+    "spec": {
+     "drafts": 558,
+     "accepted": 2173,
+     "requests": 5,
+     "acceptance_length": 4.894,
+     "draft_acceptance_rate": 0.5563,
+     "per_pos_rate": [
+      0.867,
+      0.713,
+      0.608,
+      0.518,
+      0.437,
+      0.398,
+      0.353
+     ]
+    },
+    "foreign_requests": 0,
+    "items": [
+     {
+      "ttft_s": 0.214,
+      "ttft_content_s": 4.959,
+      "wall_s": 6.659,
+      "completion_tokens": 594,
+      "prompt_tokens": 76,
+      "decode_tok_s": 92.0,
+      "finish": "stop",
+      "reasoning_chars": 1241,
+      "output": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Spark Bench</title>\n</head>\n<body>\n<header>\n<h1>Spark Bench</h1>\n<nav aria-label=\"Primary\">\n<a href=\"#home\">Home</a>\n<a href=\"#results\">Results</a>\n<a href=\"#method\">Method</a>\n</nav>\n</header>\n<main>\n<section id=\"summary\">\n<p>Spark Bench summarizes benchmark results and the method used to compare performance.</p>\n</section>\n</main>\n</body>\n</html>",
+      "id": "html1",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 106,
+       "accepted": 489,
+       "requests": 1,
+       "acceptance_length": 5.613,
+       "draft_acceptance_rate": 0.659,
+       "per_pos_rate": [
+        0.887,
+        0.764,
+        0.698,
+        0.642,
+        0.575,
+        0.538,
+        0.509
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.229,
+      "ttft_content_s": 2.84,
+      "wall_s": 3.934,
+      "completion_tokens": 417,
+      "prompt_tokens": 79,
+      "decode_tok_s": 112.3,
+      "finish": "stop",
+      "reasoning_chars": 612,
+      "output": "<table>\n  <thead>\n    <tr><th>Lane</th><th>Decode tok/s</th><th>TTFT s</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>NVFP4</td><td>64.0</td><td>1.54</td></tr>\n    <tr><td>EXL3</td><td>61.5</td><td>0.52</td></tr>\n  </tbody>\n</table>",
+      "id": "html2",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 62,
+       "accepted": 355,
+       "requests": 1,
+       "acceptance_length": 6.726,
+       "draft_acceptance_rate": 0.818,
+       "per_pos_rate": [
+        0.984,
+        0.935,
+        0.871,
+        0.806,
+        0.758,
+        0.71,
+        0.661
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.229,
+      "ttft_content_s": 2.933,
+      "wall_s": 4.496,
+      "completion_tokens": 354,
+      "prompt_tokens": 75,
+      "decode_tok_s": 82.7,
+      "finish": "stop",
+      "reasoning_chars": 632,
+      "output": "<form>\n  <label for=\"email\">Email</label>\n  <input type=\"email\" id=\"email\" name=\"email\" required>\n\n  <label for=\"lane\">Lane</label>\n  <select id=\"lane\" name=\"lane\">\n    <option value=\"NVFP4\">NVFP4</option>\n    <option value=\"EXL3\">EXL3</option>\n  </select>\n\n  <label for=\"notes\">Notes</label>\n  <textarea id=\"notes\" name=\"notes\"></textarea>\n\n  <button type=\"submit\">Submit</button>\n</form>",
+      "id": "html3",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 70,
+       "accepted": 284,
+       "requests": 1,
+       "acceptance_length": 5.057,
+       "draft_acceptance_rate": 0.5796,
+       "per_pos_rate": [
+        0.886,
+        0.743,
+        0.614,
+        0.543,
+        0.471,
+        0.429,
+        0.371
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.232,
+      "ttft_content_s": 3.266,
+      "wall_s": 4.423,
+      "completion_tokens": 342,
+      "prompt_tokens": 79,
+      "decode_tok_s": 81.4,
+      "finish": "stop",
+      "reasoning_chars": 746,
+      "output": "<a href=\"#main\" class=\"skip\">Skip to content</a>\n<nav aria-label=\"Main\">\n  <ul>\n    <li><a href=\"#home\">Home</a></li>\n    <li><a href=\"#about\">About</a></li>\n    <li><a href=\"#services\">Services</a></li>\n    <li><a href=\"#contact\">Contact</a></li>\n  </ul>\n</nav>",
+      "id": "html4",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 70,
+       "accepted": 272,
+       "requests": 1,
+       "acceptance_length": 4.886,
+       "draft_acceptance_rate": 0.5551,
+       "per_pos_rate": [
+        0.886,
+        0.743,
+        0.6,
+        0.514,
+        0.429,
+        0.386,
+        0.329
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.224,
+      "ttft_content_s": 12.113,
+      "wall_s": 15.359,
+      "completion_tokens": 1024,
+      "prompt_tokens": 73,
+      "decode_tok_s": 67.6,
+      "finish": "length",
+      "reasoning_chars": 2165,
+      "output": "<style>\n  .card {\n    max-width: 320px;\n    padding: 1rem;\n    background: #ffffff;\n    border-radius: 16px;\n    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);\n    font-family: system-ui, -apple-system, Segoe UI, sans-serif;\n  }\n  .card img {\n    width: 100%;\n    height: 180px;\n    object-fit: cover;\n    border-radius: 12px;\n    display: block;\n    margin-bottom: 1rem;\n  }\n  .card h2 {\n    margin: 0 0 0.5rem;\n    font-size: 1.25rem;\n    color: #0f172a;\n  }\n  .card p {\n    margin: 0 0 1rem;\n    color: #475569;\n    line-height: 1.5;\n  }\n  .btn {\n    display: inline-block;\n    padding: 0.6rem 1rem;\n    background: #2563eb;\n    color: #ffffff;\n    text-decoration: none;\n    border-radius: 8px;\n    font-weight: 600;\n  }\n  .btn:hover {\n    background: #1d4ed8;\n  }\n</style>\n<div class=\"card\">\n  <img src=\"https",
+      "id": "html5",
+      "score": 0.3,
+      "fails": [
+       "imgx1",
+       "h2x1",
+       "px1",
+       "a>=1",
+       "a[class=btn]",
+       "img[alt]",
+       "balanced"
+      ],
+      "spec": {
+       "drafts": 250,
+       "accepted": 773,
+       "requests": 1,
+       "acceptance_length": 4.092,
+       "draft_acceptance_rate": 0.4417,
+       "per_pos_rate": [
+        0.82,
+        0.62,
+        0.504,
+        0.388,
+        0.292,
+        0.256,
+        0.212
+       ]
+      }
+     }
+    ]
+   },
+   "levels": []
+  },
+  "prose": {
+   "c1": {
+    "decode_med_tok_s": 72.4,
+    "ttft_med_s": 0.204,
+    "tokens_med": 1024,
+    "auto_score": 0.55,
+    "spec": {
+     "drafts": 990,
+     "accepted": 3339,
+     "requests": 5,
+     "acceptance_length": 4.373,
+     "draft_acceptance_rate": 0.4818,
+     "per_pos_rate": [
+      0.792,
+      0.609,
+      0.489,
+      0.42,
+      0.379,
+      0.354,
+      0.33
+     ]
+    },
+    "foreign_requests": 0,
+    "items": [
+     {
+      "ttft_s": 0.194,
+      "ttft_content_s": 11.993,
+      "wall_s": 13.498,
+      "completion_tokens": 972,
+      "prompt_tokens": 35,
+      "decode_tok_s": 73.0,
+      "finish": "stop",
+      "reasoning_chars": 3250,
+      "output": "Tensor parallelism is a way to split one big calculation across many computers instead of putting the whole thing on one machine. In a neural network, the big objects are tensors\u2014matrices and arrays of numbers. If a layer is too large for one GPU, you cut its weights into slices and give each slice to a different GPU. Each GPU computes part of the same matrix multiplication, then the pieces are combined, usually with a fast all-reduce step. It is like a giant puzzle where every teammate works on the same image but only owns a few pieces, then everyone compares notes. This helps train and run very large models, such as big language models, that would otherwise not fit in memory. The tradeoff is communication: GPUs must talk constantly, so tensor parallelism works best with fast interconnects. It is different from data parallelism, where each machine holds a full copy of the model and processes different examples.",
+      "id": "prose1",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 224,
+       "accepted": 748,
+       "requests": 1,
+       "acceptance_length": 4.339,
+       "draft_acceptance_rate": 0.477,
+       "per_pos_rate": [
+        0.795,
+        0.612,
+        0.464,
+        0.406,
+        0.384,
+        0.353,
+        0.326
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.219,
+      "ttft_content_s": 12.379,
+      "wall_s": 12.379,
+      "completion_tokens": 1024,
+      "prompt_tokens": 55,
+      "decode_tok_s": 84.1,
+      "finish": "length",
+      "reasoning_chars": 4158,
+      "output": "",
+      "id": "prose2",
+      "score": 0.75,
+      "fails": [
+       "words 0 in 80-120"
+      ],
+      "spec": {
+       "drafts": 205,
+       "accepted": 823,
+       "requests": 1,
+       "acceptance_length": 5.015,
+       "draft_acceptance_rate": 0.5735,
+       "per_pos_rate": [
+        0.805,
+        0.659,
+        0.585,
+        0.517,
+        0.502,
+        0.478,
+        0.468
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.204,
+      "ttft_content_s": 2.845,
+      "wall_s": 4.595,
+      "completion_tokens": 281,
+      "prompt_tokens": 38,
+      "decode_tok_s": 63.8,
+      "finish": "stop",
+      "reasoning_chars": 700,
+      "output": "Subject: Re: Meeting Request\n\nHi [Name],\n\nThank you for the meeting request. I\u2019m unable to attend at the proposed time, but I\u2019d be glad to connect next week.\n\nWould either of these work for you?\n- Tuesday, 10:00\u201310:30 AM ([Time Zone])\n- Thursday, 2:00\u20132:30 PM ([Time Zone])\n\nIf neither fits, please send a couple of other options and I can check availability.\n\nBest regards,  \n[Your Name]",
+      "id": "prose3",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 74,
+       "accepted": 206,
+       "requests": 1,
+       "acceptance_length": 3.784,
+       "draft_acceptance_rate": 0.3977,
+       "per_pos_rate": [
+        0.77,
+        0.635,
+        0.486,
+        0.338,
+        0.216,
+        0.189,
+        0.149
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.208,
+      "ttft_content_s": 14.964,
+      "wall_s": 14.964,
+      "completion_tokens": 1024,
+      "prompt_tokens": 39,
+      "decode_tok_s": 69.3,
+      "finish": "length",
+      "reasoning_chars": 4382,
+      "output": "",
+      "id": "prose4",
+      "score": 0.0,
+      "fails": [
+       "words 0 in 150-200"
+      ],
+      "spec": {
+       "drafts": 251,
+       "accepted": 774,
+       "requests": 1,
+       "acceptance_length": 4.084,
+       "draft_acceptance_rate": 0.4405,
+       "per_pos_rate": [
+        0.793,
+        0.606,
+        0.442,
+        0.371,
+        0.319,
+        0.287,
+        0.267
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.179,
+      "ttft_content_s": 14.305,
+      "wall_s": 14.305,
+      "completion_tokens": 1024,
+      "prompt_tokens": 48,
+      "decode_tok_s": 72.4,
+      "finish": "length",
+      "reasoning_chars": 4402,
+      "output": "",
+      "id": "prose5",
+      "score": 0.0,
+      "fails": [
+       "words 0 in 100-150"
+      ],
+      "spec": {
+       "drafts": 236,
+       "accepted": 788,
+       "requests": 1,
+       "acceptance_length": 4.339,
+       "draft_acceptance_rate": 0.477,
+       "per_pos_rate": [
+        0.784,
+        0.559,
+        0.479,
+        0.428,
+        0.381,
+        0.369,
+        0.339
+       ]
+      }
+     }
+    ]
+   },
+   "levels": []
+  },
+  "narrative": {
+   "c1": {
+    "decode_med_tok_s": 71.1,
+    "ttft_med_s": 0.211,
+    "tokens_med": 1024,
+    "auto_score": 0.3,
+    "spec": {
+     "drafts": 1238,
+     "accepted": 3812,
+     "requests": 5,
+     "acceptance_length": 4.079,
+     "draft_acceptance_rate": 0.4399,
+     "per_pos_rate": [
+      0.788,
+      0.591,
+      0.459,
+      0.38,
+      0.32,
+      0.286,
+      0.255
+     ]
+    },
+    "foreign_requests": 0,
+    "items": [
+     {
+      "ttft_s": 0.205,
+      "ttft_content_s": 14.6,
+      "wall_s": 14.6,
+      "completion_tokens": 1024,
+      "prompt_tokens": 53,
+      "decode_tok_s": 71.1,
+      "finish": "length",
+      "reasoning_chars": 3385,
+      "output": "",
+      "id": "story1",
+      "score": 0.0,
+      "fails": [
+       "words 0 in 150-250",
+       "has lantern",
+       "has ledger",
+       "has thunder",
+       "dialogue>=2"
+      ],
+      "spec": {
+       "drafts": 241,
+       "accepted": 789,
+       "requests": 1,
+       "acceptance_length": 4.274,
+       "draft_acceptance_rate": 0.4677,
+       "per_pos_rate": [
+        0.801,
+        0.606,
+        0.473,
+        0.407,
+        0.365,
+        0.328,
+        0.295
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.172,
+      "ttft_content_s": 10.428,
+      "wall_s": 12.157,
+      "completion_tokens": 943,
+      "prompt_tokens": 43,
+      "decode_tok_s": 78.6,
+      "finish": "stop",
+      "reasoning_chars": 2532,
+      "output": "Once, a fox named Pip watched the tortoises cross the marsh. They moved slowly, but each step carried them toward the far bank. Pip laughed and said, \u201cYou are too slow to matter.\u201d The tortoises did not answer; they only kept walking. Pip tried to hurry them by shouting, \u201cFaster! Faster!\u201d But the tortoises slowed, confused, and one stumbled into a puddle. Pip, pleased, boasted that speed would win. Then the marsh wind rose, and the fox\u2019s bright tail caught in a reed. He shouted for help, but the tortoises were already beyond the marsh, calm and steady. Pip freed himself, soaked and humbled, and saw that the tortoises had not needed his shouting. They had needed patience, not praise. He learned that haste can hide weakness, while steady effort can carry a life forward. Moral: Steady effort and patience often outlast loud confidence.",
+      "id": "story2",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 202,
+       "accepted": 742,
+       "requests": 1,
+       "acceptance_length": 4.673,
+       "draft_acceptance_rate": 0.5248,
+       "per_pos_rate": [
+        0.847,
+        0.644,
+        0.53,
+        0.47,
+        0.421,
+        0.396,
+        0.366
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.214,
+      "ttft_content_s": 16.665,
+      "wall_s": 17.249,
+      "completion_tokens": 1024,
+      "prompt_tokens": 54,
+      "decode_tok_s": 60.1,
+      "finish": "length",
+      "reasoning_chars": 3084,
+      "output": "Mara stared at the graph. \u201cThat\u2019s not a regression,\u201d Dev said.\n\n\u201cIt\u2019s a 14 percent miss,\u201d Mara said. \u201cSame build, same machine, same seed.\u201d\n\n\u201cSame seed doesn\u2019t mean same load. The queue was warm.\u201d\n\n\u201cThe queue was warm for everyone.\u201d\n\n\u201c",
+      "id": "story3",
+      "score": 0.0,
+      "fails": [
+       "words 40 in 200-300",
+       "dialogue>=6"
+      ],
+      "spec": {
+       "drafts": 275,
+       "accepted": 749,
+       "requests": 1,
+       "acceptance_length": 3.724,
+       "draft_acceptance_rate": 0.3891,
+       "per_pos_rate": [
+        0.749,
+        0.556,
+        0.433,
+        0.353,
+        0.258,
+        0.211,
+        0.164
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.221,
+      "ttft_content_s": 13.788,
+      "wall_s": 14.587,
+      "completion_tokens": 1024,
+      "prompt_tokens": 44,
+      "decode_tok_s": 71.2,
+      "finish": "length",
+      "reasoning_chars": 3311,
+      "output": "You stand in the humless aisle while the fans die one by one. The air smells of warm dust and ozone. Your phone shows no signal, then a single bar, then nothing. Around you, racks blink amber, then go dark. You reach for the emergency light and find it already on, a thin green line along the floor. Your boots click on cold tile. Somewhere above, a server fan stutters, catches, stops. You think of the backups",
+      "id": "story4",
+      "score": 0.5,
+      "fails": [
+       "words 77 in 100-150"
+      ],
+      "spec": {
+       "drafts": 239,
+       "accepted": 785,
+       "requests": 1,
+       "acceptance_length": 4.285,
+       "draft_acceptance_rate": 0.4692,
+       "per_pos_rate": [
+        0.828,
+        0.644,
+        0.494,
+        0.397,
+        0.339,
+        0.301,
+        0.28
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.211,
+      "ttft_content_s": 17.133,
+      "wall_s": 17.133,
+      "completion_tokens": 1024,
+      "prompt_tokens": 43,
+      "decode_tok_s": 60.5,
+      "finish": "length",
+      "reasoning_chars": 3375,
+      "output": "",
+      "id": "story5",
+      "score": 0.0,
+      "fails": [
+       "words 0 in 150-250",
+       "paragraphs=3"
+      ],
+      "spec": {
+       "drafts": 281,
+       "accepted": 747,
+       "requests": 1,
+       "acceptance_length": 3.658,
+       "draft_acceptance_rate": 0.3798,
+       "per_pos_rate": [
+        0.74,
+        0.53,
+        0.391,
+        0.302,
+        0.253,
+        0.231,
+        0.21
+       ]
+      }
+     }
+    ]
+   },
+   "levels": []
+  },
+  "summary": {
+   "c1": {
+    "decode_med_tok_s": 75.0,
+    "ttft_med_s": 0.297,
+    "tokens_med": 464,
+    "auto_score": 0.6,
+    "spec": {
+     "drafts": 584,
+     "accepted": 2148,
+     "requests": 5,
+     "acceptance_length": 4.678,
+     "draft_acceptance_rate": 0.5254,
+     "per_pos_rate": [
+      0.848,
+      0.705,
+      0.598,
+      0.495,
+      0.409,
+      0.346,
+      0.277
+     ]
+    },
+    "foreign_requests": 0,
+    "items": [
+     {
+      "ttft_s": 0.297,
+      "ttft_content_s": 5.25,
+      "wall_s": 7.08,
+      "completion_tokens": 484,
+      "prompt_tokens": 398,
+      "decode_tok_s": 71.2,
+      "finish": "stop",
+      "reasoning_chars": 1410,
+      "output": "- Speculative decoding uses a small, fast draft model to guess several upcoming tokens, which the large target model verifies in a single forward pass, keeping matching guesses and replacing the first wrong one, so greedy output and random-sampling distribution are unchanged.\n- Speed-up depends on how many guessed tokens are accepted on average and how much a multi-token verification costs versus a one-token step, is largest on memory-bound GPUs with cheap drafts and predictable text, and shrinks for open-ended prose, math, or large batches.\n- Block-diffusion drafters predict a whole block of future tokens in one pass, and some keep several candidate tokens per position with a small selector to pick one consistent path, raising accepted tokens per step.",
+      "id": "sum1",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 114,
+       "accepted": 370,
+       "requests": 1,
+       "acceptance_length": 4.246,
+       "draft_acceptance_rate": 0.4637,
+       "per_pos_rate": [
+        0.816,
+        0.649,
+        0.553,
+        0.439,
+        0.342,
+        0.281,
+        0.167
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.303,
+      "ttft_content_s": 12.288,
+      "wall_s": 12.288,
+      "completion_tokens": 1024,
+      "prompt_tokens": 397,
+      "decode_tok_s": 85.4,
+      "finish": "length",
+      "reasoning_chars": 4382,
+      "output": "",
+      "id": "sum2",
+      "score": 0.0,
+      "fails": [
+       "words 0 in 20-80",
+       "paragraphs=1"
+      ],
+      "spec": {
+       "drafts": 198,
+       "accepted": 827,
+       "requests": 1,
+       "acceptance_length": 5.177,
+       "draft_acceptance_rate": 0.5967,
+       "per_pos_rate": [
+        0.874,
+        0.753,
+        0.692,
+        0.576,
+        0.475,
+        0.429,
+        0.379
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.309,
+      "ttft_content_s": 3.924,
+      "wall_s": 4.964,
+      "completion_tokens": 317,
+      "prompt_tokens": 396,
+      "decode_tok_s": 67.9,
+      "finish": "stop",
+      "reasoning_chars": 1046,
+      "output": "Acceptance is the number of draft guesses that match what the target model would produce, with matching tokens kept and the first mismatch replaced by the target\u2019s token. It is higher for predictable code, structured data and lists, lower for open-ended prose, intermediate for math, and is raised by block-diffusion drafters with candidate paths and selectors, while larger batches shrink the benefit.",
+      "id": "sum3",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 78,
+       "accepted": 239,
+       "requests": 1,
+       "acceptance_length": 4.064,
+       "draft_acceptance_rate": 0.4377,
+       "per_pos_rate": [
+        0.821,
+        0.667,
+        0.474,
+        0.436,
+        0.321,
+        0.205,
+        0.141
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.278,
+      "ttft_content_s": 4.123,
+      "wall_s": 6.0,
+      "completion_tokens": 442,
+      "prompt_tokens": 266,
+      "decode_tok_s": 77.1,
+      "finish": "stop",
+      "reasoning_chars": 1212,
+      "output": "- Receiving: Three deliveries per week (Mon/Wed/Fri) are checked against purchase orders before shelving; staff count boxes, scan every pair, flag missing/extra sizes, and photograph damaged boxes for vendor return within 48 hours. Scanning every pair at receiving reduced recounts by a third last quarter.\n- Releases: Release pairs are tagged on arrival and held in the back room until release morning; store and online sales open at 10 a.m., and any pairs remaining after the first week move to the regular sales floor.\n- Reconciliation: Every Sunday night, system and shelf counts are compared style by style; differences larger than two pairs trigger a Monday-morning recount before the first delivery, and the report goes to the buying team for reorder and markdown planning.",
+      "id": "sum4",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 93,
+       "accepted": 349,
+       "requests": 1,
+       "acceptance_length": 4.753,
+       "draft_acceptance_rate": 0.5361,
+       "per_pos_rate": [
+        0.849,
+        0.71,
+        0.591,
+        0.516,
+        0.452,
+        0.366,
+        0.269
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.279,
+      "ttft_content_s": 5.692,
+      "wall_s": 6.449,
+      "completion_tokens": 464,
+      "prompt_tokens": 263,
+      "decode_tok_s": 75.0,
+      "finish": "stop",
+      "reasoning_chars": 1317,
+      "output": "Downtown store: 3 deliveries/week (Mon/Wed/Fri), every box/pair checked vs PO; damaged boxes photographed for vendor return in 48h. Release pairs tagged, held until release day (10am open), leftovers move to floor after week 1. Sunday reconciliation; >2-pair gaps trigger Monday recount; report guides reorders/markdowns. Scanning pairs cut recounts by a third.",
+      "id": "sum5",
+      "score": 0.0,
+      "fails": [
+       "chars 361<=280"
+      ],
+      "spec": {
+       "drafts": 101,
+       "accepted": 363,
+       "requests": 1,
+       "acceptance_length": 4.594,
+       "draft_acceptance_rate": 0.5134,
+       "per_pos_rate": [
+        0.851,
+        0.703,
+        0.564,
+        0.426,
+        0.386,
+        0.347,
+        0.317
+       ]
+      }
+     }
+    ]
+   },
+   "levels": []
+  },
+  "counting": {
+   "c1": {
+    "decode_med_tok_s": 130.4,
+    "ttft_med_s": 0.194,
+    "tokens_med": 894,
+    "auto_score": 0.6,
+    "spec": {
+     "drafts": 655,
+     "accepted": 3741,
+     "requests": 5,
+     "acceptance_length": 6.711,
+     "draft_acceptance_rate": 0.8159,
+     "per_pos_rate": [
+      0.956,
+      0.918,
+      0.873,
+      0.826,
+      0.791,
+      0.69,
+      0.658
+     ]
+    },
+    "foreign_requests": 0,
+    "items": [
+     {
+      "ttft_s": 0.192,
+      "ttft_content_s": 5.81,
+      "wall_s": 7.736,
+      "completion_tokens": 1024,
+      "prompt_tokens": 39,
+      "decode_tok_s": 135.6,
+      "finish": "length",
+      "reasoning_chars": 1510,
+      "output": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,",
+      "id": "count1",
+      "score": 0.0,
+      "fails": [
+       "sequence mismatch (150 numbers)"
+      ],
+      "spec": {
+       "drafts": 144,
+       "accepted": 885,
+       "requests": 1,
+       "acceptance_length": 7.146,
+       "draft_acceptance_rate": 0.878,
+       "per_pos_rate": [
+        0.972,
+        0.917,
+        0.903,
+        0.875,
+        0.84,
+        0.826,
+        0.812
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.18,
+      "ttft_content_s": 4.658,
+      "wall_s": 6.605,
+      "completion_tokens": 761,
+      "prompt_tokens": 32,
+      "decode_tok_s": 118.3,
+      "finish": "stop",
+      "reasoning_chars": 1042,
+      "output": "150\n149\n148\n147\n146\n145\n144\n143\n142\n141\n140\n139\n138\n137\n136\n135\n134\n133\n132\n131\n130\n129\n128\n127\n126\n125\n124\n123\n122\n121\n120\n119\n118\n117\n116\n115\n114\n113\n112\n111\n110\n109\n108\n107\n106\n105\n104\n103\n102\n101\n100\n99\n98\n97\n96\n95\n94\n93\n92\n91\n90\n89\n88\n87\n86\n85\n84\n83\n82\n81\n80\n79\n78\n77\n76\n75\n74\n73\n72\n71\n70\n69\n68\n67\n66\n65\n64\n63\n62\n61\n60\n59\n58\n57\n56\n55\n54\n53\n52\n51\n50\n49\n48\n47\n46\n45\n44\n43\n42\n41\n40\n39\n38\n37\n36\n35\n34\n33\n32\n31\n30\n29\n28\n27\n26\n25\n24\n23\n22\n21\n20\n19\n18\n17\n16\n15\n14\n13\n12\n11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1",
+      "id": "count2",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 123,
+       "accepted": 638,
+       "requests": 1,
+       "acceptance_length": 6.187,
+       "draft_acceptance_rate": 0.741,
+       "per_pos_rate": [
+        0.935,
+        0.878,
+        0.846,
+        0.764,
+        0.707,
+        0.545,
+        0.512
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.198,
+      "ttft_content_s": 4.46,
+      "wall_s": 7.037,
+      "completion_tokens": 894,
+      "prompt_tokens": 32,
+      "decode_tok_s": 130.6,
+      "finish": "stop",
+      "reasoning_chars": 1094,
+      "output": "2 4 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 42 44 46 48 50 52 54 56 58 60 62 64 66 68 70 72 74 76 78 80 82 84 86 88 90 92 94 96 98 100 102 104 106 108 110 112 114 116 118 120 122 124 126 128 130 132 134 136 138 140 142 144 146 148 150 152 154 156 158 160 162 164 166 168 170 172 174 176 178 180 182 184 186 188 190 192 194 196 198 200 202 204 206 208 210 212 214 216 218 220 222 224 226 228 230 232 234 236 238 240 242 244 246 248 250 252 254 256 258 260 262 264 266 268 270 272 274 276 278 280 282 284 286 288 290 292 294 296 298 300 302 304 306 308 310 312 314 316 318 320 322 324 326 328 330 332 334 336 338 340 342 344 346 348 350 352 354 356 358 360 362 364 366 368 370 372 374 376 378 380 382 384 386 388 390 392 394 396 398 400",
+      "id": "count3",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 132,
+       "accepted": 763,
+       "requests": 1,
+       "acceptance_length": 6.78,
+       "draft_acceptance_rate": 0.8258,
+       "per_pos_rate": [
+        0.97,
+        0.955,
+        0.909,
+        0.856,
+        0.833,
+        0.652,
+        0.606
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.2,
+      "ttft_content_s": 8.909,
+      "wall_s": 8.909,
+      "completion_tokens": 1024,
+      "prompt_tokens": 35,
+      "decode_tok_s": 117.5,
+      "finish": "length",
+      "reasoning_chars": 1714,
+      "output": "",
+      "id": "count4",
+      "score": 0.0,
+      "fails": [
+       "sequence mismatch (0 numbers)"
+      ],
+      "spec": {
+       "drafts": 155,
+       "accepted": 870,
+       "requests": 1,
+       "acceptance_length": 6.613,
+       "draft_acceptance_rate": 0.8018,
+       "per_pos_rate": [
+        0.968,
+        0.935,
+        0.852,
+        0.813,
+        0.774,
+        0.658,
+        0.613
+       ]
+      }
+     },
+     {
+      "ttft_s": 0.194,
+      "ttft_content_s": 3.54,
+      "wall_s": 5.439,
+      "completion_tokens": 685,
+      "prompt_tokens": 35,
+      "decode_tok_s": 130.4,
+      "finish": "stop",
+      "reasoning_chars": 907,
+      "output": "101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250",
+      "id": "count5",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 101,
+       "accepted": 585,
+       "requests": 1,
+       "acceptance_length": 6.792,
+       "draft_acceptance_rate": 0.8274,
+       "per_pos_rate": [
+        0.921,
+        0.891,
+        0.851,
+        0.812,
+        0.792,
+        0.772,
+        0.752
+       ]
+      }
+     }
+    ]
+   },
+   "levels": []
+  }
+ }
+}

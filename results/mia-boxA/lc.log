@@ -1,0 +1,6 @@
+mia-boxA  longctx: 3.275 chars/token (tokenize)
+context  tokens   TTFT cold  prefill t/s TTFT cached  cached    decode tok/s [CI]        step ms   tok/step
+8K       8161.0   2.519      3239.8      2.531        14.0      -                        -         -
+32K      32704.0  11.004     2972.0      1.61         28686.0   62.1 [53.5, 72.1]        -         -
+128K     130922.0 58.807     2226.3      30.695       63502.0   46.3 [37.0, 57.9]        -         -
+wrote $BENCH_ROOT/results/mia-boxA/longctx.json (5.3 min)

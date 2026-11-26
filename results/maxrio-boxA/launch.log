@@ -1,0 +1,8 @@
+tensorfold-1.3.4-linux-aarch64.tar.gz: OK
+++ id -u
+++ id -g
++ docker run -d --name inkling-exl3-tf --restart no --gpus all --user UID:GID --cap-drop ALL --security-opt no-new-privileges:true --read-only --tmpfs /tmp:size=2g,mode=1777 --shm-size 1g -p 127.0.0.1:8080:8080 -e HOME=/scratch -e XDG_CACHE_HOME=/scratch -e CUDA_CACHE_PATH=/scratch/nv -v $BENCH_ROOT/engines/maxrio/tensorfold-1.3.4-linux-aarch64:/engine:ro -v $BENCH_ROOT/models/maxrio-exl3-4.0bpw:/model:ro -v $BENCH_ROOT/models/maxrio-dflash2-fp8:/drafter:ro -v $BENCH_ROOT/src/maxrio:/recipe:ro -v $BENCH_ROOT/cache/maxrio:/scratch nvcr.io/nvidia/pytorch@sha256:2140e699b3beaf7f96a0081fd9c9406bc3832b435cdb60dfa2d261f7d2f34a1c bash -c 'set -e; sel=$(python3 -I /recipe/tools/recipes.py --startup 1048576 /engine/bin/tensorfold-native plan /model                --device-mib 124610 --compute-capability 121 --parallel 8 --kv-cache fp8 --json --unified --drafter /drafter                --free-mib 120068); echo "planner: $sel"; read -r verdict pool <<< "$sel";                exec /engine/bin/tensorfold-native serve /model --no-update-check --config /recipe/configs/dgx-spark.toml                --context $verdict --parallel 8 --kv-cache fp8 --host 0.0.0.0 --port 8080 --name inkling-2-mini --drafter /drafter'
+c25b7039bdfd4981fe0a1a67a12bd1b8de56887288e1983ec02601709c664164
++ set +x
+inkling-exl3-tf
+inkling-exl3-tf

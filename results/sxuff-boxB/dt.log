@@ -1,0 +1,11 @@
+prose      c1  aggregate    36.5 tok/s  per-stream   35.9  ttft 0.204 s  failed 0
+prose      c8  aggregate   122.5 tok/s  per-stream   16.8  ttft 0.704 s  failed 0
+prose      c24 aggregate   131.5 tok/s  per-stream   17.9  ttft 30.19 s  failed 0
+code       c1  aggregate    41.8 tok/s  per-stream   42.5  ttft 0.198 s  failed 0
+code       c8  aggregate   133.9 tok/s  per-stream   19.7  ttft 1.536 s  failed 0
+code       c24 aggregate   154.6 tok/s  per-stream   21.0  ttft 25.095 s  failed 0
+wrote $BENCH_ROOT/results/sxuff-boxB/decode.json
+| prompt type | c1 | c8 | c24 |
+|---|---:|---:|---:|
+| prose | 35.9 | 122.5 (16.8) | 131.5 (17.9) |
+| code | 42.5 | 133.9 (19.7) | 154.6 (21.0) |

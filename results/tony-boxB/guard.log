@@ -1,0 +1,3 @@
+tony-boxB-guard: {"failed": 0, "valid_decode": 30, "ALL": {"n": 30, "median_tok_s": 48.51, "geomean_tok_s": 53.03, "aggregate_tok_s": 51.02, "median_ttft_ms": 164.6, "truncated_frac": 0.967, "reasoning_token_frac": 0.77, "reasoning_char_frac": 0.829, "median_step_ms": 60.51, "median_tokens_per_step": 2.905, "steps_source": "stream"}, "sentinel": {"n": 2, "identical_text": 2, "drift_pct_identical": -0.195, "drift_pct_all": -0.195}}
+tony-boxB-guard: quality guard 30/30 passed
+wrote $BENCH_ROOT/results/tony-boxB/guard.json (2.2 min)

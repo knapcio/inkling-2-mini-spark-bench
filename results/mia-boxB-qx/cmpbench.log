@@ -1,0 +1,26 @@
+== 2026-11-26T17:05:50+01:00 quality inkqc
+[inkqc mia-boxB-qx seed 1] 285/295 {'gsm8k': [196, 200], 'qeval': [69, 75], 'lc': [20, 20]} in 919.1 s; length 6, failed 0
+[inkqc mia-boxB-qx seed 2] 284/295 {'gsm8k': [194, 200], 'qeval': [70, 75], 'lc': [20, 20]} in 941.5 s; length 5, failed 0
+[inkqc mia-boxB-qx seed 3] 284/295 {'gsm8k': [194, 200], 'qeval': [70, 75], 'lc': [20, 20]} in 901.9 s; length 3, failed 0
+== 2026-11-26T17:51:53+01:00 cross-harness
+template {'none': 576, 'low': 598, 'high': 1745}
+top {'none': 576, 'low': 598, 'high': 1745}
+  [mia-boxB-qx] c1 sum1    score=1.00 ttft 0.27s decode   80.5 tok/s   474 tok AL -
+  [mia-boxB-qx] c1 sum2    score=0.00 ttft 0.26s decode  109.4 tok/s  1024 tok AL - fails: words 0 in 20-80; paragraphs=1
+  [mia-boxB-qx] c1 sum3    score=1.00 ttft 0.26s decode   78.7 tok/s   318 tok AL -
+  [mia-boxB-qx] c1 sum4    score=1.00 ttft 0.25s decode   76.0 tok/s   393 tok AL -
+  [mia-boxB-qx] c1 sum5    score=0.00 ttft 0.24s decode   93.8 tok/s   539 tok AL - fails: chars 333<=280
+  !! -5 foreign request(s) during summary c1
+  [mia-boxB-qx] summary   c1: decode 80.5 tok/s, AL None, auto 0.6
+  [mia-boxB-qx] c1 count1  score=0.00 ttft 0.15s decode  162.2 tok/s  1024 tok AL - fails: sequence mismatch (159 numbers)
+  [mia-boxB-qx] c1 count2  score=1.00 ttft 0.14s decode  144.1 tok/s   724 tok AL -
+  [mia-boxB-qx] c1 count3  score=1.00 ttft 0.14s decode  144.9 tok/s   910 tok AL -
+  [mia-boxB-qx] c1 count4  score=1.00 ttft 0.14s decode  129.7 tok/s   812 tok AL -
+  [mia-boxB-qx] c1 count5  score=1.00 ttft 0.14s decode  158.1 tok/s   691 tok AL -
+  !! -5 foreign request(s) during counting c1
+  [mia-boxB-qx] counting  c1: decode 144.9 tok/s, AL None, auto 0.8
+[mia-boxB-qx] -> $BENCH_ROOT/results/mia-boxB-qx/tonybench/bench_mia-boxB-qx.json
+mia-boxB-qx-warm2: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 56.43, "geomean_tok_s": 57.98, "aggregate_tok_s": 57.3, "median_ttft_ms": 69.1, "truncated_frac": 0.918, "reasoning_token_frac": 0.672, "reasoning_char_frac": 0.742, "median_step_ms": 38.09, "median_tokens_per_step": 2.179, "steps_source": "stream"}, "sentinel": {"n": 4, "identical_text": 4, "drift_pct_identical": 1.28, "drift_pct_all": 1.28}}
+wrote $BENCH_ROOT/results/mia-boxB-qx/speedbench-warm2.json (5.9 min)
+== 2026-11-26T18:02:58+01:00 done
+worst MemAvailable: 2026-11-26T17:12:56+01:00	46.10

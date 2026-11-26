@@ -1,0 +1,8 @@
+recipe ours label knapcio-boxA-q host box-A start 2026-11-26T13:37:11+01:00
+pre MemAvailable 117 GiB
+0 %, 208 MHz, 3003 MHz, 51
+ready_s 135
+MemAvailable:    5694368 kB
+image sha256:efac853b46811ccb760545b7b29e7119bdf907537ccf6e863fac3011fe8b98de lmsysorg/sglang@sha256:efac853b46811ccb760545b7b29e7119bdf907537ccf6e863fac3011fe8b98de
+end 2026-11-26T13:59:35+01:00 post-containers: [none of this recipe] MemAvailable 117.9 GiB
+DONE

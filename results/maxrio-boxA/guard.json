@@ -1,0 +1,12230 @@
+{
+ "schema": "speedbench-result/1",
+ "tool_version": "0.3.0",
+ "label": "maxrio-boxA-guard",
+ "block": null,
+ "run_id": "8ae75b1f0674450a810063206b786037-maxrio-boxA-guard",
+ "session_id": "8ae75b1f0674450a810063206b786037",
+ "arms_in_session": [
+  "maxrio-boxA-guard"
+ ],
+ "started": "2026-11-26T18:25:41+01:00",
+ "elapsed_s": 120.4,
+ "prompt_set": {
+  "version": "speedbench-v1",
+  "sha256": "07dc37be5a53d2681d462412fc5f94c69540e7c20233eee84df8f6b7118b73e2",
+  "n_selected": 30
+ },
+ "settings": {
+  "mode": "quick",
+  "max_tokens": 160,
+  "temperature": 0.0,
+  "top_p": null,
+  "effort": "low",
+  "effort_field": "template",
+  "conc": 1,
+  "repeats": 1,
+  "variants": 1,
+  "prime": true,
+  "skip_tools": false,
+  "categories": null,
+  "sentinels": 2,
+  "seeds": null,
+  "extra_body": {},
+  "expected_jobs": 30,
+  "metrics": false,
+  "preregister": "tok",
+  "tps_margin": 2.0,
+  "warmup_prefill": 8192,
+  "isolate": null,
+  "quality_guard": {
+   "max_tokens": 512
+  }
+ },
+ "arm": {
+  "url": "http://127.0.0.1:8080",
+  "model": "inkling-2-mini",
+  "extra_body": {},
+  "continuous_usage": true,
+  "engine": "tensorfold",
+  "stats_field": null
+ },
+ "meta": {
+  "date": "2026-11-26T18:27:42+01:00",
+  "mode": "quick",
+  "model": "inkling-2-mini",
+  "quant": "unknown",
+  "engine": "tensorfold",
+  "engine_version": "unknown",
+  "engine_commit": "unknown",
+  "config": "",
+  "hardware": "1x DGX Spark (GB10)",
+  "thinking": "unknown",
+  "effort": "low",
+  "host_compacted": "unknown",
+  "fresh_boot": "unknown",
+  "clock_policy": "host cap 2200 MHz (unchanged)",
+  "notes": "compare-20261126 maxrio-boxA",
+  "tool_version": "0.3.0",
+  "client": {
+   "host": "box-A",
+   "python": "3.12.3",
+   "platform": "Linux-6.17.0-1032-nvidia-aarch64-with-glibc2.39"
+  }
+ },
+ "request_template": {
+  "model": "inkling-2-mini",
+  "stream": true,
+  "max_tokens": 160,
+  "temperature": 0.0,
+  "stream_options": {
+   "include_usage": true,
+   "continuous_usage_stats": true
+  },
+  "chat_template_kwargs": {
+   "reasoning_effort": "low"
+  }
+ },
+ "server": {
+  "url": "http://127.0.0.1:8080",
+  "models": {
+   "object": "list",
+   "data": [
+    {
+     "id": "inkling-2-mini",
+     "object": "model",
+     "created": 1795713941,
+     "owned_by": "tensorfold",
+     "capabilities": {
+      "text_generation": true,
+      "context_fitted": false,
+      "call_gates": false,
+      "loop_guard": true,
+      "thinking_budget": true,
+      "reasoning": true,
+      "reasoning_optional": false,
+      "answer_limit": true,
+      "structures": true,
+      "logprobs": false,
+      "penalties": false,
+      "prompt_logprobs": false,
+      "prompt_cache": true,
+      "cache_salt": false,
+      "warm_turns": false,
+      "plain_only": false,
+      "decides": false,
+      "pictures": false,
+      "greedy_only": false,
+      "slide_conversations": false,
+      "vision": false,
+      "speech": false,
+      "embeddings": false,
+      "readouts": false,
+      "framed_structures": true,
+      "rerank": false,
+      "thinking_switch": true,
+      "thinking_applicable": false
+     },
+     "context_length": 1048576,
+     "max_model_len": 1048576,
+     "reasoning": {
+      "default_enabled": true,
+      "supported_efforts": [
+       "max",
+       "xhigh",
+       "high",
+       "medium",
+       "low",
+       "minimal"
+      ]
+     },
+     "input_types": [
+      "text"
+     ]
+    }
+   ]
+  },
+  "server_header": "TensorFold",
+  "model": "inkling-2-mini",
+  "engine": "tensorfold",
+  "metrics_families": []
+ },
+ "client": {
+  "host": "box-A",
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-1032-nvidia-aarch64-with-glibc2.39"
+ },
+ "summary": {
+  "requests": 30,
+  "failed": 0,
+  "valid_decode": 30,
+  "exact_boundary": 0,
+  "errors": [],
+  "agentic": {
+   "n": 4,
+   "median_tok_s": 72.43,
+   "geomean_tok_s": 76.58,
+   "aggregate_tok_s": 66.37,
+   "median_ttft_ms": 226.5,
+   "truncated_frac": 0.75,
+   "reasoning_token_frac": 0.599,
+   "reasoning_char_frac": 0.796,
+   "median_step_ms": 48.93,
+   "median_tokens_per_step": 3.54,
+   "steps_source": "stream"
+  },
+  "code": {
+   "n": 6,
+   "median_tok_s": 69.05,
+   "geomean_tok_s": 71.3,
+   "aggregate_tok_s": 70.33,
+   "median_ttft_ms": 161.4,
+   "truncated_frac": 1.0,
+   "reasoning_token_frac": 0.683,
+   "reasoning_char_frac": 0.713,
+   "median_step_ms": 47.0,
+   "median_tokens_per_step": 3.245,
+   "steps_source": "stream"
+  },
+  "longctx": {
+   "n": 4,
+   "median_tok_s": 61.69,
+   "geomean_tok_s": 63.93,
+   "aggregate_tok_s": 62.99,
+   "median_ttft_ms": 248.4,
+   "truncated_frac": 1.0,
+   "reasoning_token_frac": 1.0,
+   "reasoning_char_frac": 1.0,
+   "median_step_ms": 50.86,
+   "median_tokens_per_step": 3.086,
+   "steps_source": "stream"
+  },
+  "multilingual": {
+   "n": 4,
+   "median_tok_s": 58.13,
+   "geomean_tok_s": 58.71,
+   "aggregate_tok_s": 58.26,
+   "median_ttft_ms": 157.9,
+   "truncated_frac": 1.0,
+   "reasoning_token_frac": 0.741,
+   "reasoning_char_frac": 0.808,
+   "median_step_ms": 44.31,
+   "median_tokens_per_step": 2.624,
+   "steps_source": "stream"
+  },
+  "prose": {
+   "n": 8,
+   "median_tok_s": 62.54,
+   "geomean_tok_s": 60.86,
+   "aggregate_tok_s": 60.73,
+   "median_ttft_ms": 154.6,
+   "truncated_frac": 1.0,
+   "reasoning_token_frac": 0.709,
+   "reasoning_char_frac": 0.721,
+   "median_step_ms": 43.97,
+   "median_tokens_per_step": 2.718,
+   "steps_source": "stream"
+  },
+  "structured": {
+   "n": 4,
+   "median_tok_s": 67.58,
+   "geomean_tok_s": 67.35,
+   "aggregate_tok_s": 66.9,
+   "median_ttft_ms": 162.8,
+   "truncated_frac": 1.0,
+   "reasoning_token_frac": 0.906,
+   "reasoning_char_frac": 0.938,
+   "median_step_ms": 47.56,
+   "median_tokens_per_step": 3.257,
+   "steps_source": "stream"
+  },
+  "ALL": {
+   "n": 30,
+   "median_tok_s": 63.46,
+   "geomean_tok_s": 65.77,
+   "aggregate_tok_s": 63.88,
+   "median_ttft_ms": 159.9,
+   "truncated_frac": 0.967,
+   "reasoning_token_frac": 0.759,
+   "reasoning_char_frac": 0.807,
+   "median_step_ms": 46.02,
+   "median_tokens_per_step": 2.918,
+   "steps_source": "stream"
+  },
+  "sentinel": {
+   "n": 2,
+   "identical_text": 2,
+   "drift_pct_identical": -0.451,
+   "drift_pct_all": -0.451
+  }
+ },
+ "requests": [
+  {
+   "key": "agentic-01",
+   "id": "agentic-01",
+   "category": "agentic",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 0,
+   "t_wall": 12.3,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 699,
+    "cached_tokens": 512,
+    "error": null
+   },
+   "ttft_s": 0.2998960280092433,
+   "decode_s": 0.38356686697807163,
+   "total_s": 0.6835621100035496,
+   "prompt_tokens": 699,
+   "completion_tokens": 51,
+   "cached_tokens": 512,
+   "reasoning_tokens": 12,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "tool_calls",
+   "done_marker": true,
+   "n_chunks": 5,
+   "n_events": 9,
+   "n_steps": 5,
+   "reasoning_chars": 33,
+   "content_chars": 0,
+   "tool_calls": 1,
+   "sha256": "57c38ed7182affef6e5a528defd9671589c0e1621b32299eeaa64804cee5713e",
+   "text": {
+    "reasoning": "Let me look at the test file too.",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "read_file",
+      "arguments": "{\"path\":\"tests/test_invoice.py\"}"
+     }
+    ]
+   },
+   "chunks": [
+    [
+     299.9,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     350.12,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     406.96,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     683.45,
+     0,
+     -1,
+     "t"
+    ],
+    [
+     683.46,
+     32,
+     -1,
+     "t"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 50,
+   "tok_s": 130.3553677457195,
+   "steps_stream": 5,
+   "steps_source": "stream",
+   "step_ms": 76.71337339561433,
+   "tokens_per_step": 10.0,
+   "valid_decode": true
+  },
+  {
+   "key": "longctx-07",
+   "id": "longctx-07",
+   "category": "longctx",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 1,
+   "t_wall": 13.23,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 1626,
+    "cached_tokens": 1536,
+    "error": null
+   },
+   "ttft_s": 0.23399312398396432,
+   "decode_s": 1.9235610669711605,
+   "total_s": 2.1576444630045444,
+   "prompt_tokens": 1626,
+   "completion_tokens": 160,
+   "cached_tokens": 1536,
+   "reasoning_tokens": 160,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 37,
+   "n_events": 40,
+   "n_steps": 36,
+   "reasoning_chars": 587,
+   "content_chars": 0,
+   "tool_calls": 0,
+   "sha256": "625684212fb1f7022620eaa59e3ede96c22d6c40e0cf2345a664348fb87ce8c8",
+   "text": {
+    "reasoning": "The user wants me to continue a fictional chronicle of Leon and Bruno for ten more days (Day 56-65), in the same style, then write a short ending.\n\nThe style: \"Day N. At the [location], Leon and Bruno [action]. [weather/detail].\"\n\nLocations: orchard, salt marsh, night market, old ferry dock, frozen canal, lighthouse, railway bridge, library tower.\n\nActions: wrote a letter they never sent; lost the key and found it in a loaf of bread; traded a compass for a lantern; argued about whether to turn back; watched the tide uncover a stone stair; found a map drawn on the back of a recipe;",
+    "content": "",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     233.99,
+     29,
+     -1,
+     "r"
+    ],
+    [
+     290.06,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     346.03,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     401.27,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     458.33,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     514.17,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     563.33,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     614.84,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     665.16,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     718.08,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     766.78,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     817.07,
+     26,
+     -1,
+     "r"
+    ],
+    [
+     867.71,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     915.78,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     966.77,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1018.63,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1069.32,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     1120.28,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     1178.31,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1227.67,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1282.44,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1336.74,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     1389.66,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     1445.27,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     1496.53,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1550.69,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     1604.74,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     1659.88,
+     31,
+     -1,
+     "r"
+    ],
+    [
+     1714.22,
+     24,
+     -1,
+     "r"
+    ],
+    [
+     1767.94,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1834.99,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1895.35,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     1953.37,
+     35,
+     -1,
+     "r"
+    ],
+    [
+     2011.68,
+     26,
+     -1,
+     "r"
+    ],
+    [
+     2069.64,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     2125.31,
+     27,
+     -1,
+     "r"
+    ],
+    [
+     2157.55,
+     8,
+     -1,
+     "r"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 82.65919015004884,
+   "steps_stream": 36,
+   "steps_source": "stream",
+   "step_ms": 53.43225186031001,
+   "tokens_per_step": 4.416666666666667,
+   "valid_decode": true
+  },
+  {
+   "key": "multilingual-03",
+   "id": "multilingual-03",
+   "category": "multilingual",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 2,
+   "t_wall": 15.57,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 38,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.15656643599504605,
+   "decode_s": 2.5091065909946337,
+   "total_s": 2.665841187001206,
+   "prompt_tokens": 38,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 93,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 55,
+   "n_events": 58,
+   "n_steps": 54,
+   "reasoning_chars": 412,
+   "content_chars": 248,
+   "tool_calls": 0,
+   "sha256": "22c7e73baf8d6fd2281254d4ca67172faff93e81bf428bea8a526c1c88171d6b",
+   "text": {
+    "reasoning": "The user asks in French to write a blog article on pros and cons of electric bikes in the city. Need answer in French. Need produce final only. Content: balanced article with title, intro, advantages (mobility, health, environment, cost, time), disadvantages (cost, maintenance, battery, space, safety, traffic), conclusion. Keep moderate length. Ensure no unsupported claims too specific. Mention urban context.",
+    "content": "# Vélo électrique en ville : quels avantages, quels inconvénients ?\n\nLe vélo électrique séduit de plus en plus de citadins. Il combine la praticité du vélo et l’assistance d’un moteur, ce qui en fait une alternative intéressante à la voiture ou aux",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     156.57,
+     26,
+     -1,
+     "r"
+    ],
+    [
+     203.89,
+     24,
+     -1,
+     "r"
+    ],
+    [
+     252.6,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     303.79,
+     26,
+     -1,
+     "r"
+    ],
+    [
+     354.29,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     404.52,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     456.34,
+     29,
+     -1,
+     "r"
+    ],
+    [
+     502.98,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     548.65,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     595.5,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     642.79,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     685.42,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     726.51,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     771.98,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     813.61,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     855.41,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     899.23,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     942.09,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     982.03,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     1022.46,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1063.47,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1106.7,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     1151.83,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1198.51,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1240.59,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     1287.04,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     1333.43,
+     24,
+     -1,
+     "r"
+    ],
+    [
+     1379.09,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1421.76,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     1475.42,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     1521.61,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     1564.8,
+     23,
+     -1,
+     "c"
+    ],
+    [
+     1607.53,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     1647.65,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     1702.13,
+     15,
+     -1,
+     "c"
+    ],
+    [
+     1755.0,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     1805.47,
+     19,
+     -1,
+     "c"
+    ],
+    [
+     1854.86,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1919.87,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     1973.3,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     2022.03,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     2070.88,
+     13,
+     -1,
+     "c"
+    ],
+    [
+     2116.46,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     2162.67,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     2209.76,
+     16,
+     -1,
+     "c"
+    ],
+    [
+     2256.15,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     2311.45,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     2363.19,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     2421.14,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     2467.02,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     2507.34,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     2550.25,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2599.81,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     2636.74,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     2665.67,
+     4,
+     -1,
+     "c"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 63.369169157923615,
+   "steps_stream": 54,
+   "steps_source": "stream",
+   "step_ms": 46.464936870270996,
+   "tokens_per_step": 2.9444444444444446,
+   "valid_decode": true
+  },
+  {
+   "key": "prose-04",
+   "id": "prose-04",
+   "category": "prose",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 3,
+   "t_wall": 18.34,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 38,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.1595448029693216,
+   "decode_s": 2.9943464469979517,
+   "total_s": 3.153999824950006,
+   "prompt_tokens": 38,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 84,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 69,
+   "n_events": 72,
+   "n_steps": 68,
+   "reasoning_chars": 364,
+   "content_chars": 309,
+   "tool_calls": 0,
+   "sha256": "7bfd19fa8337eeacbcbf81ca8a7c909c697b8679b574d2431b27b64458dfb914",
+   "text": {
+    "reasoning": "The user asks for a descriptive scene from the farmer's perspective. Need answer creative writing. Need ensure no disallowed content. Describe sensory details, emotional stakes, wheat field, summer thunderstorm. Keep moderate length. Mention ownership, worry about crop, sensory: heat, smell, wind, thunder, rain, relief/fear. Avoid claiming real-time. Final only.",
+    "content": "The farmer feels the storm before he sees it: a pressure change in his ears, the heat going strange and heavy, the wheat bending in a slow, restless wave. He stands at the edge of the field with his hat in his hand, watching the sky stack up—dark bruises over the horizon, then a curtain of gray that swallows",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     159.54,
+     31,
+     -1,
+     "r"
+    ],
+    [
+     205.01,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     253.75,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     301.53,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     353.34,
+     34,
+     -1,
+     "r"
+    ],
+    [
+     400.05,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     445.32,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     497.8,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     557.13,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     608.76,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     653.35,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     699.13,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     749.72,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     798.85,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     848.51,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     901.82,
+     36,
+     -1,
+     "r"
+    ],
+    [
+     951.04,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     995.64,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1045.14,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1102.42,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1149.39,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1211.51,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1256.92,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1303.5,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1343.24,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1385.02,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     1428.88,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1473.69,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     1513.74,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1559.73,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1603.31,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1649.02,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1649.06,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     1691.4,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1734.19,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     1776.25,
+     20,
+     -1,
+     "c"
+    ],
+    [
+     1818.72,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     1862.32,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     1905.52,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1956.6,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     2003.94,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     2046.61,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2088.53,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2131.25,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     2169.09,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2199.76,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2240.13,
+     16,
+     -1,
+     "c"
+    ],
+    [
+     2279.38,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2328.16,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     2374.11,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2415.84,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     2457.39,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     2495.6,
+     15,
+     -1,
+     "c"
+    ],
+    [
+     2535.94,
+     19,
+     -1,
+     "c"
+    ],
+    [
+     2577.09,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2617.95,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     2671.18,
+     18,
+     -1,
+     "c"
+    ],
+    [
+     2712.23,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2750.52,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2789.25,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2829.35,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2868.73,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     2909.5,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2957.41,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     3000.97,
+     17,
+     -1,
+     "c"
+    ],
+    [
+     3042.88,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     3080.54,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     3123.67,
+     13,
+     -1,
+     "c"
+    ],
+    [
+     3153.89,
+     1,
+     -1,
+     "c"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 53.100068016314204,
+   "steps_stream": 68,
+   "steps_source": "stream",
+   "step_ms": 44.03450657349929,
+   "tokens_per_step": 2.338235294117647,
+   "valid_decode": true
+  },
+  {
+   "key": "longctx-09",
+   "id": "longctx-09",
+   "category": "longctx",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 4,
+   "t_wall": 21.61,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 3013,
+    "cached_tokens": 2816,
+    "error": null
+   },
+   "ttft_s": 0.32045903499238193,
+   "decode_s": 2.9633939880295657,
+   "total_s": 3.283986927010119,
+   "prompt_tokens": 3013,
+   "completion_tokens": 160,
+   "cached_tokens": 2816,
+   "reasoning_tokens": 160,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 58,
+   "n_events": 61,
+   "n_steps": 57,
+   "reasoning_chars": 597,
+   "content_chars": 0,
+   "tool_calls": 0,
+   "sha256": "2dc376125463486e16ad50d8b28b2713e2dea87b02ad7fbd24817671777ef797",
+   "text": {
+    "reasoning": "The user wants review of a fictional diff. Need explain intent, bugs, restructure. Need inspect diff carefully.\n\nDiff shows many hunks in scheduler/queue.py. Each hunk sets self.retry_N to some value and adds if self.retry_N > self.max_retries: self.log.warning('retry cap hit'). It appears generated/mechanical. Intent: enforce retry cap by warning when retry count exceeds max_retries, and adjust retry values. Bugs:\n- No actual cap enforcement: only logs warning, doesn't clamp/raise/reject. retry values still exceed max_retries.\n- Repeated boilerplate, 36 near-identical blocks; error-prone.\n",
+    "content": "",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     320.46,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     374.12,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     428.32,
+     29,
+     -1,
+     "r"
+    ],
+    [
+     481.99,
+     27,
+     -1,
+     "r"
+    ],
+    [
+     534.46,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     588.75,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     656.09,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     726.94,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     782.75,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     839.65,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     888.44,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     940.09,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     990.56,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1041.57,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1090.72,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1143.59,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1194.74,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     1243.32,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1292.58,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1343.16,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1396.88,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1450.21,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1502.47,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1555.98,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1608.74,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1661.81,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1722.9,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1777.15,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1830.39,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1884.56,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1936.7,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1991.27,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2042.29,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     2094.48,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     2147.64,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     2199.96,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     2255.51,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     2307.35,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2360.52,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     2413.88,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2464.41,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     2519.45,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     2569.61,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2621.44,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2676.52,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2732.24,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2785.76,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2836.19,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     2883.01,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     2928.66,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2974.99,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     3019.23,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     3064.19,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     3112.49,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     3157.31,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     3206.69,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     3252.54,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     3283.85,
+     1,
+     -1,
+     "r"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 53.65469480004009,
+   "steps_stream": 57,
+   "steps_source": "stream",
+   "step_ms": 51.98936821104501,
+   "tokens_per_step": 2.789473684210526,
+   "valid_decode": true
+  },
+  {
+   "key": "multilingual-07",
+   "id": "multilingual-07",
+   "category": "multilingual",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 5,
+   "t_wall": 25.16,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 38,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.15742990403668955,
+   "decode_s": 2.297173020953778,
+   "total_s": 2.4547316770185716,
+   "prompt_tokens": 38,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 122,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 52,
+   "n_events": 55,
+   "n_steps": 51,
+   "reasoning_chars": 550,
+   "content_chars": 39,
+   "tool_calls": 0,
+   "sha256": "f582063e92e28074844fbc0e8a287db5c71b88c1422e98ca9d6da784a24a4dd5",
+   "text": {
+    "reasoning": "The user asks in Chinese for an article introducing benefits of urban rooftop gardens and issues to consider when building. Need answer in Chinese. Need produce article. Ensure no unsafe content. Mention benefits: green space, air quality, temperature regulation, biodiversity, stormwater, mental health, energy, urban identity. Issues: structural load, waterproofing, drainage, irrigation, soil/plants, safety, maintenance, wind/heat, zoning/permits, access, fire, pests, cost. Provide balanced concise article. No citations needed. Need final only.",
+    "content": "城市屋顶花园是把建筑顶部转化为绿色空间的实践，既能缓解城市“热岛效应”，也能为",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     157.43,
+     28,
+     -1,
+     "r"
+    ],
+    [
+     206.93,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     253.72,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     303.98,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     354.08,
+     28,
+     -1,
+     "r"
+    ],
+    [
+     403.58,
+     34,
+     -1,
+     "r"
+    ],
+    [
+     448.72,
+     29,
+     -1,
+     "r"
+    ],
+    [
+     499.61,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     549.02,
+     33,
+     -1,
+     "r"
+    ],
+    [
+     593.96,
+     32,
+     -1,
+     "r"
+    ],
+    [
+     637.77,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     680.88,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     725.64,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     770.8,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     818.82,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     868.89,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     914.11,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     957.2,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1000.99,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     1046.23,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1090.05,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1135.71,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1180.74,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1226.26,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     1272.61,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1320.56,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1365.01,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1413.25,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1458.27,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1500.39,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1541.5,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1587.26,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1633.18,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1677.49,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1723.2,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     1766.94,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     1810.71,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1857.62,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     1901.56,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     1946.51,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     1989.85,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     2032.25,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     2074.5,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2117.34,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2162.13,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     2213.07,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     2260.49,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2302.44,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     2343.76,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     2384.2,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     2425.98,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2454.6,
+     2,
+     -1,
+     "c"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 69.21550904075295,
+   "steps_stream": 51,
+   "steps_source": "stream",
+   "step_ms": 45.04260825399565,
+   "tokens_per_step": 3.1176470588235294,
+   "valid_decode": true
+  },
+  {
+   "key": "prose-08",
+   "id": "prose-08",
+   "category": "prose",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 6,
+   "t_wall": 27.72,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 30,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.1452136900043115,
+   "decode_s": 2.7283700939733535,
+   "total_s": 2.873715399997309,
+   "prompt_tokens": 30,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 106,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 66,
+   "n_events": 69,
+   "n_steps": 65,
+   "reasoning_chars": 465,
+   "content_chars": 246,
+   "tool_calls": 0,
+   "sha256": "fb4e38b00ec7aba26898b871cffe55e5a671fd96f5c0858f90e7356794a4100c",
+   "text": {
+    "reasoning": "The user asks for plain-language explanation of how a phone determines position from satellite signals. Need answer concise. Need ensure accuracy: GPS/GNSS satellites broadcast time/position; phone receives signals from multiple satellites, measures time delay, computes distance, uses trilateration with at least 4 satellites (3 for 2D/3D plus clock correction), triangulates position. Mention not exact, errors. Plain language. No need for more tools. Final only.",
+    "content": "A phone works like a tiny “distance-measuring” device.\n\n- Satellites orbit Earth and constantly broadcast their position and the exact time they sent a signal.\n- Your phone receives signals from several satellites at once.\n- By measuring how long",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     145.21,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     192.94,
+     28,
+     -1,
+     "r"
+    ],
+    [
+     240.83,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     292.69,
+     45,
+     -1,
+     "r"
+    ],
+    [
+     341.9,
+     30,
+     -1,
+     "r"
+    ],
+    [
+     390.89,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     439.74,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     488.08,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     534.4,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     579.39,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     625.4,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     669.23,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     715.74,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     761.35,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     803.09,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     847.8,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     889.79,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     934.83,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     979.8,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1026.01,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1071.43,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1118.17,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     1155.66,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1195.96,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1239.48,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1283.59,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     1323.24,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1362.55,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1402.32,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1443.49,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1485.97,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1538.85,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1578.96,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1622.0,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1663.46,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1705.76,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1745.36,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1785.91,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1826.16,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1870.35,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1870.38,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     1917.39,
+     17,
+     -1,
+     "c"
+    ],
+    [
+     1964.02,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     2019.4,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     2068.2,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     2104.96,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     2144.02,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     2183.04,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     2224.58,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2263.39,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2300.27,
+     15,
+     -1,
+     "c"
+    ],
+    [
+     2338.37,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     2375.64,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2411.91,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     2448.95,
+     14,
+     -1,
+     "c"
+    ],
+    [
+     2486.67,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     2528.79,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2566.4,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     2605.97,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     2646.05,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2683.96,
+     23,
+     -1,
+     "c"
+    ],
+    [
+     2721.54,
+     20,
+     -1,
+     "c"
+    ],
+    [
+     2761.26,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     2800.37,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     2842.09,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2873.58,
+     19,
+     -1,
+     "c"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 58.27655139279388,
+   "steps_stream": 65,
+   "steps_source": "stream",
+   "step_ms": 41.974924522666974,
+   "tokens_per_step": 2.4461538461538463,
+   "valid_decode": true
+  },
+  {
+   "key": "structured-05",
+   "id": "structured-05",
+   "category": "structured",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 7,
+   "t_wall": 30.7,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 46,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.1662755100405775,
+   "decode_s": 2.430089949979447,
+   "total_s": 2.5965259239892475,
+   "prompt_tokens": 46,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 160,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 53,
+   "n_events": 56,
+   "n_steps": 52,
+   "reasoning_chars": 630,
+   "content_chars": 0,
+   "tool_calls": 0,
+   "sha256": "50a4969d9c59eb1999ab9f7b5bde0780e3fec1bc0559fe8cf538747e3333aa14",
+   "text": {
+    "reasoning": "The user asks for a JSON Schema draft 2020-12 for an event-ticketing order with buyer, tickets, seats, payment and refund policy. Need produce schema. Need ensure valid JSON Schema. We can craft concise but complete. Need include $schema, title, type object, required, properties: orderId, eventId, buyer {name,email,phone?}, tickets array items {type, quantity, price?}, seats array {section,row,number}, payment {method,status,amount,currency,transactionId}, refundPolicy {type, windowHours, percentage, conditions?}. Use draft 2020-12. Add definitions maybe. Need ensure valid JSON. No markdown? Can provide code block. Need be",
+    "content": "",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     166.28,
+     24,
+     -1,
+     "r"
+    ],
+    [
+     215.0,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     265.16,
+     29,
+     -1,
+     "r"
+    ],
+    [
+     315.54,
+     28,
+     -1,
+     "r"
+    ],
+    [
+     365.61,
+     40,
+     -1,
+     "r"
+    ],
+    [
+     412.32,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     461.1,
+     31,
+     -1,
+     "r"
+    ],
+    [
+     515.06,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     565.54,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     626.51,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     678.26,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     729.34,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     773.38,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     817.46,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     865.01,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     914.59,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     962.22,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1010.28,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1057.27,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1102.82,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1148.54,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1195.53,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1245.09,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1293.13,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1341.38,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     1387.13,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1432.73,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     1483.93,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1533.71,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     1578.6,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1628.61,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1678.59,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     1724.31,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1772.58,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1824.06,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1874.93,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     1925.39,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1972.15,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     2017.17,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2061.4,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     2103.98,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     2147.41,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     2188.79,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2231.14,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2272.14,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2315.42,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2356.09,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     2401.96,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2444.59,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     2485.97,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     2526.98,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     2566.55,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     2596.37,
+     8,
+     -1,
+     "r"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 65.42967679091252,
+   "steps_stream": 52,
+   "steps_source": "stream",
+   "step_ms": 46.73249903806629,
+   "tokens_per_step": 3.0576923076923075,
+   "valid_decode": true
+  },
+  {
+   "key": "multilingual-01",
+   "id": "multilingual-01",
+   "category": "multilingual",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 8,
+   "t_wall": 33.41,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 39,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.16106317198136821,
+   "decode_s": 3.006174637004733,
+   "total_s": 3.1673487049993128,
+   "prompt_tokens": 39,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 160,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 70,
+   "n_events": 73,
+   "n_steps": 69,
+   "reasoning_chars": 735,
+   "content_chars": 0,
+   "tool_calls": 0,
+   "sha256": "2e2ca9b6a2603e1ffc4afbb79f2bf9a48f32f502e61d6860e01bad1db3c53f41",
+   "text": {
+    "reasoning": "The user asks in German for a detailed explanation of how a rooftop solar system works and what to consider when buying. Need answer in German, detailed but concise enough. Need explain components: PV modules, inverter, mounting, wiring, grid connection, battery optional, monitoring. Process: sunlight -> photovoltaic effect in cells -> DC -> inverter -> AC -> household/grid; excess fed to grid, net metering. Buying considerations: roof orientation/tilt/shading, size/kWp, efficiency, warranty, inverter type, quality/certification, installation cost, permits, maintenance, battery, financing, local regulations, monitoring, resale. Mention not medical/legal advice maybe not needed. Ensure no unsupported claims. Provide structured",
+    "content": "",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     161.06,
+     27,
+     -1,
+     "r"
+    ],
+    [
+     210.14,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     256.64,
+     35,
+     -1,
+     "r"
+    ],
+    [
+     306.24,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     355.61,
+     40,
+     -1,
+     "r"
+    ],
+    [
+     405.62,
+     35,
+     -1,
+     "r"
+    ],
+    [
+     455.58,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     510.11,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     570.89,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     619.3,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     667.07,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     713.43,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     772.45,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     819.6,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     864.84,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     912.65,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     956.04,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1003.83,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1048.13,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     1095.75,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1145.89,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1193.96,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1239.33,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1279.46,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1318.2,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1356.66,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     1396.87,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     1435.94,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     1479.65,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1521.95,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1566.14,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1625.72,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1673.25,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1731.27,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1779.37,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1823.18,
+     24,
+     -1,
+     "r"
+    ],
+    [
+     1864.73,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1905.64,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1946.71,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1991.44,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2041.65,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     2086.97,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     2128.07,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     2166.87,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     2208.84,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     2247.4,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     2289.14,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     2341.63,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     2381.21,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2422.44,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2460.84,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     2499.5,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2540.77,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     2581.83,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2625.83,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     2671.0,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     2707.76,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     2747.35,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2783.07,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2818.07,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     2852.24,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     2888.06,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2923.6,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2961.77,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2995.83,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     3031.69,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     3065.67,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     3101.72,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     3137.99,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     3167.24,
+     11,
+     -1,
+     "r"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 52.89113880570261,
+   "steps_stream": 69,
+   "steps_source": "stream",
+   "step_ms": 43.567748362387434,
+   "tokens_per_step": 2.3043478260869565,
+   "valid_decode": true
+  },
+  {
+   "key": "prose-09",
+   "id": "prose-09",
+   "category": "prose",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 9,
+   "t_wall": 36.69,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 40,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.16016692103585228,
+   "decode_s": 2.53813566401368,
+   "total_s": 2.6983944410458207,
+   "prompt_tokens": 40,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 160,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 60,
+   "n_events": 63,
+   "n_steps": 59,
+   "reasoning_chars": 698,
+   "content_chars": 0,
+   "tool_calls": 0,
+   "sha256": "f7e095af1f6e725f2d2397ec0efe32f9a192e4f7799b98dcc8f7e875bb085694",
+   "text": {
+    "reasoning": "The user wants the opening scene of a science-fiction novel set aboard a slow cargo ship travelling between two moons. Need produce creative writing. Need ensure no policy issues. This is benign. Need craft vivid opening scene. Mention slow cargo ship, between two moons. Include sensory details, tension, character. Since user asks write opening scene, likely wants prose. Need maybe title? Provide scene only. Keep moderate length. Ensure science-fiction elements: slow ship, moons, cargo, crew, atmosphere. Let's draft with a protagonist, maybe a cargo inspector or engineer. Opening scene: aboard the Meridian/Long Haul, drifting between two moons, routine but hint of anomaly. Need hook.\n\nNeed",
+    "content": "",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     160.17,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     208.51,
+     32,
+     -1,
+     "r"
+    ],
+    [
+     260.46,
+     26,
+     -1,
+     "r"
+    ],
+    [
+     307.27,
+     39,
+     -1,
+     "r"
+    ],
+    [
+     358.91,
+     37,
+     -1,
+     "r"
+    ],
+    [
+     405.72,
+     30,
+     -1,
+     "r"
+    ],
+    [
+     451.6,
+     28,
+     -1,
+     "r"
+    ],
+    [
+     502.64,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     551.87,
+     33,
+     -1,
+     "r"
+    ],
+    [
+     598.03,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     646.13,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     696.24,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     742.54,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     790.38,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     841.5,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     889.85,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     939.74,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     985.75,
+     28,
+     -1,
+     "r"
+    ],
+    [
+     1032.27,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1081.96,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1129.06,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1176.43,
+     35,
+     -1,
+     "r"
+    ],
+    [
+     1226.38,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1281.28,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     1345.41,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1392.21,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1442.56,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1489.86,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1539.65,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1587.99,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1643.33,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1692.07,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1739.3,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1786.69,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1850.81,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1900.61,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1944.41,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     1987.61,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     2032.1,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2075.11,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     2114.75,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2149.76,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     2210.0,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2236.18,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     2262.08,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2287.17,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     2312.3,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     2337.4,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2363.26,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2394.55,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     2434.47,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2484.78,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2509.88,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2535.69,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     2561.13,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     2587.14,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     2612.77,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2638.03,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2669.73,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     2698.3,
+     6,
+     -1,
+     "r"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 62.64440559830651,
+   "steps_stream": 59,
+   "steps_source": "stream",
+   "step_ms": 43.01924854260475,
+   "tokens_per_step": 2.694915254237288,
+   "valid_decode": true
+  },
+  {
+   "key": "code-07",
+   "id": "code-07",
+   "category": "code",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 10,
+   "t_wall": 39.5,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 64,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.18667802901472896,
+   "decode_s": 2.684315042977687,
+   "total_s": 2.8711115359910764,
+   "prompt_tokens": 64,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 160,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 62,
+   "n_events": 65,
+   "n_steps": 61,
+   "reasoning_chars": 719,
+   "content_chars": 0,
+   "tool_calls": 0,
+   "sha256": "a02512cc01b0cdb7cf44b57b3b47634250b137a2a1516dc526e959bcce5c370d",
+   "text": {
+    "reasoning": "The user asks for SQL using window functions computing monthly signup cohorts and retention for following six months. Need provide query and explanation. Need be careful: retention definition: for each cohort month, count users active in month offset 0..6? \"following six months\" likely cohorts and retention for next six months after signup. Need write SQL. We can give a robust query using date_trunc, generate_series, window functions. Need mention assumptions: events.kind maybe any event counts as active; retention = % of cohort with at least one event in month offset k. Use cohort month = date_trunc('month', signup_date). For each user, first event? Retention by cohort: for each cohort, for each month offset ",
+    "content": "",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     186.68,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     235.64,
+     37,
+     -1,
+     "r"
+    ],
+    [
+     282.99,
+     37,
+     -1,
+     "r"
+    ],
+    [
+     333.91,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     386.75,
+     35,
+     -1,
+     "r"
+    ],
+    [
+     435.69,
+     40,
+     -1,
+     "r"
+    ],
+    [
+     485.25,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     534.19,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     579.38,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     625.88,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     672.4,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     718.46,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     765.6,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     816.72,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     866.84,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     917.39,
+     26,
+     -1,
+     "r"
+    ],
+    [
+     965.9,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1012.7,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1054.89,
+     27,
+     -1,
+     "r"
+    ],
+    [
+     1102.33,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1147.52,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1191.55,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1235.08,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1282.2,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     1325.86,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1369.97,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1414.45,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1459.97,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1506.08,
+     31,
+     -1,
+     "r"
+    ],
+    [
+     1552.68,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1599.12,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1645.95,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1688.46,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1732.31,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1772.87,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1815.42,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1859.25,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1894.76,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1929.21,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     1965.66,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     2001.2,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2035.28,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     2070.46,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2104.82,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2140.87,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2177.25,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2212.35,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2250.52,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     2285.44,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2321.75,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2361.11,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2398.85,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2449.93,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     2499.38,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2545.45,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2597.63,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2651.03,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     2700.05,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2748.32,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     2797.11,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     2841.26,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     2870.99,
+     1,
+     -1,
+     "r"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 59.23298772845333,
+   "steps_stream": 61,
+   "steps_source": "stream",
+   "step_ms": 44.00516463897848,
+   "tokens_per_step": 2.6065573770491803,
+   "valid_decode": true
+  },
+  {
+   "key": "code-05",
+   "id": "code-05",
+   "category": "code",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 11,
+   "t_wall": 42.51,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 41,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.1631273870007135,
+   "decode_s": 2.3237520970287733,
+   "total_s": 2.487023356021382,
+   "prompt_tokens": 41,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 160,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 50,
+   "n_events": 53,
+   "n_steps": 49,
+   "reasoning_chars": 667,
+   "content_chars": 0,
+   "tool_calls": 0,
+   "sha256": "4344079c98b959666cc1fa0428a155b09835ad1c7d94ee7c624b655b47928d08",
+   "text": {
+    "reasoning": "The user asks for a C function reversing order of words in a string in place, plus main() testing edge cases. This is benign. Need provide code. Need think through implementation.\n\nReverse words order in place: e.g. \"the sky is blue\" -> \"blue is sky the\". Need handle multiple spaces? Edge cases: empty string, single word, leading/trailing spaces, multiple spaces, tabs/newlines? Keep simple: split on spaces, trim? In-place reversal of words while preserving? Common approach: reverse entire string, then reverse each word. That reverses word order but also reverses characters within words? Let's recall: If you reverse whole string \"the sky is blue\" -> \"uoel si y",
+    "content": "",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     163.13,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     211.89,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     255.47,
+     30,
+     -1,
+     "r"
+    ],
+    [
+     305.06,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     356.37,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     407.37,
+     35,
+     -1,
+     "r"
+    ],
+    [
+     452.83,
+     31,
+     -1,
+     "r"
+    ],
+    [
+     505.01,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     553.73,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     597.96,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     647.14,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     695.54,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     753.84,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     802.12,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     849.06,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     902.94,
+     35,
+     -1,
+     "r"
+    ],
+    [
+     951.79,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     998.46,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     1043.58,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1091.34,
+     33,
+     -1,
+     "r"
+    ],
+    [
+     1138.56,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1188.24,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     1238.04,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1288.97,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1336.84,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     1385.25,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1434.34,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1482.12,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1530.12,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1576.3,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     1626.36,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1675.06,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1725.68,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1774.61,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     1819.86,
+     31,
+     -1,
+     "r"
+    ],
+    [
+     1868.61,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1915.42,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1963.53,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2012.34,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     2061.46,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     2111.4,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2155.61,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     2196.02,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     2239.08,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     2280.52,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2322.92,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     2365.65,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     2417.48,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2458.55,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     2486.88,
+     5,
+     -1,
+     "r"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 68.42382206058154,
+   "steps_stream": 49,
+   "steps_source": "stream",
+   "step_ms": 47.42351218426068,
+   "tokens_per_step": 3.2448979591836733,
+   "valid_decode": true
+  },
+  {
+   "key": "agentic-09",
+   "id": "agentic-09",
+   "category": "agentic",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 12,
+   "t_wall": 45.11,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 60,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.18566360702970996,
+   "decode_s": 2.3368200439726934,
+   "total_s": 2.5226305790129118,
+   "prompt_tokens": 60,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 160,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 48,
+   "n_events": 51,
+   "n_steps": 47,
+   "reasoning_chars": 598,
+   "content_chars": 0,
+   "tool_calls": 0,
+   "sha256": "21dd9a93e5fa8f13339963851da50d816b28ca265f3c204303d0e2b4f66392cf",
+   "text": {
+    "reasoning": "The user wants a unified diff adding input validation and clear error message to a function, then a commit message. Need produce diff and commit message. Need infer context: function set_volume(level): device.volume = level; return device.volume. Add validation likely ensure level is number between 0 and 100 (or 0-1?). Need be careful: no existing range known. We can choose 0-100 and mention adjust range. Unified diff should be plausible. Need include context lines. Since no file path, use generic path e.g. audio.py. Diff:\n\n--- a/audio.py\n+++ b/audio.py\n@@ -1,4 +1,12 @@\n def set_volume(level",
+    "content": "",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     185.66,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     234.82,
+     39,
+     -1,
+     "r"
+    ],
+    [
+     282.64,
+     29,
+     -1,
+     "r"
+    ],
+    [
+     330.7,
+     33,
+     -1,
+     "r"
+    ],
+    [
+     376.18,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     425.19,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     475.47,
+     31,
+     -1,
+     "r"
+    ],
+    [
+     528.04,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     579.57,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     628.77,
+     30,
+     -1,
+     "r"
+    ],
+    [
+     683.23,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     734.87,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     785.32,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     833.57,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     882.24,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     935.98,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     987.59,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1033.91,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     1083.02,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1131.75,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1182.91,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1231.88,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1285.34,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     1337.12,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1388.88,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1436.77,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     1484.89,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1533.82,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     1582.6,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1633.08,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1679.87,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1744.35,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1792.93,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1845.53,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1896.58,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1957.93,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2011.16,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     2060.94,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2108.25,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2159.1,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     2201.51,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     2244.98,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     2290.64,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     2339.13,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     2386.55,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     2432.26,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     2479.88,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     2522.48,
+     17,
+     -1,
+     "r"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 68.04118289301098,
+   "steps_stream": 47,
+   "steps_source": "stream",
+   "step_ms": 49.71957540367433,
+   "tokens_per_step": 3.382978723404255,
+   "valid_decode": true
+  },
+  {
+   "key": "longctx-02",
+   "id": "longctx-02",
+   "category": "longctx",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 13,
+   "t_wall": 47.77,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 4930,
+    "cached_tokens": 4864,
+    "error": null
+   },
+   "ttft_s": 0.22313348099123687,
+   "decode_s": 2.871558819024358,
+   "total_s": 3.0948016599868424,
+   "prompt_tokens": 4930,
+   "completion_tokens": 160,
+   "cached_tokens": 4864,
+   "reasoning_tokens": 160,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 64,
+   "n_events": 67,
+   "n_steps": 63,
+   "reasoning_chars": 488,
+   "content_chars": 0,
+   "tool_calls": 0,
+   "sha256": "fd91d0933b1d6d1ed7e2bcfdbe8da52bd629edfb3375dce4e466f0e3b37eca93",
+   "text": {
+    "reasoning": "The user wants an incident report based on a fictional production log. Let me analyze the log.\n\nTimeline:\n- 08:00–08:08: normal operations, mostly 200s, some 404s, warnings.\n- 08:08:30 – 08:10:28: billing service errors, status=503, upstream timeout talking to ledger-db (pool exhausted, 50/50 in use). Roughly 20+ errors over ~2 minutes.\n- 08:11:35 onward: billing back to 200 (08:11:35 billing /health 200).\n- Other services unaffected mostly.\n\nImpact: billing endpoints failing (login,",
+    "content": "",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     223.13,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     277.18,
+     27,
+     -1,
+     "r"
+    ],
+    [
+     334.3,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     384.68,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     434.96,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     485.47,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     536.56,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     592.75,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     639.1,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     689.55,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     740.55,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     791.8,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     838.76,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     885.28,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     930.28,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     979.84,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1024.83,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     1069.03,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1112.53,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1155.48,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     1198.84,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1243.22,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1290.07,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1336.29,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     1379.59,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1424.86,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1469.26,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1515.44,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1559.55,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1603.81,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1647.62,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1694.69,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     1739.8,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1786.17,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1830.28,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1873.76,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1916.54,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1960.39,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     2005.46,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     2050.54,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     2094.58,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     2137.77,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     2181.91,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2224.77,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2267.55,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     2311.63,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     2354.74,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2401.93,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2444.73,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2489.86,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2532.96,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2576.82,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2622.56,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2665.72,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     2708.8,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2755.79,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2798.89,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     2842.6,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     2886.17,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2932.01,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2974.0,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     3017.64,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     3062.78,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     3094.69,
+     1,
+     -1,
+     "r"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 55.37062272470599,
+   "steps_stream": 63,
+   "steps_source": "stream",
+   "step_ms": 45.580298714672345,
+   "tokens_per_step": 2.5238095238095237,
+   "valid_decode": true
+  },
+  {
+   "key": "structured-01",
+   "id": "structured-01",
+   "category": "structured",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 14,
+   "t_wall": 51.03,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 41,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.159304077969864,
+   "decode_s": 2.2802670170203783,
+   "total_s": 2.43964989494998,
+   "prompt_tokens": 41,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 160,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 47,
+   "n_events": 50,
+   "n_steps": 46,
+   "reasoning_chars": 637,
+   "content_chars": 0,
+   "tool_calls": 0,
+   "sha256": "6f1c12232e32f3c91ec34bbce26f68ccacbf4718817afc626a157c0b14fb4672",
+   "text": {
+    "reasoning": "The user wants a JSON array of 15 fictional books with fields id, title, author, year, genre, pages and rating. This is benign creative content. Need produce valid JSON only likely. Ensure fictional titles/authors. 15 entries. Fields exactly id,title,author,year,genre,pages,rating. Rating maybe number 0-5. Need no extra text? Provide JSON array. Ensure valid JSON, no trailing commas. Use fictional authors not real. Years plausible. Pages integers. Rating floats. Let's craft concise. Need be careful fictional: avoid real famous titles. Titles like \"The Hollow Meridian\", etc. Authors invented. 15 items.\n\nNeed final only JSON array.",
+    "content": "",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     159.3,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     209.02,
+     27,
+     -1,
+     "r"
+    ],
+    [
+     260.05,
+     30,
+     -1,
+     "r"
+    ],
+    [
+     307.54,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     357.41,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     408.09,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     454.39,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     502.53,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     549.54,
+     30,
+     -1,
+     "r"
+    ],
+    [
+     595.19,
+     32,
+     -1,
+     "r"
+    ],
+    [
+     641.72,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     688.25,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     734.1,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     778.78,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     835.0,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     885.65,
+     28,
+     -1,
+     "r"
+    ],
+    [
+     937.77,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     985.42,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1034.56,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1100.06,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     1155.71,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1208.46,
+     24,
+     -1,
+     "r"
+    ],
+    [
+     1263.18,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1315.95,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1366.1,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1415.07,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1465.96,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1519.19,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1568.79,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1621.31,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1672.06,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     1737.8,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     1798.72,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1847.86,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1893.8,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1938.26,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1981.1,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     2033.06,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     2079.73,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2138.5,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     2192.68,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2248.39,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     2290.59,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2332.71,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     2374.04,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     2409.15,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2439.57,
+     1,
+     -1,
+     "r"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 69.7286759897817,
+   "steps_stream": 46,
+   "steps_source": "stream",
+   "step_ms": 49.57102210913866,
+   "tokens_per_step": 3.4565217391304346,
+   "valid_decode": true
+  },
+  {
+   "key": "multilingual-05",
+   "id": "multilingual-05",
+   "category": "multilingual",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 15,
+   "t_wall": 53.58,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 37,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.15834345802431926,
+   "decode_s": 3.104321082995739,
+   "total_s": 3.2627412769943476,
+   "prompt_tokens": 37,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 99,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 73,
+   "n_events": 76,
+   "n_steps": 72,
+   "reasoning_chars": 422,
+   "content_chars": 205,
+   "tool_calls": 0,
+   "sha256": "17286fbcacf0eb3ec23418f69dc0fc2a0739a0d2441a4f769e3a1eb1f186d517",
+   "text": {
+    "reasoning": "The user asks in Portuguese: explain simply how tides work and why there are two high tides per day. Need answer in Portuguese. Need concise explanation. Mention Moon gravity and Earth rotation, tidal bulges on sides facing and opposite Moon, Earth rotates through bulges causing two high tides daily (approx 12h25 due to Moon movement). Keep simple. Ensure no overclaim: Sun also influences but Moon dominant. Final only.",
+    "content": "As marés são causadas principalmente pela gravidade da Lua, que “puxa” a água dos oceanos. Esse puxão cria dois “bojos” de água: um do lado da Terra voltado para a Lua e outro do lado oposto.\n\nComo a Terra",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     158.34,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     207.64,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     257.93,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     306.76,
+     30,
+     -1,
+     "r"
+    ],
+    [
+     357.76,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     407.84,
+     27,
+     -1,
+     "r"
+    ],
+    [
+     458.15,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     510.03,
+     34,
+     -1,
+     "r"
+    ],
+    [
+     556.39,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     601.64,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     645.61,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     688.91,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     736.49,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     781.47,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     826.99,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     874.51,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     921.39,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     969.78,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     1016.96,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1062.56,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     1108.44,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     1157.24,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1204.44,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     1255.24,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     1306.14,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1357.0,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1407.61,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1449.78,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1490.4,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1532.73,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     1572.52,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1616.43,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1660.21,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1703.07,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1743.28,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     1786.64,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     1827.73,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     1874.21,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     1923.17,
+     19,
+     -1,
+     "c"
+    ],
+    [
+     1973.85,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     2028.96,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     2081.3,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     2116.06,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2147.13,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     2195.7,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2243.07,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     2279.75,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     2317.5,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2352.67,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2391.99,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2431.12,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2469.84,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     2510.0,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2549.05,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2586.91,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     2632.19,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2676.78,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2720.11,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2763.09,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     2802.24,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2836.69,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2870.82,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2904.7,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     2942.81,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     2977.68,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     3016.15,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     3052.07,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     3087.06,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     3121.26,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     3156.9,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     3192.39,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     3232.24,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     3262.66,
+     6,
+     -1,
+     "c"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 51.21892863175141,
+   "steps_stream": 72,
+   "steps_source": "stream",
+   "step_ms": 43.11557059716304,
+   "tokens_per_step": 2.2083333333333335,
+   "valid_decode": true
+  },
+  {
+   "key": "prose-01",
+   "id": "prose-01",
+   "category": "prose",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 16,
+   "t_wall": 56.95,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 36,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.15472906903596595,
+   "decode_s": 2.5021603709901683,
+   "total_s": 2.6569948960095644,
+   "prompt_tokens": 36,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 144,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 56,
+   "n_events": 59,
+   "n_steps": 55,
+   "reasoning_chars": 583,
+   "content_chars": 57,
+   "tool_calls": 0,
+   "sha256": "bf33ff270bdc2b78249f9078b67581c0638336c6a3117dd55bba6c06631f8e13",
+   "text": {
+    "reasoning": "The user wants a short story about an elderly clockmaker asked to repair a clock that runs backwards. This is a creative writing task. I should write a compelling, concise story. No safety issues. Let me craft something with emotional resonance: the clock runs backwards, perhaps tied to grief or memory. Keep it short but complete.\n\nIdeas: Elderly clockmaker, clock from a deceased spouse/child, runs backwards. He repairs it by understanding it isn't broken—it's counting down to something. Ending: he sets it to run forward again or leaves it. Keep concise.\n\nWrite ~500-700 words.",
+    "content": "The clock arrived on a rainy Tuesday, wrapped in a velvet",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     154.73,
+     28,
+     -1,
+     "r"
+    ],
+    [
+     204.12,
+     34,
+     -1,
+     "r"
+    ],
+    [
+     250.91,
+     33,
+     -1,
+     "r"
+    ],
+    [
+     300.93,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     349.37,
+     27,
+     -1,
+     "r"
+    ],
+    [
+     395.95,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     443.94,
+     28,
+     -1,
+     "r"
+    ],
+    [
+     492.57,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     543.96,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     594.83,
+     28,
+     -1,
+     "r"
+    ],
+    [
+     644.69,
+     24,
+     -1,
+     "r"
+    ],
+    [
+     688.2,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     733.55,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     780.69,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     827.3,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     876.45,
+     24,
+     -1,
+     "r"
+    ],
+    [
+     921.1,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     964.34,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1012.14,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     1058.68,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1108.12,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1166.01,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     1210.24,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     1254.51,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1297.26,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1341.9,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     1386.29,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1430.85,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1475.49,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1519.32,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     1562.15,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1606.93,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1649.71,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1692.2,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1739.65,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1783.42,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1827.22,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1873.34,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1917.4,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     1963.58,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2008.25,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2053.68,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2096.27,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     2139.77,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2182.45,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     2228.5,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2274.02,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2323.34,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2366.36,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2408.94,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     2452.97,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     2496.73,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     2539.21,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     2583.21,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     2626.41,
+     22,
+     -1,
+     "c"
+    ],
+    [
+     2656.89,
+     7,
+     -1,
+     "c"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 63.54508761446001,
+   "steps_stream": 55,
+   "steps_source": "stream",
+   "step_ms": 45.49382492709397,
+   "tokens_per_step": 2.890909090909091,
+   "valid_decode": true
+  },
+  {
+   "key": "structured-08",
+   "id": "structured-08",
+   "category": "structured",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 17,
+   "t_wall": 59.72,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 38,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.1569217719952576,
+   "decode_s": 2.016765987034887,
+   "total_s": 2.1738259670091793,
+   "prompt_tokens": 38,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 100,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 43,
+   "n_events": 46,
+   "n_steps": 42,
+   "reasoning_chars": 406,
+   "content_chars": 133,
+   "tool_calls": 0,
+   "sha256": "d24210fd6eb205c7072a957f46c076917ef1ce0b7e1c20cd9942826242270963",
+   "text": {
+    "reasoning": "The user asks for a TOML config for a multiplayer game server with sections network, world, players, moderation, logging. This is benign. Need produce TOML only likely. Ensure valid TOML syntax. Include comments maybe. Need be careful TOML types: strings, integers, booleans, arrays, tables. Use [network], [world], [players], [moderation], [logging]. Provide concise. No extra harmful content. Final only.",
+    "content": "```toml\n[network]\nhost = \"0.0.0.0\"\nport = 7777\nmax_connections = 128\nregion = \"eu-west\"\nenable_tls = true\ntls_cert = \"/etc/game/certs",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     156.92,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     204.74,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     250.27,
+     35,
+     -1,
+     "r"
+    ],
+    [
+     298.6,
+     34,
+     -1,
+     "r"
+    ],
+    [
+     353.52,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     403.8,
+     30,
+     -1,
+     "r"
+    ],
+    [
+     451.58,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     501.03,
+     31,
+     -1,
+     "r"
+    ],
+    [
+     549.31,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     597.89,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     644.33,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     694.28,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     740.64,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     786.37,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     833.45,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     883.86,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     931.64,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     982.15,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1034.96,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1086.17,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1136.76,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     1190.6,
+     24,
+     -1,
+     "r"
+    ],
+    [
+     1239.8,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1292.98,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     1341.13,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1341.16,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1390.54,
+     15,
+     -1,
+     "c"
+    ],
+    [
+     1441.59,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     1489.87,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1539.68,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     1601.02,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     1653.12,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     1704.19,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     1763.07,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1811.41,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     1866.8,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     1923.54,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     1972.46,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2016.61,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     2068.78,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     2108.3,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     2144.98,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2173.69,
+     1,
+     -1,
+     "c"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 78.83909239949391,
+   "steps_stream": 42,
+   "steps_source": "stream",
+   "step_ms": 48.01823778654493,
+   "tokens_per_step": 3.7857142857142856,
+   "valid_decode": true
+  },
+  {
+   "key": "code-01",
+   "id": "code-01",
+   "category": "code",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 18,
+   "t_wall": 62.0,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 41,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.15962074702838436,
+   "decode_s": 1.6141624369774945,
+   "total_s": 1.773861376044806,
+   "prompt_tokens": 41,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 55,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 35,
+   "n_events": 38,
+   "n_steps": 34,
+   "reasoning_chars": 251,
+   "content_chars": 278,
+   "tool_calls": 0,
+   "sha256": "4a6be4fb41f78b7eb1ce48e373cdf1dfa90740e43f86980020c5272c712809ac",
+   "text": {
+    "reasoning": "The user wants a Python tokenizer and recursive-descent parser for arithmetic expressions with + - * / and parentheses, plus unit tests. This is a benign coding request. Provide code with tokenizer, parser, evaluator, tests. Keep concise but complete.",
+    "content": "Here's a complete implementation:\n\n```python\nimport re\nimport unittest\n\n\n# ---------- Tokenizer ----------\n\nTOKEN_RE = re.compile(r'\\s*(?:(\\d+(?:\\.\\d+)?)|([+\\-*/()]))')\n\nclass Token:\n    def __init__(self, kind, value):\n        self.kind = kind      # 'NUMBER' or operator/paren",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     159.62,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     206.81,
+     34,
+     -1,
+     "r"
+    ],
+    [
+     254.15,
+     46,
+     -1,
+     "r"
+    ],
+    [
+     300.47,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     351.46,
+     27,
+     -1,
+     "r"
+    ],
+    [
+     400.61,
+     41,
+     -1,
+     "r"
+    ],
+    [
+     448.33,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     502.6,
+     29,
+     -1,
+     "r"
+    ],
+    [
+     551.74,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     551.8,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     600.59,
+     33,
+     -1,
+     "c"
+    ],
+    [
+     650.49,
+     13,
+     -1,
+     "c"
+    ],
+    [
+     708.66,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     755.89,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     802.89,
+     29,
+     -1,
+     "c"
+    ],
+    [
+     863.93,
+     13,
+     -1,
+     "c"
+    ],
+    [
+     929.31,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     979.72,
+     17,
+     -1,
+     "c"
+    ],
+    [
+     1025.75,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     1073.56,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     1121.39,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     1166.92,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     1214.16,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1259.3,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     1311.73,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     1372.4,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     1423.45,
+     18,
+     -1,
+     "c"
+    ],
+    [
+     1473.91,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     1524.34,
+     17,
+     -1,
+     "c"
+    ],
+    [
+     1573.76,
+     21,
+     -1,
+     "c"
+    ],
+    [
+     1625.47,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     1668.85,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     1707.65,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     1743.88,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     1773.78,
+     5,
+     -1,
+     "c"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 98.50309755548899,
+   "steps_stream": 34,
+   "steps_source": "stream",
+   "step_ms": 47.47536579345572,
+   "tokens_per_step": 4.676470588235294,
+   "valid_decode": true
+  },
+  {
+   "key": "agentic-07",
+   "id": "agentic-07",
+   "category": "agentic",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 19,
+   "t_wall": 63.89,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 93,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.2091367490356788,
+   "decode_s": 2.069633887964301,
+   "total_s": 2.2788927649962716,
+   "prompt_tokens": 93,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 160,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 44,
+   "n_events": 47,
+   "n_steps": 43,
+   "reasoning_chars": 701,
+   "content_chars": 0,
+   "tool_calls": 0,
+   "sha256": "558588550919a0dfc6b2664d2bc66379a0905cf475257df6d9746b944cf2493b",
+   "text": {
+    "reasoning": "The user asks: \"Is it cheaper to heat my 90 m2 flat with a heat pump or with gas this winter?\" They want plan as numbered list of tool calls in JSON (one object per line), then explain what you would do with each result.\n\nNeed produce plan. Need use tools? We have search/open/calc. Need likely search for current gas and electricity prices, heat pump efficiency, flat heating demand. Need be careful: no location/current prices given. Plan should include searches. Need output JSON lines only? User says write plan as numbered list of tool calls in JSON (one object per line), then explain. So final should have JSON lines then explanation. Need not actually call tools? They ask plan, not answer. We",
+    "content": "",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     209.14,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     258.59,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     307.71,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     357.14,
+     26,
+     -1,
+     "r"
+    ],
+    [
+     409.93,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     459.69,
+     34,
+     -1,
+     "r"
+    ],
+    [
+     512.06,
+     27,
+     -1,
+     "r"
+    ],
+    [
+     563.65,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     615.52,
+     29,
+     -1,
+     "r"
+    ],
+    [
+     663.97,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     714.23,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     761.21,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     810.37,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     861.55,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     914.42,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     966.13,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1016.15,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1063.72,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1113.09,
+     29,
+     -1,
+     "r"
+    ],
+    [
+     1161.89,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1216.09,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     1266.61,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     1314.04,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1367.61,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1418.06,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     1470.84,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     1522.45,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1574.36,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1618.76,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     1661.93,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1705.74,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1754.38,
+     28,
+     -1,
+     "r"
+    ],
+    [
+     1801.4,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     1849.08,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     1896.42,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     1941.32,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     1985.0,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2028.03,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2073.51,
+     27,
+     -1,
+     "r"
+    ],
+    [
+     2121.58,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     2166.62,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     2210.22,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2248.01,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2278.77,
+     4,
+     -1,
+     "r"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 76.82518194384272,
+   "steps_stream": 43,
+   "steps_source": "stream",
+   "step_ms": 48.13102065033258,
+   "tokens_per_step": 3.697674418604651,
+   "valid_decode": true
+  },
+  {
+   "key": "longctx-04",
+   "id": "longctx-04",
+   "category": "longctx",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 20,
+   "t_wall": 66.33,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 2694,
+    "cached_tokens": 2560,
+    "error": null
+   },
+   "ttft_s": 0.26289772195741534,
+   "decode_s": 2.3377253910293803,
+   "total_s": 2.6007483119610697,
+   "prompt_tokens": 2694,
+   "completion_tokens": 160,
+   "cached_tokens": 2560,
+   "reasoning_tokens": 160,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 48,
+   "n_events": 51,
+   "n_steps": 47,
+   "reasoning_chars": 501,
+   "content_chars": 0,
+   "tool_calls": 0,
+   "sha256": "9ed9ea804ca3aac9da8c250cf26dce5ac3bf677f8b8f77c0a24fff8852eab440",
+   "text": {
+    "reasoning": "The user wants me to analyze sales data. I need to compute aggregates. Let me parse the data carefully. This is a lot of rows (~150). I need to be careful. Let me compute by region and product, and overall.\n\nLet me list rows with region, month, product, units, price, returns. I'll compute revenue = units*price, returns, return rate.\n\nLet me go through systematically. I'll group by region.\n\nWest rows:\n1 west,2026-02,heater,204,49.90,14\n2 west,2026-06,fan,33,39.00,0\n3 west,2026-05,heater,251,19.99,",
+    "content": "",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     262.9,
+     28,
+     -1,
+     "r"
+    ],
+    [
+     317.19,
+     30,
+     -1,
+     "r"
+    ],
+    [
+     371.56,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     427.72,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     478.88,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     532.31,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     585.92,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     641.19,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     695.51,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     745.72,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     794.26,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     842.9,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     894.52,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     942.62,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     991.66,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1042.85,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1089.38,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1136.1,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     1184.22,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1231.79,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1281.79,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     1332.7,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     1381.09,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1434.17,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1482.92,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1530.91,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1579.04,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1628.82,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1675.45,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     1723.34,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1769.59,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1820.45,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1870.56,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1918.28,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1967.25,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     2018.44,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     2065.69,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2116.18,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     2168.07,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     2222.07,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2270.24,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2319.5,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2372.32,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     2424.3,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     2476.97,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2524.98,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     2568.77,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     2600.62,
+     1,
+     -1,
+     "r"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 68.01483211421461,
+   "steps_stream": 47,
+   "steps_source": "stream",
+   "step_ms": 49.73883810700809,
+   "tokens_per_step": 3.382978723404255,
+   "valid_decode": true
+  },
+  {
+   "key": "prose-03",
+   "id": "prose-03",
+   "category": "prose",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 21,
+   "t_wall": 69.13,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 38,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.15826064598513767,
+   "decode_s": 2.4095023330301046,
+   "total_s": 2.567863363015931,
+   "prompt_tokens": 38,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 87,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 55,
+   "n_events": 58,
+   "n_steps": 54,
+   "reasoning_chars": 388,
+   "content_chars": 344,
+   "tool_calls": 0,
+   "sha256": "d7c27a0bb91754ddc715f43b8f1f438dc7d4ec23e90ce1963514a0df451ec566",
+   "text": {
+    "reasoning": "The user asks for a persuasive essay arguing small towns should keep public libraries open evenings. This is a benign writing task. Need produce essay. Need ensure persuasive, coherent, maybe mention benefits: access, homework, community, digital equity, safety, economic/social. Avoid overclaiming. Provide concise but substantive. No need for citations unless generic. Final only essay.",
+    "content": "Small towns often face pressure to cut costs, and public libraries are easy targets because they seem like “optional” amenities. But keeping libraries open in the evenings is not a luxury; it is a practical investment in learning, connection, and fairness. In a small town, the library is often the only place where residents can gather without",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     158.26,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     207.98,
+     32,
+     -1,
+     "r"
+    ],
+    [
+     255.52,
+     40,
+     -1,
+     "r"
+    ],
+    [
+     306.61,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     353.62,
+     34,
+     -1,
+     "r"
+    ],
+    [
+     403.57,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     452.78,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     503.53,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     549.54,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     609.54,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     655.82,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     698.98,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     743.14,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     791.68,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     851.33,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     916.88,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     964.23,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     1006.78,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1049.83,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     1092.43,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1136.89,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     1180.77,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1222.81,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1270.51,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1270.56,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     1313.95,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1356.5,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     1397.65,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     1440.75,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     1484.38,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     1527.54,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     1569.68,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1614.02,
+     19,
+     -1,
+     "c"
+    ],
+    [
+     1657.84,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     1701.77,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     1742.67,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     1783.48,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     1827.53,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     1870.27,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     1914.86,
+     18,
+     -1,
+     "c"
+    ],
+    [
+     1961.72,
+     27,
+     -1,
+     "c"
+    ],
+    [
+     2007.69,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     2050.43,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2094.15,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     2144.01,
+     21,
+     -1,
+     "c"
+    ],
+    [
+     2187.87,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     2230.88,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     2275.8,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     2323.18,
+     21,
+     -1,
+     "c"
+    ],
+    [
+     2364.56,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2415.7,
+     17,
+     -1,
+     "c"
+    ],
+    [
+     2457.81,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2499.23,
+     27,
+     -1,
+     "c"
+    ],
+    [
+     2536.86,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     2567.76,
+     8,
+     -1,
+     "c"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 65.98873046121821,
+   "steps_stream": 54,
+   "steps_source": "stream",
+   "step_ms": 44.62041357463157,
+   "tokens_per_step": 2.9444444444444446,
+   "valid_decode": true
+  },
+  {
+   "key": "code-10",
+   "id": "code-10",
+   "category": "code",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 22,
+   "t_wall": 71.81,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 34,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.1535951680270955,
+   "decode_s": 2.0543763549649157,
+   "total_s": 2.2080766430008225,
+   "prompt_tokens": 34,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 33,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 43,
+   "n_events": 46,
+   "n_steps": 42,
+   "reasoning_chars": 149,
+   "content_chars": 460,
+   "tool_calls": 0,
+   "sha256": "d50ca8e5eed77f5aaaf588cee7f196b1b0f1d04d46158848e86c0fd13620023b",
+   "text": {
+    "reasoning": "The user wants an asyncio token-bucket rate limiter and a demo with a simulated API client. Provide code with explanation. Keep concise but complete.",
+    "content": "# Asyncio Token-Bucket Rate Limiter\n\nHere's a complete implementation:\n\n```python\nimport asyncio\nimport time\n\n\nclass TokenBucket:\n    \"\"\"Async token-bucket rate limiter.\n\n    Tokens are added at `rate` tokens/second, up to `capacity`.\n    Each `acquire()` consumes one token, waiting if the bucket is empty.\n    \"\"\"\n\n    def __init__(self, rate: float, capacity: int):\n        self.rate = rate            # tokens per second\n        self.capacity = capacity   ",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     153.6,
+     31,
+     -1,
+     "r"
+    ],
+    [
+     203.07,
+     24,
+     -1,
+     "r"
+    ],
+    [
+     251.67,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     300.4,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     349.39,
+     39,
+     -1,
+     "r"
+    ],
+    [
+     399.83,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     447.79,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     499.83,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     499.86,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     549.2,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     596.99,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     655.62,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     704.37,
+     28,
+     -1,
+     "c"
+    ],
+    [
+     750.49,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     797.74,
+     31,
+     -1,
+     "c"
+    ],
+    [
+     845.44,
+     31,
+     -1,
+     "c"
+    ],
+    [
+     897.78,
+     26,
+     -1,
+     "c"
+    ],
+    [
+     948.25,
+     13,
+     -1,
+     "c"
+    ],
+    [
+     997.85,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1047.35,
+     29,
+     -1,
+     "c"
+    ],
+    [
+     1094.97,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1141.53,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     1189.4,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     1235.82,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     1287.7,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     1339.81,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     1392.54,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     1443.96,
+     13,
+     -1,
+     "c"
+    ],
+    [
+     1496.15,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     1543.0,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     1590.32,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     1641.36,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     1707.25,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     1759.52,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1811.38,
+     25,
+     -1,
+     "c"
+    ],
+    [
+     1860.86,
+     19,
+     -1,
+     "c"
+    ],
+    [
+     1911.82,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     1958.82,
+     18,
+     -1,
+     "c"
+    ],
+    [
+     2008.13,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2058.08,
+     19,
+     -1,
+     "c"
+    ],
+    [
+     2111.32,
+     18,
+     -1,
+     "c"
+    ],
+    [
+     2162.27,
+     28,
+     -1,
+     "c"
+    ],
+    [
+     2207.97,
+     28,
+     -1,
+     "c"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 77.39575059639711,
+   "steps_stream": 42,
+   "steps_source": "stream",
+   "step_ms": 48.913722737259896,
+   "tokens_per_step": 3.7857142857142856,
+   "valid_decode": true
+  },
+  {
+   "key": "structured-02",
+   "id": "structured-02",
+   "category": "structured",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 23,
+   "t_wall": 74.12,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 51,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.17550067300908267,
+   "decode_s": 2.779358355968725,
+   "total_s": 2.9549768529832363,
+   "prompt_tokens": 51,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 160,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 60,
+   "n_events": 63,
+   "n_steps": 59,
+   "reasoning_chars": 630,
+   "content_chars": 0,
+   "tool_calls": 0,
+   "sha256": "6564b2d2bb73e1cc88ca123bacfa9bf913a6b28d0814e549c0634c9f026d24f4",
+   "text": {
+    "reasoning": "The user asks for Kubernetes-style YAML for fictional service 'ledger-api': Deployment with 3 replicas, Service, ConfigMap with five settings. This is benign. Need produce YAML. Ensure valid-ish. Include apiVersion apps/v1 Deployment, v1 Service, v1 ConfigMap. Five settings in data: e.g. log_level, timeout_seconds, retries, region, feature_flags? Need five settings exactly. Fictional service. No need to mention fictional? Fine.\n\nNeed final only YAML likely. Keep concise. Ensure Deployment references ConfigMap via envFrom or configMapRef. Service selector matches labels. Use labels app: ledger-api. Include port 8080. Config",
+    "content": "",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     175.5,
+     28,
+     -1,
+     "r"
+    ],
+    [
+     225.99,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     276.06,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     326.73,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     377.35,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     430.37,
+     35,
+     -1,
+     "r"
+    ],
+    [
+     477.44,
+     24,
+     -1,
+     "r"
+    ],
+    [
+     524.04,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     571.08,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     622.11,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     670.36,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     716.45,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     766.12,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     817.2,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     866.84,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     917.77,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     973.62,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     1027.63,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1080.77,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1128.88,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     1172.44,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1215.37,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1258.84,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1302.23,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1346.63,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1390.28,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1434.36,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1477.9,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1521.98,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1567.81,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1613.4,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1658.97,
+     27,
+     -1,
+     "r"
+    ],
+    [
+     1701.84,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     1744.1,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1791.83,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     1839.96,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1887.56,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     1934.38,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     1982.18,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2031.83,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     2078.68,
+     28,
+     -1,
+     "r"
+    ],
+    [
+     2127.09,
+     28,
+     -1,
+     "r"
+    ],
+    [
+     2172.89,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     2225.0,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     2274.91,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     2334.39,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     2384.57,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     2443.86,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     2501.27,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     2548.92,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     2595.25,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2641.37,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2681.51,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     2718.84,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     2759.65,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     2802.22,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2843.08,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2880.36,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     2921.15,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     2954.86,
+     9,
+     -1,
+     "r"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 57.2074484956373,
+   "steps_stream": 59,
+   "steps_source": "stream",
+   "step_ms": 47.107768745232626,
+   "tokens_per_step": 2.694915254237288,
+   "valid_decode": true
+  },
+  {
+   "key": "code-14",
+   "id": "code-14",
+   "category": "code",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 24,
+   "t_wall": 77.2,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 121,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.22843840497080237,
+   "decode_s": 2.281818818009924,
+   "total_s": 2.5103669189848006,
+   "prompt_tokens": 121,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 98,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 50,
+   "n_events": 53,
+   "n_steps": 49,
+   "reasoning_chars": 303,
+   "content_chars": 192,
+   "tool_calls": 0,
+   "sha256": "928cc154473dc950afc69ec191a807fbaf736783a38c3714ec856072da1419c0",
+   "text": {
+    "reasoning": "The bug: when xs[mid] < x, lo = mid should be lo = mid + 1, otherwise infinite loop. Also empty list: xs[lo] would error? Actually `xs and xs[lo] == x` guards empty. But if xs nonempty and lo valid fine. Fix and add tests.\n\nAlso note: when xs[mid] == x, else branch hi = mid, fine.\n\nWrite fix and tests.",
+    "content": "## Bug\n\nWhen `xs[mid] < x`, the search should move the lower bound **past** `mid`, but it sets `lo = mid`. Since `mid` is strictly between `lo` and `hi`, `lo` never advances and the loop never",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     228.44,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     276.84,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     327.87,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     375.48,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     422.45,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     472.67,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     521.65,
+     30,
+     -1,
+     "r"
+    ],
+    [
+     572.57,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     619.06,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     666.95,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     717.75,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     768.02,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     813.22,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     863.54,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     913.43,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     962.56,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1010.55,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1058.11,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1103.09,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1153.51,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1206.09,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1256.65,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1308.3,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     1358.74,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1401.75,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1444.57,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1487.6,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1533.74,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1579.11,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1625.24,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1668.51,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     1719.78,
+     14,
+     -1,
+     "c"
+    ],
+    [
+     1763.42,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1807.71,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     1852.49,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1897.12,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     1939.75,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     1982.83,
+     13,
+     -1,
+     "c"
+    ],
+    [
+     2025.67,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2072.8,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     2120.68,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     2166.57,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     2210.53,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2253.57,
+     18,
+     -1,
+     "c"
+    ],
+    [
+     2298.73,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     2342.58,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     2385.85,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     2434.49,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     2478.06,
+     13,
+     -1,
+     "c"
+    ],
+    [
+     2510.26,
+     15,
+     -1,
+     "c"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 69.68125547262818,
+   "steps_stream": 49,
+   "steps_source": "stream",
+   "step_ms": 46.56773097979437,
+   "tokens_per_step": 3.2448979591836733,
+   "valid_decode": true
+  },
+  {
+   "key": "agentic-02",
+   "id": "agentic-02",
+   "category": "agentic",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 25,
+   "t_wall": 79.89,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 624,
+    "cached_tokens": 512,
+    "error": null
+   },
+   "ttft_s": 0.2438709620037116,
+   "decode_s": 3.1503993700025603,
+   "total_s": 3.3944217710522935,
+   "prompt_tokens": 624,
+   "completion_tokens": 160,
+   "cached_tokens": 512,
+   "reasoning_tokens": 26,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 72,
+   "n_events": 75,
+   "n_steps": 71,
+   "reasoning_chars": 99,
+   "content_chars": 438,
+   "tool_calls": 0,
+   "sha256": "e27fd9847968f3442819056eab3d2b63c15da4eb6a125eb56d3f61fa7c245dbe",
+   "text": {
+    "reasoning": "The user didn't specify their town. I have generic data. I should note assumptions and give a plan.",
+    "content": "I don't know your exact town, so I'll plan around the hill district data I found and flag assumptions. If you tell me your town, I can tighten the routes.\n\n**Assumptions:** next weekend = Fri–Sun; you're a reasonably fit casual walker; \"hills\" = the district with Ridge Loop, Lake Path, Old Quarry Trail.\n\n**Day 1 (Fri) – Lake Path, 11 km, sheltered**\n- Morning: light rain, so start early (~8:30), finish by midday.\n- 11 km, mostly flat/",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     243.87,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     299.47,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     352.61,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     400.1,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     447.16,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     496.38,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     545.17,
+     27,
+     -1,
+     "r"
+    ],
+    [
+     595.46,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     643.86,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     693.95,
+     17,
+     -1,
+     "c"
+    ],
+    [
+     742.94,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     790.22,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     837.99,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     885.34,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     932.09,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     981.64,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     1029.01,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     1080.33,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     1125.05,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     1151.67,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     1177.98,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     1204.68,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     1230.78,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     1255.79,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     1282.72,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     1315.91,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     1353.14,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     1400.07,
+     13,
+     -1,
+     "c"
+    ],
+    [
+     1447.15,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     1499.59,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1552.41,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1607.34,
+     17,
+     -1,
+     "c"
+    ],
+    [
+     1658.4,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     1707.47,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     1759.21,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     1809.89,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     1860.79,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     1909.18,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     1962.02,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2014.32,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     2059.45,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     2086.07,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2111.88,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     2138.44,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     2165.2,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2191.45,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     2217.37,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     2250.6,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     2288.45,
+     13,
+     -1,
+     "c"
+    ],
+    [
+     2336.63,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     2383.23,
+     17,
+     -1,
+     "c"
+    ],
+    [
+     2434.38,
+     18,
+     -1,
+     "c"
+    ],
+    [
+     2484.44,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     2531.08,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     2577.47,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2630.32,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     2678.48,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     2728.72,
+     14,
+     -1,
+     "c"
+    ],
+    [
+     2776.61,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     2823.6,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2872.33,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2919.85,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     2968.17,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     3019.65,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     3067.4,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     3113.45,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     3161.6,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     3214.27,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     3264.78,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     3313.53,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     3363.69,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     3394.27,
+     6,
+     -1,
+     "c"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 50.469791707668726,
+   "steps_stream": 71,
+   "steps_source": "stream",
+   "step_ms": 44.37182211271212,
+   "tokens_per_step": 2.23943661971831,
+   "valid_decode": true
+  },
+  {
+   "key": "prose-12",
+   "id": "prose-12",
+   "category": "prose",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 26,
+   "t_wall": 83.48,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 33,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.15426044398918748,
+   "decode_s": 2.6961324620060623,
+   "total_s": 2.8505469540250488,
+   "prompt_tokens": 33,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 130,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 62,
+   "n_events": 65,
+   "n_steps": 61,
+   "reasoning_chars": 579,
+   "content_chars": 104,
+   "tool_calls": 0,
+   "sha256": "544ff2cb9f069f40fa90d56432ac7a5e91fbe11f167ae90fee55a22439513425",
+   "text": {
+    "reasoning": "The user asks for an explanation of plate tectonics for a general audience and why earthquakes cluster along certain lines. Need answer concise but informative. Need final only. Explain: Earth's outer shell broken into plates floating on semi-fluid mantle; convection/ridge push/slab pull move them; boundaries: divergent, convergent, transform; earthquakes occur where stress builds and releases along faults at boundaries, so cluster along lines like Ring of Fire, mid-ocean ridges, subduction zones, faults. Mention not all earthquakes at boundaries but most. Keep accessible.",
+    "content": "Earth’s outer shell is not one solid piece. It’s broken into large plates—like jigsaw pieces—that “float",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     154.26,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     203.97,
+     35,
+     -1,
+     "r"
+    ],
+    [
+     254.18,
+     27,
+     -1,
+     "r"
+    ],
+    [
+     300.59,
+     41,
+     -1,
+     "r"
+    ],
+    [
+     351.32,
+     36,
+     -1,
+     "r"
+    ],
+    [
+     395.72,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     445.46,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     494.93,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     541.91,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     588.57,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     632.44,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     679.7,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     727.82,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     774.58,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     821.58,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     872.56,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     918.48,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     963.46,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1009.44,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1055.3,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1102.27,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1148.27,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1195.97,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1257.83,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1318.64,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     1381.33,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1423.72,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1462.58,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1502.3,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1540.7,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1580.41,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     1622.95,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1663.04,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1703.3,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     1744.44,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1785.8,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1826.9,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1873.65,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1914.7,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1959.81,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     2001.9,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     2043.9,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2083.94,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     2124.42,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     2165.62,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     2204.92,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     2247.14,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     2292.81,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     2334.0,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     2376.64,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2418.54,
+     14,
+     -1,
+     "c"
+    ],
+    [
+     2458.38,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     2496.57,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     2538.55,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     2578.54,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     2620.33,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     2661.09,
+     13,
+     -1,
+     "c"
+    ],
+    [
+     2702.28,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     2742.97,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     2782.7,
+     1,
+     -1,
+     "c"
+    ],
+    [
+     2820.13,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2850.39,
+     5,
+     -1,
+     "c"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 58.97336360161465,
+   "steps_stream": 61,
+   "steps_source": "stream",
+   "step_ms": 44.198892819771515,
+   "tokens_per_step": 2.6065573770491803,
+   "valid_decode": true
+  },
+  {
+   "key": "prose-14",
+   "id": "prose-14",
+   "category": "prose",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 27,
+   "t_wall": 86.44,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 33,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.15124510804889724,
+   "decode_s": 2.546803501958493,
+   "total_s": 2.698292562039569,
+   "prompt_tokens": 33,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 110,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 59,
+   "n_events": 62,
+   "n_steps": 58,
+   "reasoning_chars": 449,
+   "content_chars": 178,
+   "tool_calls": 0,
+   "sha256": "e2a703ea0fcffb86cb379602d666d95a2ebef12b11c1637ec7f88404c20c3c44",
+   "text": {
+    "reasoning": "The user asks for a travel guide entry for a fictional mountain town during the quiet off-season. This is a benign creative writing task. Need produce a guide entry. Need ensure fictional town, off-season quiet. No safety issues. Compose concise but evocative entry. Mention name, location, atmosphere, practical tips, attractions, food, lodging, etiquette. Avoid real-world claims? Fictional is fine. Let's craft with headings. Ensure not too long.",
+    "content": "**Off-Season Entry: Aldervale, Highmoor Range**\n\nAldervale feels different after the last lift closes. The gondola hums only on weekends, the cafés keep one lamp lit instead of a",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     151.25,
+     26,
+     -1,
+     "r"
+    ],
+    [
+     200.11,
+     37,
+     -1,
+     "r"
+    ],
+    [
+     246.35,
+     33,
+     -1,
+     "r"
+    ],
+    [
+     294.47,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     342.34,
+     29,
+     -1,
+     "r"
+    ],
+    [
+     389.16,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     438.99,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     492.49,
+     27,
+     -1,
+     "r"
+    ],
+    [
+     538.18,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     585.63,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     635.78,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     693.11,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     744.5,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     793.05,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     843.1,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     894.21,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     938.97,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     984.16,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     1027.88,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1076.32,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1123.67,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1167.61,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1215.05,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     1262.15,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     1305.89,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1348.46,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1392.73,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1439.86,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1482.36,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1527.42,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     1570.32,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1625.78,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     1678.1,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1731.29,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     1781.36,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     1829.55,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     1867.39,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     1907.48,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     1946.14,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     1984.34,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     2022.14,
+     15,
+     -1,
+     "c"
+    ],
+    [
+     2059.94,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2096.72,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2134.64,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2172.2,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2210.55,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     2253.5,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2295.11,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2332.08,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     2364.45,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2395.11,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2434.64,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     2472.15,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     2515.29,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     2551.78,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2593.32,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2631.23,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2668.68,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     2698.05,
+     5,
+     -1,
+     "c"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 62.43120047452774,
+   "steps_stream": 58,
+   "steps_source": "stream",
+   "step_ms": 43.91040520618092,
+   "tokens_per_step": 2.7413793103448274,
+   "valid_decode": true
+  },
+  {
+   "key": "code-03",
+   "id": "code-03",
+   "category": "code",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 28,
+   "t_wall": 89.24,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 37,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.15840612503234297,
+   "decode_s": 2.6064177259686403,
+   "total_s": 2.7649573070229962,
+   "prompt_tokens": 37,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 150,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 62,
+   "n_events": 65,
+   "n_steps": 61,
+   "reasoning_chars": 573,
+   "content_chars": 31,
+   "tool_calls": 0,
+   "sha256": "c8becf4aa00e5990c3c948f8c5530fa99e38e85a6caf87bf64d211ce7097401a",
+   "text": {
+    "reasoning": "The user wants a generic fixed-capacity ring buffer in Rust with push, pop, iterator, and unit tests. Let me write clean code.\n\nDesign: struct RingBuffer<T> { buffer: Vec<Option<T>> or Vec<T> with capacity, head, len }. Simpler: Vec<Option<T>> with head index and len. push returns Result or bool when full. pop returns Option<T>. Iterator over elements in order.\n\nImplement Iterator for RingBuffer (by value? or &RingBuffer). Provide iter() returning slice-like iterator over elements in FIFO order. Simplest: implement Iterator for &RingBuffer<T>.\n\nWrite code with tests.",
+    "content": "Here's a generic fixed-capacity",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     158.41,
+     30,
+     -1,
+     "r"
+    ],
+    [
+     206.83,
+     34,
+     -1,
+     "r"
+    ],
+    [
+     252.85,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     301.02,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     350.25,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     395.67,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     443.42,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     491.12,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     537.16,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     584.22,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     632.01,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     679.25,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     727.38,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     775.75,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     823.93,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     866.48,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     911.06,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     955.31,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     995.78,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1034.74,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1075.52,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1117.43,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1156.64,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1201.99,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1241.97,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1281.02,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1321.2,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     1362.34,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     1403.4,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1446.05,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     1486.18,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1528.46,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1571.38,
+     9,
+     -1,
+     "r"
+    ],
+    [
+     1612.33,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1652.59,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1692.9,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     1732.86,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1773.99,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1813.85,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     1856.07,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1898.06,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     1933.2,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     1963.5,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     2006.37,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     2047.38,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2087.71,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     2128.41,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     2174.81,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     2216.89,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     2259.5,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     2303.0,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     2343.68,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     2384.79,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2426.83,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     2468.01,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     2515.08,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2557.47,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2600.2,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     2641.51,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     2685.49,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     2731.52,
+     16,
+     -1,
+     "c"
+    ],
+    [
+     2764.82,
+     15,
+     -1,
+     "c"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 61.00326836171657,
+   "steps_stream": 61,
+   "steps_source": "stream",
+   "step_ms": 42.728159442108854,
+   "tokens_per_step": 2.6065573770491803,
+   "valid_decode": true
+  },
+  {
+   "key": "prose-17",
+   "id": "prose-17",
+   "category": "prose",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "measure",
+   "pos": 29,
+   "t_wall": 92.11,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 35,
+    "cached_tokens": 0,
+    "error": null
+   },
+   "ttft_s": 0.1545284379972145,
+   "decode_s": 2.5289912650478072,
+   "total_s": 2.683634070039261,
+   "prompt_tokens": 35,
+   "completion_tokens": 160,
+   "cached_tokens": 0,
+   "reasoning_tokens": 87,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 59,
+   "n_events": 62,
+   "n_steps": 58,
+   "reasoning_chars": 363,
+   "content_chars": 276,
+   "tool_calls": 0,
+   "sha256": "c82710fc2b6c12f0cf060b2b450733acfc805491b080db7da3e23e7b120a21a5",
+   "text": {
+    "reasoning": "The user asks for a fable about a river that wanted to flow uphill, and the lesson it learned. Need produce creative writing. Need ensure fable style, moral. No safety issues. Compose concise fable. Need maybe mention river tried to flow uphill, struggled, learned flow follows land/needs, acceptance/adaptation. Let's craft with clear moral. Ensure not too long.",
+    "content": "Once, a river ran downhill as rivers do, smooth and sure. But one day it looked at the high mountains and thought: “Why must I always go down? Why not climb toward the sky?” So it gathered its strength and tried to flow uphill.\n\nAt first it hurried, then it strained, then it ",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     154.53,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     202.04,
+     34,
+     -1,
+     "r"
+    ],
+    [
+     251.7,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     300.41,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     350.32,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     396.78,
+     39,
+     -1,
+     "r"
+    ],
+    [
+     448.6,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     497.88,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     549.58,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     599.25,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     648.37,
+     26,
+     -1,
+     "r"
+    ],
+    [
+     703.97,
+     11,
+     -1,
+     "r"
+    ],
+    [
+     765.89,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     807.68,
+     15,
+     -1,
+     "r"
+    ],
+    [
+     857.68,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     907.63,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     957.24,
+     6,
+     -1,
+     "r"
+    ],
+    [
+     1002.87,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1050.33,
+     1,
+     -1,
+     "r"
+    ],
+    [
+     1093.94,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1135.17,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     1177.04,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1216.69,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     1260.65,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     1298.83,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     1347.33,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     1387.76,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     1428.4,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     1468.26,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     1507.1,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     1546.57,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     1591.45,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     1633.51,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     1674.32,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     1714.3,
+     14,
+     -1,
+     "c"
+    ],
+    [
+     1754.27,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     1795.52,
+     22,
+     -1,
+     "c"
+    ],
+    [
+     1834.6,
+     6,
+     -1,
+     "c"
+    ],
+    [
+     1872.17,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     1913.66,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     1953.62,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     1995.57,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2033.17,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2074.02,
+     13,
+     -1,
+     "c"
+    ],
+    [
+     2114.46,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     2155.92,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2194.94,
+     12,
+     -1,
+     "c"
+    ],
+    [
+     2235.49,
+     4,
+     -1,
+     "c"
+    ],
+    [
+     2277.67,
+     9,
+     -1,
+     "c"
+    ],
+    [
+     2317.26,
+     18,
+     -1,
+     "c"
+    ],
+    [
+     2357.66,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     2399.15,
+     2,
+     -1,
+     "c"
+    ],
+    [
+     2439.53,
+     10,
+     -1,
+     "c"
+    ],
+    [
+     2479.49,
+     5,
+     -1,
+     "c"
+    ],
+    [
+     2528.53,
+     8,
+     -1,
+     "c"
+    ],
+    [
+     2572.66,
+     3,
+     -1,
+     "c"
+    ],
+    [
+     2613.24,
+     7,
+     -1,
+     "c"
+    ],
+    [
+     2653.91,
+     11,
+     -1,
+     "c"
+    ],
+    [
+     2683.52,
+     1,
+     -1,
+     "c"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 62.87091703220822,
+   "steps_stream": 58,
+   "steps_source": "stream",
+   "step_ms": 43.60329767323805,
+   "tokens_per_step": 2.7413793103448274,
+   "valid_decode": true
+  },
+  {
+   "key": "agentic-01",
+   "id": "agentic-01",
+   "category": "agentic",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "sentinel",
+   "pos": 30,
+   "t_wall": 94.9,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 699,
+    "cached_tokens": 512,
+    "error": null
+   },
+   "ttft_s": 0.29890804894967005,
+   "decode_s": 0.3824192120227963,
+   "total_s": 0.6814254049677402,
+   "prompt_tokens": 699,
+   "completion_tokens": 51,
+   "cached_tokens": 512,
+   "reasoning_tokens": 12,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "tool_calls",
+   "done_marker": true,
+   "n_chunks": 5,
+   "n_events": 9,
+   "n_steps": 5,
+   "reasoning_chars": 33,
+   "content_chars": 0,
+   "tool_calls": 1,
+   "sha256": "57c38ed7182affef6e5a528defd9671589c0e1621b32299eeaa64804cee5713e",
+   "text": {
+    "reasoning": "Let me look at the test file too.",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "read_file",
+      "arguments": "{\"path\":\"tests/test_invoice.py\"}"
+     }
+    ]
+   },
+   "chunks": [
+    [
+     298.91,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     350.72,
+     20,
+     -1,
+     "r"
+    ],
+    [
+     406.91,
+     10,
+     -1,
+     "r"
+    ],
+    [
+     681.31,
+     0,
+     -1,
+     "t"
+    ],
+    [
+     681.33,
+     32,
+     -1,
+     "t"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 50,
+   "tok_s": 130.74656928329077,
+   "steps_stream": 5,
+   "steps_source": "stream",
+   "step_ms": 76.48384240455925,
+   "tokens_per_step": 10.0,
+   "valid_decode": true
+  },
+  {
+   "key": "longctx-07",
+   "id": "longctx-07",
+   "category": "longctx",
+   "seed": null,
+   "variant": 0,
+   "repeat": 0,
+   "kind": "sentinel",
+   "pos": 31,
+   "t_wall": 95.83,
+   "prime": {
+    "ok": true,
+    "ttft_s": null,
+    "prompt_tokens": 1626,
+    "cached_tokens": 1536,
+    "error": null
+   },
+   "ttft_s": 0.23488837899640203,
+   "decode_s": 1.9468418449978344,
+   "total_s": 2.1818325920030475,
+   "prompt_tokens": 1626,
+   "completion_tokens": 160,
+   "cached_tokens": 1536,
+   "reasoning_tokens": 160,
+   "boundary": "assumed",
+   "first_chunk_tokens": null,
+   "last_chunk_tokens": null,
+   "finish_reason": "length",
+   "done_marker": true,
+   "n_chunks": 37,
+   "n_events": 40,
+   "n_steps": 36,
+   "reasoning_chars": 587,
+   "content_chars": 0,
+   "tool_calls": 0,
+   "sha256": "625684212fb1f7022620eaa59e3ede96c22d6c40e0cf2345a664348fb87ce8c8",
+   "text": {
+    "reasoning": "The user wants me to continue a fictional chronicle of Leon and Bruno for ten more days (Day 56-65), in the same style, then write a short ending.\n\nThe style: \"Day N. At the [location], Leon and Bruno [action]. [weather/detail].\"\n\nLocations: orchard, salt marsh, night market, old ferry dock, frozen canal, lighthouse, railway bridge, library tower.\n\nActions: wrote a letter they never sent; lost the key and found it in a loaf of bread; traded a compass for a lantern; argued about whether to turn back; watched the tide uncover a stone stair; found a map drawn on the back of a recipe;",
+    "content": "",
+    "tool_calls": []
+   },
+   "chunks": [
+    [
+     234.89,
+     29,
+     -1,
+     "r"
+    ],
+    [
+     291.24,
+     22,
+     -1,
+     "r"
+    ],
+    [
+     345.5,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     402.29,
+     19,
+     -1,
+     "r"
+    ],
+    [
+     458.71,
+     4,
+     -1,
+     "r"
+    ],
+    [
+     512.52,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     561.38,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     611.92,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     662.91,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     714.9,
+     2,
+     -1,
+     "r"
+    ],
+    [
+     762.1,
+     18,
+     -1,
+     "r"
+    ],
+    [
+     809.13,
+     14,
+     -1,
+     "r"
+    ],
+    [
+     862.99,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     925.48,
+     3,
+     -1,
+     "r"
+    ],
+    [
+     978.49,
+     5,
+     -1,
+     "r"
+    ],
+    [
+     1032.45,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1084.75,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     1138.86,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1200.25,
+     17,
+     -1,
+     "r"
+    ],
+    [
+     1252.08,
+     7,
+     -1,
+     "r"
+    ],
+    [
+     1307.2,
+     8,
+     -1,
+     "r"
+    ],
+    [
+     1360.51,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     1414.56,
+     21,
+     -1,
+     "r"
+    ],
+    [
+     1470.28,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     1521.15,
+     12,
+     -1,
+     "r"
+    ],
+    [
+     1575.35,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     1630.09,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     1684.88,
+     31,
+     -1,
+     "r"
+    ],
+    [
+     1738.5,
+     24,
+     -1,
+     "r"
+    ],
+    [
+     1792.27,
+     16,
+     -1,
+     "r"
+    ],
+    [
+     1859.24,
+     13,
+     -1,
+     "r"
+    ],
+    [
+     1919.13,
+     25,
+     -1,
+     "r"
+    ],
+    [
+     1977.27,
+     35,
+     -1,
+     "r"
+    ],
+    [
+     2034.55,
+     26,
+     -1,
+     "r"
+    ],
+    [
+     2093.35,
+     23,
+     -1,
+     "r"
+    ],
+    [
+     2148.89,
+     27,
+     -1,
+     "r"
+    ],
+    [
+     2181.73,
+     8,
+     -1,
+     "r"
+    ]
+   ],
+   "ok": true,
+   "decode_tokens": 159,
+   "tok_s": 81.67073273493197,
+   "steps_stream": 36,
+   "steps_source": "stream",
+   "step_ms": 54.078940138828735,
+   "tokens_per_step": 4.416666666666667,
+   "valid_decode": true
+  }
+ ],
+ "guard": {
+  "version": "speedbench-guard-v1",
+  "max_tokens": 512,
+  "items": [
+   {
+    "id": "arith-01",
+    "pass": true,
+    "answer": "391",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 45,
+    "sha256": "d573b221e5e89a315dda8c60179e9ed38d287695ed90a1564f6d1c77551d3e95",
+    "content": "391",
+    "error": null
+   },
+   {
+    "id": "arith-02",
+    "pass": true,
+    "answer": "6912",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 118,
+    "sha256": "33995262412c7e3a27b740e3dacf3cce38fdaba1792330aca426569461a66de2",
+    "content": "6912",
+    "error": null
+   },
+   {
+    "id": "arith-03",
+    "pass": true,
+    "answer": "12",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 39,
+    "sha256": "09be0342d23fa35f08f23d4ee37c327302dc58d69549dd3e9e04cb7f04e1a0b7",
+    "content": "12",
+    "error": null
+   },
+   {
+    "id": "arith-04",
+    "pass": true,
+    "answer": "1024",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 45,
+    "sha256": "3bc3e04187324820612333f9c408c6fcc3aed1f0879926f24210183f94e784da",
+    "content": "1024",
+    "error": null
+   },
+   {
+    "id": "arith-05",
+    "pass": true,
+    "answer": "36",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 40,
+    "sha256": "02a34a9a67d496fe3fc5e1e3226ff50d0369237951b6afae9f070fa47165562b",
+    "content": "36",
+    "error": null
+   },
+   {
+    "id": "arith-06",
+    "pass": true,
+    "answer": "40",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 44,
+    "sha256": "197451b18f7427f1317169ff1ce9db48c0208d7497abc32baddef4bb0b7dcd5b",
+    "content": "40",
+    "error": null
+   },
+   {
+    "id": "arith-07",
+    "pass": true,
+    "answer": "150",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 60,
+    "sha256": "7c68b6cc2c2097aa4953acb6e17bedb6e2202400b66bfee95a8308fa9f945de7",
+    "content": "150 km",
+    "error": null
+   },
+   {
+    "id": "arith-08",
+    "pass": true,
+    "answer": "8",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 70,
+    "sha256": "9bcafd0f7c41594c6942156ce44d2cfd3f99185350229caef18ece8654ae5453",
+    "content": "8 euros",
+    "error": null
+   },
+   {
+    "id": "arith-09",
+    "pass": true,
+    "answer": "210",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 95,
+    "sha256": "c8d38cfebe4407ffa6a31131de8b6fc645f08849e392b421988b320e5deaca1e",
+    "content": "210 minutes",
+    "error": null
+   },
+   {
+    "id": "arith-10",
+    "pass": true,
+    "answer": "55",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 52,
+    "sha256": "98e946994937f75f0ea239b07d5cf0a95f308377c208cc8253b95c312b12a894",
+    "content": "55",
+    "error": null
+   },
+   {
+    "id": "arith-11",
+    "pass": true,
+    "answer": "2",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 48,
+    "sha256": "6e715d556700363c0ef34b5a4abb81b76bc46e26efbb9b43d3f4cdd264695e49",
+    "content": "2",
+    "error": null
+   },
+   {
+    "id": "fact-01",
+    "pass": true,
+    "answer": "tokyo",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 30,
+    "sha256": "26dbd81adf63f3ba329fcc5008d2cc47534533d19222084cdb665f3cc5996005",
+    "content": "Tokyo",
+    "error": null
+   },
+   {
+    "id": "fact-02",
+    "pass": true,
+    "answer": "au",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 38,
+    "sha256": "b7d50c8f63203b31610356002346bc5b69fdd44d5364ddfd6c14c6350d2790fd",
+    "content": "Au",
+    "error": null
+   },
+   {
+    "id": "fact-03",
+    "pass": true,
+    "answer": "366",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 45,
+    "sha256": "8193fef19dd76ada6eb7226a073aa4563f9525984259cd682b42fddac292d9bd",
+    "content": "366 days",
+    "error": null
+   },
+   {
+    "id": "fact-04",
+    "pass": true,
+    "answer": "jupiter",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 44,
+    "sha256": "24b35170685e649ac3fdcd9e302e094ac743f3fd12131dc3938b4d9f7441c400",
+    "content": "Jupiter",
+    "error": null
+   },
+   {
+    "id": "fact-05",
+    "pass": true,
+    "answer": "jane austen",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 60,
+    "sha256": "040ec439949522996f7dc1a52c45b10a20f6346997d5bc0110e4599b74cd831f",
+    "content": "Jane Austen",
+    "error": null
+   },
+   {
+    "id": "fact-06",
+    "pass": true,
+    "answer": "100",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 66,
+    "sha256": "0876bb47402b29168f337ece16172d220c35997187bd8abdc633d3005386645a",
+    "content": "100 °C",
+    "error": null
+   },
+   {
+    "id": "fact-07",
+    "pass": true,
+    "answer": "6",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 61,
+    "sha256": "85f5fa66a2ff6aca286d7c81b6481d1d4fffa9f4dc55aebb9eccb428a2c4a49c",
+    "content": "6",
+    "error": null
+   },
+   {
+    "id": "fact-08",
+    "pass": true,
+    "answer": "carbon dioxide",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 56,
+    "sha256": "a434efbd571120f8151ec4771d0b2596ea095af4b0972c263a229545b68fa74f",
+    "content": "Carbon dioxide",
+    "error": null
+   },
+   {
+    "id": "format-01",
+    "pass": true,
+    "answer": "[1, 3, 5, 7, 9]",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 68,
+    "sha256": "e5bb32c744bd3038045c6f488ee5a123e4ddca3e1cc6a1d918d5d6fb32e53dc6",
+    "content": "[1, 3, 5, 7, 9]",
+    "error": null
+   },
+   {
+    "id": "format-02",
+    "pass": true,
+    "answer": "{\"name\":\"Ada\",\"age\":36}",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 89,
+    "sha256": "a672abf1efd5b05ed3c4e570a276137def985e37f0532fa0b7bdc649bb89cda9",
+    "content": "{\"name\":\"Ada\",\"age\":36}",
+    "error": null
+   },
+   {
+    "id": "format-03",
+    "pass": true,
+    "answer": "HELLO WORLD",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 55,
+    "sha256": "49a87ec47c9d66b8a6729ae15a9f4de4ae29eea61722b9ea7aad78205924a28e",
+    "content": "HELLO WORLD",
+    "error": null
+   },
+   {
+    "id": "format-04",
+    "pass": true,
+    "answer": "blue green red",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 42,
+    "sha256": "736320090416838ce8dd41e5a2b856b007ec644feab51cf6d11779bbab72209e",
+    "content": "blue green red",
+    "error": null
+   },
+   {
+    "id": "format-05",
+    "pass": true,
+    "answer": "1010",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 49,
+    "sha256": "9173ad522b1790c3f08da9d1c2aed0a1032256a17365fef34b62d1b7102113e5",
+    "content": "1010",
+    "error": null
+   },
+   {
+    "id": "format-06",
+    "pass": true,
+    "answer": "14",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 80,
+    "sha256": "182a356b08164cf01d38323c8ed5039c879f78aca6e088d7558e8787d2fa887b",
+    "content": "14",
+    "error": null
+   },
+   {
+    "id": "format-07",
+    "pass": true,
+    "answer": "2024-02-29",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 84,
+    "sha256": "c32b2ec5ef86ce4b92d01c25c0f3a3d03dbd208618fe160218353aaa11a40f04",
+    "content": "2024-02-29",
+    "error": null
+   },
+   {
+    "id": "code-01",
+    "pass": true,
+    "answer": "5",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 58,
+    "sha256": "5b9ee8faa6b518087198446439034826c946e02acc9fab431856f21789bac122",
+    "content": "5",
+    "error": null
+   },
+   {
+    "id": "code-02",
+    "pass": true,
+    "answer": "10",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 61,
+    "sha256": "5f7efc33ccd38189a6bb7c4c296fcdb8c04e501fa28b10b952177e431ad3e631",
+    "content": "10",
+    "error": null
+   },
+   {
+    "id": "code-03",
+    "pass": true,
+    "answer": "[\"a\",\"b\",\"c\"]",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 106,
+    "sha256": "23c686d8780ec45d7e557c88069e533fe15d608599ae1aaf9fdadf240ed5a98e",
+    "content": "[\"a\",\"b\",\"c\"]",
+    "error": null
+   },
+   {
+    "id": "lang-01",
+    "pass": true,
+    "answer": "danke",
+    "ok": true,
+    "finish_reason": "stop",
+    "completion_tokens": 61,
+    "sha256": "cf3b18655651f8e240c446a0fc2fbb32dd2da7583779d4037104fd23595e60e0",
+    "content": "Danke",
+    "error": null
+   }
+  ],
+  "passed": 30,
+  "total": 30,
+  "truncated": 0
+ }
+}

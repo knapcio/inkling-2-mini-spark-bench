@@ -1,0 +1,35 @@
+== 2026-11-26T18:07:21+01:00 speedbench full
+alssndr0-boxB: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 53.29, "geomean_tok_s": 53.65, "aggregate_tok_s": 50.69, "median_ttft_ms": 142.2, "truncated_frac": 0.945, "reasoning_token_frac": 0.647, "reasoning_char_frac": 0.722, "median_step_ms": 45.3, "median_tokens_per_step": 2.429, "steps_source": "metrics", "median_accept_rate": 0.2068, "median_draft_per_step": 7.0, "median_step_ms_server": 44.971}, "sentinel": {"n": 4, "identical_text": 4, "drift_pct_identical": -1.895, "drift_pct_all": -1.895}}
+wrote $BENCH_ROOT/results/alssndr0-boxB/speedbench.json (6.9 min)
+== 2026-11-26T18:14:18+01:00 thinking load
+{"label": "alssndr0-boxB-c1", "started": "2026-11-26T18:14:18+01:00", "concurrency": 1, "requests": 3, "failed": 0, "max_tokens": 2048, "temperature": 0.8, "effort": "high", "wall_s": 82.41, "completion_tokens": 6144, "aggregate_tok_s": 74.6, "per_request_decode_tok_s_median": 76.5, "ttft_median_s": 0.2, "length_finishes": 3}
+{"label": "alssndr0-boxB-c8", "started": "2026-11-26T18:15:40+01:00", "concurrency": 8, "requests": 16, "failed": 0, "max_tokens": 4096, "temperature": 0.8, "effort": "high", "wall_s": 244.97, "completion_tokens": 56292, "aggregate_tok_s": 229.8, "per_request_decode_tok_s_median": 33.7, "ttft_median_s": 2.01, "length_finishes": 13}
+{"label": "alssndr0-boxB-c24", "started": "2026-11-26T18:19:46+01:00", "concurrency": 24, "requests": 48, "failed": 0, "max_tokens": 4096, "temperature": 0.8, "effort": "high", "wall_s": 408.79, "completion_tokens": 165190, "aggregate_tok_s": 404.1, "per_request_decode_tok_s_median": 20.4, "ttft_median_s": 0.78, "length_finishes": 37}
+== 2026-11-26T18:26:34+01:00 decode table
+code       c1  aggregate    58.1 tok/s  per-stream   59.0  ttft 0.178 s  failed 0
+code       c8  aggregate   158.0 tok/s  per-stream   22.1  ttft 0.397 s  failed 0
+code       c24 aggregate   305.7 tok/s  per-stream   14.5  ttft 1.543 s  failed 0
+wrote $BENCH_ROOT/results/alssndr0-boxB/decode.json
+| prompt type | c1 | c8 | c24 |
+|---|---:|---:|---:|
+| prose | 44.9 | 129.8 (17.6) | 274.8 (12.6) |
+| code | 59.0 | 158.0 (22.1) | 305.7 (14.5) |
+== 2026-11-26T18:29:49+01:00 longctx
+32K      32703.0  7.59       4308.7      0.212        None      65.7 [45.4, 95.0]        -         -
+128K     130922.0 40.249     3252.8      39.681       None      40.2 [29.3, 55.1]        -         -
+wrote $BENCH_ROOT/results/alssndr0-boxB/longctx.json (4.5 min)
+== 2026-11-26T18:34:17+01:00 needle
+needle 128K                  PASS  {"prompt_tokens": 128023, "seconds": 39.9, "expected": "JUNIPER-COBALT-2002", "answer": "JUNIPER-COBALT-2002"}
+1 / 1 passed
+needle 240K                  PASS  {"prompt_tokens": 240104, "seconds": 115.3, "expected": "WILLOW-FALCON-3624", "answer": "WILLOW-FALCON-3624"}
+1 / 1 passed
+== 2026-11-26T18:36:52+01:00 quality guard
+alssndr0-boxB-guard: {"failed": 0, "valid_decode": 30, "ALL": {"n": 30, "median_tok_s": 54.65, "geomean_tok_s": 53.73, "aggregate_tok_s": 51.39, "median_ttft_ms": 140.6, "truncated_frac": 0.967, "reasoning_token_frac": 0.759, "reasoning_char_frac": 0.829, "median_step_ms": 44.85, "median_tokens_per_step": 2.517, "steps_source": "stream"}, "sentinel": {"n": 2, "identical_text": 2, "drift_pct_identical": 0.509, "drift_pct_all": 0.509}}
+alssndr0-boxB-guard: quality guard 30/30 passed
+wrote $BENCH_ROOT/results/alssndr0-boxB/guard.json (2.2 min)
+== 2026-11-26T18:39:06+01:00 quality inkqc
+[inkqc alssndr0-boxB seed 1] 281/295 {'gsm8k': [193, 200], 'qeval': [68, 75], 'lc': [20, 20]} in 391.2 s; length 5, failed 0
+[inkqc alssndr0-boxB seed 2] 284/295 {'gsm8k': [197, 200], 'qeval': [67, 75], 'lc': [20, 20]} in 302.7 s; length 6, failed 0
+[inkqc alssndr0-boxB seed 3] 286/295 {'gsm8k': [196, 200], 'qeval': [70, 75], 'lc': [20, 20]} in 285.9 s; length 5, failed 0
+== 2026-11-26T18:55:26+01:00 done
+worst MemAvailable: 2026-11-26T18:41:42+01:00	19.55

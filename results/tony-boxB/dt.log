@@ -1,0 +1,11 @@
+prose      c1  aggregate    44.4 tok/s  per-stream   43.1  ttft 0.166 s  failed 0
+prose      c8  aggregate   165.6 tok/s  per-stream   23.0  ttft 0.447 s  failed 0
+prose      c24 aggregate   338.1 tok/s  per-stream   16.4  ttft 1.545 s  failed 0
+code       c1  aggregate    46.7 tok/s  per-stream   47.0  ttft 0.221 s  failed 0
+code       c8  aggregate   165.2 tok/s  per-stream   24.1  ttft 0.449 s  failed 0
+code       c24 aggregate   350.9 tok/s  per-stream   18.3  ttft 1.831 s  failed 0
+wrote $BENCH_ROOT/results/tony-boxB/decode.json
+| prompt type | c1 | c8 | c24 |
+|---|---:|---:|---:|
+| prose | 43.1 | 165.6 (23.0) | 338.1 (16.4) |
+| code | 47.0 | 165.2 (24.1) | 350.9 (18.3) |

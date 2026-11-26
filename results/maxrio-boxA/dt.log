@@ -1,0 +1,9 @@
+prose      c1  aggregate    57.5 tok/s  per-stream   59.7  ttft 0.156 s  failed 0
+prose      c8  aggregate   112.0 tok/s  per-stream   14.6  ttft 0.717 s  failed 0
+code       c1  aggregate    62.2 tok/s  per-stream   63.2  ttft 0.159 s  failed 0
+code       c8  aggregate   112.7 tok/s  per-stream   14.9  ttft 0.825 s  failed 0
+wrote $BENCH_ROOT/results/maxrio-boxA/decode.json
+| prompt type | c1 | c8 |
+|---|---:|---:|
+| prose | 59.7 | 112.0 (14.6) |
+| code | 63.2 | 112.7 (14.9) |

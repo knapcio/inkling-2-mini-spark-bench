@@ -1,0 +1,31 @@
+== 2026-11-26T13:12:28+01:00 speedbench full
+knapcio-boxA: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 70.81, "geomean_tok_s": 73.33, "aggregate_tok_s": 71.28, "median_ttft_ms": 161.3, "truncated_frac": 0.932, "reasoning_token_frac": 0.646, "reasoning_char_frac": 0.708, "median_step_ms": 39.21, "median_tokens_per_step": 2.742, "steps_source": "response", "median_accept_rate": 0.2488, "median_draft_per_step": 7.0}, "sentinel": {"n": 4, "identical_text": 4, "drift_pct_identical": -0.56, "drift_pct_all": -0.56}}
+wrote $BENCH_ROOT/results/knapcio-boxA/speedbench.json (4.9 min)
+== 2026-11-26T13:17:21+01:00 thinking load
+{"label": "knapcio-boxA-c1", "started": "2026-11-26T13:17:21+01:00", "concurrency": 1, "requests": 3, "failed": 0, "max_tokens": 2048, "temperature": 0.8, "effort": "high", "wall_s": 58.22, "completion_tokens": 4759, "aggregate_tok_s": 81.7, "per_request_decode_tok_s_median": 85.8, "ttft_median_s": 0.22, "length_finishes": 2}
+{"label": "knapcio-boxA-c8", "started": "2026-11-26T13:18:20+01:00", "concurrency": 8, "requests": 16, "failed": 0, "max_tokens": 4096, "temperature": 0.8, "effort": "high", "wall_s": 205.7, "completion_tokens": 55184, "aggregate_tok_s": 268.3, "per_request_decode_tok_s_median": 40.6, "ttft_median_s": 0.45, "length_finishes": 11}
+{"label": "knapcio-boxA-c24", "started": "2026-11-26T13:21:45+01:00", "concurrency": 24, "requests": 48, "failed": 0, "max_tokens": 4096, "temperature": 0.8, "effort": "high", "wall_s": 323.19, "completion_tokens": 176949, "aggregate_tok_s": 547.5, "per_request_decode_tok_s_median": 25.6, "ttft_median_s": 1.12, "length_finishes": 40}
+== 2026-11-26T13:27:09+01:00 decode table
+code       c1  aggregate    74.8 tok/s  per-stream   79.7  ttft 0.19 s  failed 0
+code       c8  aggregate   213.7 tok/s  per-stream   30.6  ttft 0.509 s  failed 0
+code       c24 aggregate   395.2 tok/s  per-stream   19.0  ttft 1.308 s  failed 0
+wrote $BENCH_ROOT/results/knapcio-boxA/decode.json
+| prompt type | c1 | c8 | c24 |
+|---|---:|---:|---:|
+| prose | 67.0 | 201.7 (28.8) | 383.2 (17.4) |
+| code | 79.7 | 213.7 (30.6) | 395.2 (19.0) |
+== 2026-11-26T13:29:36+01:00 longctx
+32K      32704.0  6.223      5255.3      0.256        None      63.2 [46.0, 86.9]        -         -
+128K     130922.0 33.956     3855.6      18.514       None      47.3 [37.1, 60.3]        -         -
+wrote $BENCH_ROOT/results/knapcio-boxA/longctx.json (3.3 min)
+== 2026-11-26T13:32:53+01:00 needle
+needle 128K                  PASS  {"prompt_tokens": 128023, "seconds": 34.2, "expected": "JUNIPER-COBALT-2002", "answer": "JUNIPER-COBALT-2002"}
+1 / 1 passed
+needle 240K                  PASS  {"prompt_tokens": 240104, "seconds": 86.7, "expected": "WILLOW-FALCON-3624", "answer": "WILLOW-FALCON-3624"}
+1 / 1 passed
+== 2026-11-26T13:34:54+01:00 quality guard
+knapcio-boxA-guard: {"failed": 0, "valid_decode": 30, "ALL": {"n": 30, "median_tok_s": 70.69, "geomean_tok_s": 74.66, "aggregate_tok_s": 72.66, "median_ttft_ms": 160.6, "truncated_frac": 0.967, "reasoning_token_frac": 0.783, "reasoning_char_frac": 0.829, "median_step_ms": 37.45, "median_tokens_per_step": 2.638, "steps_source": "stream"}, "sentinel": {"n": 2, "identical_text": 2, "drift_pct_identical": 0.14, "drift_pct_all": 0.14}}
+knapcio-boxA-guard: quality guard 30/30 passed
+wrote $BENCH_ROOT/results/knapcio-boxA/guard.json (1.7 min)
+== 2026-11-26T13:36:37+01:00 done
+worst MemAvailable: 2026-11-26T13:12:48+01:00	3.93

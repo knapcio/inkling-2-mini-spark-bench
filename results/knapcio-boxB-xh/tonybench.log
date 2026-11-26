@@ -1,0 +1,57 @@
+  [knapcio-boxB-xh] c1 code1   score=1.00 ttft 0.17s decode  114.1 tok/s   506 tok AL -
+  [knapcio-boxB-xh] c1 code2   score=1.00 ttft 0.18s decode  118.9 tok/s   536 tok AL -
+  [knapcio-boxB-xh] c1 code3   score=1.00 ttft 0.17s decode  114.5 tok/s   300 tok AL -
+  [knapcio-boxB-xh] c1 code4   score=1.00 ttft 0.19s decode  110.1 tok/s   260 tok AL -
+  [knapcio-boxB-xh] c1 code5   score=1.00 ttft 0.16s decode  130.2 tok/s   330 tok AL -
+  !! -5 foreign request(s) during coding c1
+  [knapcio-boxB-xh] coding    c1: decode 114.5 tok/s, AL None, auto 1.0
+  [knapcio-boxB-xh] c1 math1   score=1.00 ttft 0.17s decode  124.2 tok/s   364 tok AL -
+  [knapcio-boxB-xh] c1 math2   score=1.00 ttft 0.17s decode  113.2 tok/s   237 tok AL -
+  [knapcio-boxB-xh] c1 math3   score=1.00 ttft 0.17s decode   93.8 tok/s   428 tok AL -
+  [knapcio-boxB-xh] c1 math4   score=1.00 ttft 0.18s decode   93.4 tok/s   380 tok AL -
+  [knapcio-boxB-xh] c1 math5   score=1.00 ttft 0.16s decode  115.6 tok/s   298 tok AL -
+  !! -5 foreign request(s) during math c1
+  [knapcio-boxB-xh] math      c1: decode 113.2 tok/s, AL None, auto 1.0
+  [knapcio-boxB-xh] c1 json1   score=1.00 ttft 0.18s decode   96.9 tok/s   244 tok AL -
+  [knapcio-boxB-xh] c1 json2   score=1.00 ttft 0.18s decode  139.6 tok/s   189 tok AL -
+  [knapcio-boxB-xh] c1 json3   score=1.00 ttft 0.17s decode  117.2 tok/s   115 tok AL -
+  [knapcio-boxB-xh] c1 json4   score=1.00 ttft 0.19s decode  119.3 tok/s   142 tok AL -
+  [knapcio-boxB-xh] c1 json5   score=1.00 ttft 0.19s decode  132.0 tok/s   128 tok AL -
+  !! -5 foreign request(s) during json c1
+  [knapcio-boxB-xh] json      c1: decode 119.3 tok/s, AL None, auto 1.0
+  [knapcio-boxB-xh] c1 html1   score=1.00 ttft 0.17s decode  107.4 tok/s   362 tok AL -
+  [knapcio-boxB-xh] c1 html2   score=1.00 ttft 0.17s decode  127.3 tok/s   357 tok AL -
+  [knapcio-boxB-xh] c1 html3   score=1.00 ttft 0.17s decode  107.9 tok/s   299 tok AL -
+  [knapcio-boxB-xh] c1 html4   score=1.00 ttft 0.17s decode  116.2 tok/s   492 tok AL -
+  [knapcio-boxB-xh] c1 html5   score=1.00 ttft 0.17s decode  109.6 tok/s   737 tok AL -
+  !! -5 foreign request(s) during html c1
+  [knapcio-boxB-xh] html      c1: decode 109.6 tok/s, AL None, auto 1.0
+  [knapcio-boxB-xh] c1 prose1  score=1.00 ttft 0.16s decode  100.6 tok/s  1019 tok AL -
+  [knapcio-boxB-xh] c1 prose2  score=0.75 ttft 0.18s decode  108.9 tok/s  1024 tok AL - fails: words 0 in 80-120
+  [knapcio-boxB-xh] c1 prose3  score=1.00 ttft 0.18s decode  108.4 tok/s   505 tok AL -
+  [knapcio-boxB-xh] c1 prose4  score=0.00 ttft 0.18s decode  102.5 tok/s  1024 tok AL - fails: words 135 in 150-200
+  [knapcio-boxB-xh] c1 prose5  score=0.00 ttft 0.17s decode   88.5 tok/s  1024 tok AL - fails: words 0 in 100-150
+  !! -5 foreign request(s) during prose c1
+  [knapcio-boxB-xh] prose     c1: decode 102.5 tok/s, AL None, auto 0.55
+  [knapcio-boxB-xh] c1 story1  score=0.00 ttft 0.17s decode   85.7 tok/s  1024 tok AL - fails: words 0 in 150-250; has lantern; has ledger; has thunder; di
+  [knapcio-boxB-xh] c1 story2  score=0.67 ttft 0.17s decode  106.2 tok/s  1024 tok AL - fails: has Moral:
+  [knapcio-boxB-xh] c1 story3  score=0.00 ttft 0.18s decode   83.2 tok/s  1024 tok AL - fails: words 0 in 200-300; dialogue>=6
+  [knapcio-boxB-xh] c1 story4  score=0.00 ttft 0.17s decode   93.4 tok/s  1024 tok AL - fails: words 0 in 100-150; has you
+  [knapcio-boxB-xh] c1 story5  score=1.00 ttft 0.17s decode   88.5 tok/s   789 tok AL -
+  !! -5 foreign request(s) during narrative c1
+  [knapcio-boxB-xh] narrative c1: decode 88.5 tok/s, AL None, auto 0.333
+  [knapcio-boxB-xh] c1 sum1    score=1.00 ttft 0.24s decode   95.6 tok/s   625 tok AL -
+  [knapcio-boxB-xh] c1 sum2    score=1.00 ttft 0.23s decode  125.7 tok/s  1024 tok AL -
+  [knapcio-boxB-xh] c1 sum3    score=1.00 ttft 0.25s decode   86.9 tok/s   359 tok AL -
+  [knapcio-boxB-xh] c1 sum4    score=1.00 ttft 0.22s decode   97.5 tok/s   357 tok AL -
+  [knapcio-boxB-xh] c1 sum5    score=0.00 ttft 0.22s decode   98.9 tok/s   463 tok AL - fails: chars 363<=280
+  !! -5 foreign request(s) during summary c1
+  [knapcio-boxB-xh] summary   c1: decode 97.5 tok/s, AL None, auto 0.8
+  [knapcio-boxB-xh] c1 count1  score=0.00 ttft 0.16s decode  175.0 tok/s  1024 tok AL - fails: sequence mismatch (155 numbers)
+  [knapcio-boxB-xh] c1 count2  score=1.00 ttft 0.14s decode  148.8 tok/s   823 tok AL -
+  [knapcio-boxB-xh] c1 count3  score=1.00 ttft 0.14s decode  150.8 tok/s   929 tok AL -
+  [knapcio-boxB-xh] c1 count4  score=0.00 ttft 0.16s decode  139.8 tok/s  1024 tok AL - fails: sequence mismatch (0 numbers)
+  [knapcio-boxB-xh] c1 count5  score=1.00 ttft 0.17s decode  159.7 tok/s   811 tok AL -
+  !! -5 foreign request(s) during counting c1
+  [knapcio-boxB-xh] counting  c1: decode 150.8 tok/s, AL None, auto 0.6
+[knapcio-boxB-xh] -> $BENCH_ROOT/results/knapcio-boxB-xh/tonybench/bench_knapcio-boxB-xh.json

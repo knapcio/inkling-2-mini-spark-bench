@@ -1,0 +1,6 @@
+tony-boxB  longctx: 3.275 chars/token (tokenize)
+context  tokens   TTFT cold  prefill t/s TTFT cached  cached    decode tok/s [CI]        step ms   tok/step
+8K       8160.0   4.698      1736.9      1.655        None      -                        -         -
+32K      32703.0  13.655     2394.9      0.261        None      43.0 [31.9, 57.9]        -         -
+128K     130922.0 67.279     1946.0      66.372       None      33.3 [28.1, 39.4]        -         -
+wrote $BENCH_ROOT/results/tony-boxB/longctx.json (7.2 min)

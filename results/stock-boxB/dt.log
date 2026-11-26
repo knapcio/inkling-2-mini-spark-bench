@@ -1,0 +1,11 @@
+prose      c1  aggregate    30.6 tok/s  per-stream   32.1  ttft 0.236 s  failed 0
+prose      c8  aggregate   116.2 tok/s  per-stream   15.7  ttft 0.382 s  failed 0
+prose      c24 aggregate   242.9 tok/s  per-stream   10.8  ttft 0.938 s  failed 0
+code       c1  aggregate    40.8 tok/s  per-stream   42.3  ttft 0.238 s  failed 0
+code       c8  aggregate   137.0 tok/s  per-stream   18.3  ttft 0.444 s  failed 0
+code       c24 aggregate   286.1 tok/s  per-stream   13.5  ttft 0.847 s  failed 0
+wrote $BENCH_ROOT/results/stock-boxB/decode.json
+| prompt type | c1 | c8 | c24 |
+|---|---:|---:|---:|
+| prose | 32.1 | 116.2 (15.7) | 242.9 (10.8) |
+| code | 42.3 | 137.0 (18.3) | 286.1 (13.5) |

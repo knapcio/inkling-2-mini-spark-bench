@@ -1,0 +1,22 @@
+== 2026-11-26T16:41:38+01:00 cross-harness
+template {'none': 553, 'low': 622, 'high': 1726}
+top {'none': 553, 'low': 622, 'high': 1726}
+  [knapcio-boxB-xh] c1 sum1    score=1.00 ttft 0.24s decode   95.6 tok/s   625 tok AL -
+  [knapcio-boxB-xh] c1 sum2    score=1.00 ttft 0.23s decode  125.7 tok/s  1024 tok AL -
+  [knapcio-boxB-xh] c1 sum3    score=1.00 ttft 0.25s decode   86.9 tok/s   359 tok AL -
+  [knapcio-boxB-xh] c1 sum4    score=1.00 ttft 0.22s decode   97.5 tok/s   357 tok AL -
+  [knapcio-boxB-xh] c1 sum5    score=0.00 ttft 0.22s decode   98.9 tok/s   463 tok AL - fails: chars 363<=280
+  !! -5 foreign request(s) during summary c1
+  [knapcio-boxB-xh] summary   c1: decode 97.5 tok/s, AL None, auto 0.8
+  [knapcio-boxB-xh] c1 count1  score=0.00 ttft 0.16s decode  175.0 tok/s  1024 tok AL - fails: sequence mismatch (155 numbers)
+  [knapcio-boxB-xh] c1 count2  score=1.00 ttft 0.14s decode  148.8 tok/s   823 tok AL -
+  [knapcio-boxB-xh] c1 count3  score=1.00 ttft 0.14s decode  150.8 tok/s   929 tok AL -
+  [knapcio-boxB-xh] c1 count4  score=0.00 ttft 0.16s decode  139.8 tok/s  1024 tok AL - fails: sequence mismatch (0 numbers)
+  [knapcio-boxB-xh] c1 count5  score=1.00 ttft 0.17s decode  159.7 tok/s   811 tok AL -
+  !! -5 foreign request(s) during counting c1
+  [knapcio-boxB-xh] counting  c1: decode 150.8 tok/s, AL None, auto 0.6
+[knapcio-boxB-xh] -> $BENCH_ROOT/results/knapcio-boxB-xh/tonybench/bench_knapcio-boxB-xh.json
+knapcio-boxB-xh-warm2: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 70.89, "geomean_tok_s": 73.82, "aggregate_tok_s": 71.78, "median_ttft_ms": 160.3, "truncated_frac": 0.932, "reasoning_token_frac": 0.646, "reasoning_char_frac": 0.708, "median_step_ms": 38.88, "median_tokens_per_step": 2.742, "steps_source": "response", "median_accept_rate": 0.2488, "median_draft_per_step": 7.0}, "sentinel": {"n": 4, "identical_text": 4, "drift_pct_identical": 0.091, "drift_pct_all": 0.091}}
+wrote $BENCH_ROOT/results/knapcio-boxB-xh/speedbench-warm2.json (4.8 min)
+== 2026-11-26T16:51:12+01:00 done
+worst MemAvailable: 2026-11-26T16:41:40+01:00	4.61

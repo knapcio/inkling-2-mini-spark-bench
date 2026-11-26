@@ -1,0 +1,6 @@
+== 2026-11-26T13:39:27+01:00 quality inkqc
+[inkqc knapcio-boxA-q seed 1] 288/295 {'gsm8k': [197, 200], 'qeval': [71, 75], 'lc': [20, 20]} in 394.6 s; length 4, failed 0
+[inkqc knapcio-boxA-q seed 2] 287/295 {'gsm8k': [197, 200], 'qeval': [70, 75], 'lc': [20, 20]} in 408.1 s; length 4, failed 0
+[inkqc knapcio-boxA-q seed 3] 287/295 {'gsm8k': [197, 200], 'qeval': [70, 75], 'lc': [20, 20]} in 397.6 s; length 4, failed 0
+== 2026-11-26T13:59:28+01:00 done
+worst MemAvailable: 2026-11-26T13:57:19+01:00	5.09

@@ -1,0 +1,3 @@
+[inkqc mia-exact-boxA seed 1] 284/295 {'gsm8k': [195, 200], 'qeval': [69, 75], 'lc': [20, 20]} in 955.2 s; length 5, failed 0
+[inkqc mia-exact-boxA seed 2] 287/295 {'gsm8k': [195, 200], 'qeval': [72, 75], 'lc': [20, 20]} in 951.2 s; length 3, failed 0
+[inkqc mia-exact-boxA seed 3] 286/295 {'gsm8k': [194, 200], 'qeval': [72, 75], 'lc': [20, 20]} in 981.7 s; length 2, failed 0

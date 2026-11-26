@@ -1,0 +1,937 @@
+{
+ "label": "knapcio-boxB-xh",
+ "model": "inkling-2-mini",
+ "ts": "2026-11-26 16:42",
+ "settings": {
+  "temperature": 0,
+  "chat_template_kwargs": {
+   "enable_thinking": false,
+   "reasoning_effort": "none"
+  },
+  "max_tokens": 1024
+ },
+ "types": {
+  "coding": {
+   "c1": {
+    "decode_med_tok_s": 114.5,
+    "ttft_med_s": 0.17,
+    "tokens_med": 330,
+    "auto_score": 1.0,
+    "spec": {
+     "drafts": 0,
+     "accepted": 0,
+     "requests": 0
+    },
+    "foreign_requests": -5,
+    "items": [
+     {
+      "ttft_s": 0.169,
+      "ttft_content_s": 3.789,
+      "wall_s": 4.596,
+      "completion_tokens": 506,
+      "prompt_tokens": 51,
+      "decode_tok_s": 114.1,
+      "finish": "stop",
+      "reasoning_chars": 1414,
+      "output": "```python\ndef merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals = sorted(intervals, key=lambda x: (x[0], x[1]))\n    merged = []\n    for start, end in intervals:\n        if merged and start <= merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n    return merged\n```",
+      "id": "code1",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.182,
+      "ttft_content_s": 3.935,
+      "wall_s": 4.683,
+      "completion_tokens": 536,
+      "prompt_tokens": 88,
+      "decode_tok_s": 118.9,
+      "finish": "stop",
+      "reasoning_chars": 1173,
+      "output": "```python\nimport re\n\ndef parse_duration(s):\n    total = 0\n    for num, unit in re.findall(r'(\\d+)([hms])', s):\n        n = int(num)\n        if unit == 'h':\n            total += n * 3600\n        elif unit == 'm':\n            total += n * 60\n        else:\n            total += n\n    return total\n```",
+      "id": "code2",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.17,
+      "ttft_content_s": 2.104,
+      "wall_s": 2.782,
+      "completion_tokens": 300,
+      "prompt_tokens": 52,
+      "decode_tok_s": 114.5,
+      "finish": "stop",
+      "reasoning_chars": 748,
+      "output": "```python\ndef top_k_frequent(words, k):\n    if k <= 0:\n        return []\n    counts = {}\n    for w in words:\n        counts[w] = counts.get(w, 0) + 1\n    return [w for w, _ in sorted(counts.items(), key=lambda item: (-item[1], item[0]))[:k]]\n```",
+      "id": "code3",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.189,
+      "ttft_content_s": 1.929,
+      "wall_s": 2.54,
+      "completion_tokens": 260,
+      "prompt_tokens": 137,
+      "decode_tok_s": 110.1,
+      "finish": "stop",
+      "reasoning_chars": 562,
+      "output": "```python\ndef binary_search(a, target):\n    lo, hi = 0, len(a)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if a[mid] == target:\n            return mid\n        if a[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid\n    return -1\n```",
+      "id": "code4",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.161,
+      "ttft_content_s": 1.761,
+      "wall_s": 2.687,
+      "completion_tokens": 330,
+      "prompt_tokens": 42,
+      "decode_tok_s": 130.2,
+      "finish": "stop",
+      "reasoning_chars": 604,
+      "output": "```python\ndef roman_to_int(s):\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    for i, ch in enumerate(s):\n        v = values[ch]\n        if i + 1 < len(s) and v < values[s[i + 1]]:\n            total -= v\n        else:\n            total += v\n    return total\n```",
+      "id": "code5",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     }
+    ]
+   },
+   "levels": []
+  },
+  "math": {
+   "c1": {
+    "decode_med_tok_s": 113.2,
+    "ttft_med_s": 0.17,
+    "tokens_med": 364,
+    "auto_score": 1.0,
+    "spec": {
+     "drafts": 0,
+     "accepted": 0,
+     "requests": 0
+    },
+    "foreign_requests": -5,
+    "items": [
+     {
+      "ttft_s": 0.173,
+      "ttft_content_s": 1.99,
+      "wall_s": 3.096,
+      "completion_tokens": 364,
+      "prompt_tokens": 69,
+      "decode_tok_s": 124.2,
+      "finish": "stop",
+      "reasoning_chars": 494,
+      "output": "Let Ben\u2019s current age be \\(b\\).  \nAna is twice as old as Ben, so Ana\u2019s current age is \\(2b\\).\n\nIn 6 years:\n- Ana\u2019s age: \\(2b + 6\\)\n- Ben\u2019s age: \\(b + 6\\)\n\nGiven that Ana will be 1.5 times Ben\u2019s age:\n\n\\[\n2b + 6 = 1.5(b + 6)\n\\]\n\n\\[\n2b + 6 = 1.5b + 9\n\\]\n\n\\[\n0.5b = 3\n\\]\n\n\\[\nb = 6\n\\]\n\nANSWER: 6 years old",
+      "id": "math1",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.168,
+      "ttft_content_s": 1.384,
+      "wall_s": 2.252,
+      "completion_tokens": 237,
+      "prompt_tokens": 66,
+      "decode_tok_s": 113.2,
+      "finish": "stop",
+      "reasoning_chars": 436,
+      "output": "There are \\(2^4 = 16\\) total possible outcomes when flipping a fair coin 4 times.\n\nTo get exactly 2 heads, choose which 2 of the 4 flips are heads:\n\n\\[\n\\binom{4}{2}=\\frac{4!}{2!2!}=6\n\\]\n\nSo the probability is:\n\n\\[\n\\frac{6}{16}=\\frac{3}{8}\n\\]\n\nANSWER: 3/8",
+      "id": "math2",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.17,
+      "ttft_content_s": 4.026,
+      "wall_s": 4.722,
+      "completion_tokens": 428,
+      "prompt_tokens": 94,
+      "decode_tok_s": 93.8,
+      "finish": "stop",
+      "reasoning_chars": 1092,
+      "output": "Cost of 7 notebooks: 7 \u00d7 $3.40 = $23.80  \nChange from $50: $50.00 \u2212 $23.80 = $26.20  \nRefund for 2 returned notebooks: 2 \u00d7 $3.40 = $6.80  \nTotal money left: $26.20 + $6.80 = $33.00  \n\nANSWER: $33.00",
+      "id": "math3",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.18,
+      "ttft_content_s": 3.189,
+      "wall_s": 4.238,
+      "completion_tokens": 380,
+      "prompt_tokens": 88,
+      "decode_tok_s": 93.4,
+      "finish": "stop",
+      "reasoning_chars": 977,
+      "output": "The trains move toward each other, so their closing speed is:\n\n70 km/h + 80 km/h = 150 km/h\n\nThey start 300 km apart, so the time until they meet is:\n\n300 km \u00f7 150 km/h = 2 h\n\nThe bird flies continuously at 120 km/h for that same 2 hours, regardless of how many times it turns around:\n\n120 km/h \u00d7 2 h = 240 km\n\nANSWER: 240 km",
+      "id": "math4",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.163,
+      "ttft_content_s": 1.867,
+      "wall_s": 2.732,
+      "completion_tokens": 298,
+      "prompt_tokens": 53,
+      "decode_tok_s": 115.6,
+      "finish": "stop",
+      "reasoning_chars": 466,
+      "output": "Reduce the base modulo 5:\n\n7 \u2261 2 (mod 5)\n\nSo we need 2^100 mod 5.\n\nLook at powers of 2 modulo 5:\n\n2^1 \u2261 2\n2^2 \u2261 4\n2^3 \u2261 3\n2^4 \u2261 1\n\nThe cycle length is 4. Since 100 is divisible by 4,\n\n2^100 \u2261 (2^4)^25 \u2261 1^25 \u2261 1 (mod 5)\n\nANSWER: 1",
+      "id": "math5",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     }
+    ]
+   },
+   "levels": []
+  },
+  "json": {
+   "c1": {
+    "decode_med_tok_s": 119.3,
+    "ttft_med_s": 0.182,
+    "tokens_med": 142,
+    "auto_score": 1.0,
+    "spec": {
+     "drafts": 0,
+     "accepted": 0,
+     "requests": 0
+    },
+    "foreign_requests": -5,
+    "items": [
+     {
+      "ttft_s": 0.182,
+      "ttft_content_s": 2.343,
+      "wall_s": 2.69,
+      "completion_tokens": 244,
+      "prompt_tokens": 101,
+      "decode_tok_s": 96.9,
+      "finish": "stop",
+      "reasoning_chars": 648,
+      "output": "{\"invoice_id\":4471,\"customer\":\"Marta Ruiz\",\"issued\":\"2026-03-14\",\"amount\":1250.50,\"due_days\":30}",
+      "id": "json1",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.179,
+      "ttft_content_s": 1.218,
+      "wall_s": 1.526,
+      "completion_tokens": 189,
+      "prompt_tokens": 66,
+      "decode_tok_s": 139.6,
+      "finish": "stop",
+      "reasoning_chars": 340,
+      "output": "[{\"name\":\"apple\",\"qty\":3,\"price\":0.5},{\"name\":\"pear\",\"qty\":2,\"price\":0.75}]",
+      "id": "json2",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.17,
+      "ttft_content_s": 0.946,
+      "wall_s": 1.143,
+      "completion_tokens": 115,
+      "prompt_tokens": 69,
+      "decode_tok_s": 117.2,
+      "finish": "stop",
+      "reasoning_chars": 276,
+      "output": "{\"user\":\"sam\",\"tags\":[\"a\",\"b\"],\"active\":true}",
+      "id": "json3",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.186,
+      "ttft_content_s": 1.17,
+      "wall_s": 1.368,
+      "completion_tokens": 142,
+      "prompt_tokens": 86,
+      "decode_tok_s": 119.3,
+      "finish": "stop",
+      "reasoning_chars": 300,
+      "output": "{\"Oslo\":4,\"Cairo\":31,\"Lima\":19.5}",
+      "id": "json4",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.186,
+      "ttft_content_s": 0.848,
+      "wall_s": 1.148,
+      "completion_tokens": 128,
+      "prompt_tokens": 81,
+      "decode_tok_s": 132.0,
+      "finish": "stop",
+      "reasoning_chars": 278,
+      "output": "{\"id\":7,\"name\":\"Widget\",\"price\":19.99,\"in_stock\":true,\"tags\":[\"tools\",\"home\"]}",
+      "id": "json5",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     }
+    ]
+   },
+   "levels": []
+  },
+  "html": {
+   "c1": {
+    "decode_med_tok_s": 109.6,
+    "ttft_med_s": 0.173,
+    "tokens_med": 362,
+    "auto_score": 1.0,
+    "spec": {
+     "drafts": 0,
+     "accepted": 0,
+     "requests": 0
+    },
+    "foreign_requests": -5,
+    "items": [
+     {
+      "ttft_s": 0.173,
+      "ttft_content_s": 1.936,
+      "wall_s": 3.535,
+      "completion_tokens": 362,
+      "prompt_tokens": 76,
+      "decode_tok_s": 107.4,
+      "finish": "stop",
+      "reasoning_chars": 682,
+      "output": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Spark Bench</title>\n</head>\n<body>\n<header>\n<h1>Spark Bench</h1>\n<nav>\n<a href=\"#home\">Home</a>\n<a href=\"#results\">Results</a>\n<a href=\"#method\">Method</a>\n</nav>\n</header>\n<main>\n<section id=\"summary\">\n<p>Spark Bench summarizes benchmark results and the method used to compare performance.</p>\n</section>\n</main>\n</body>\n</html>",
+      "id": "html1",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.173,
+      "ttft_content_s": 2.079,
+      "wall_s": 2.968,
+      "completion_tokens": 357,
+      "prompt_tokens": 79,
+      "decode_tok_s": 127.3,
+      "finish": "stop",
+      "reasoning_chars": 477,
+      "output": "<table><thead><tr><th>Lane</th><th>Decode tok/s</th><th>TTFT s</th></tr></thead><tbody><tr><td>NVFP4</td><td>64.0</td><td>1.54</td></tr><tr><td>EXL3</td><td>61.5</td><td>0.52</td></tr></tbody></table>",
+      "id": "html2",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.173,
+      "ttft_content_s": 1.72,
+      "wall_s": 2.936,
+      "completion_tokens": 299,
+      "prompt_tokens": 75,
+      "decode_tok_s": 107.9,
+      "finish": "stop",
+      "reasoning_chars": 551,
+      "output": "<form>\n  <label for=\"email\">Email</label>\n  <input type=\"email\" id=\"email\" name=\"email\" required>\n\n  <label for=\"lane\">Lane</label>\n  <select id=\"lane\" name=\"lane\">\n    <option value=\"NVFP4\">NVFP4</option>\n    <option value=\"EXL3\">EXL3</option>\n  </select>\n\n  <label for=\"notes\">Notes</label>\n  <textarea id=\"notes\" name=\"notes\"></textarea>\n\n  <button type=\"submit\">Submit</button>\n</form>",
+      "id": "html3",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.17,
+      "ttft_content_s": 3.508,
+      "wall_s": 4.396,
+      "completion_tokens": 492,
+      "prompt_tokens": 79,
+      "decode_tok_s": 116.2,
+      "finish": "stop",
+      "reasoning_chars": 997,
+      "output": "<a href=\"#main\" class=\"skip\">Skip to content</a>\n<nav aria-label=\"Main\">\n  <ul>\n    <li><a href=\"#home\">Home</a></li>\n    <li><a href=\"#about\">About</a></li>\n    <li><a href=\"#services\">Services</a></li>\n    <li><a href=\"#contact\">Contact</a></li>\n  </ul>\n</nav>",
+      "id": "html4",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.171,
+      "ttft_content_s": 2.666,
+      "wall_s": 6.886,
+      "completion_tokens": 737,
+      "prompt_tokens": 73,
+      "decode_tok_s": 109.6,
+      "finish": "stop",
+      "reasoning_chars": 779,
+      "output": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Card</title>\n<style>\n  .card {\n    max-width: 320px;\n    border-radius: 16px;\n    overflow: hidden;\n    background: #ffffff;\n    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);\n    font-family: Arial, sans-serif;\n  }\n  .card img {\n    width: 100%;\n    height: 180px;\n    object-fit: cover;\n    display: block;\n  }\n  .card h2 {\n    margin: 16px 16px 8px;\n    font-size: 1.25rem;\n    color: #1f2937;\n  }\n  .card p {\n    margin: 0 16px 16px;\n    color: #4b5563;\n    line-height: 1.5;\n  }\n  .btn {\n    display: inline-block;\n    margin: 0 16px 16px;\n    padding: 10px 16px;\n    border-radius: 8px;\n    background: #2563eb;\n    color: #ffffff;\n    text-decoration: none;\n    font-weight: 600;\n  }\n  .btn:hover {\n    background: #1d4ed8;\n  }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <img src=\"https://picsum.photos/seed/card/640/360\" alt=\"Abstract landscape with soft colors\">\n    <h2>Featured Project</h2>\n    <p>A clean, responsive card component with an image, heading, description, and call-to-action button.</p>\n    <a class=\"btn\" href=\"#\">Learn more</a>\n  </div>\n</body>\n</html>",
+      "id": "html5",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     }
+    ]
+   },
+   "levels": []
+  },
+  "prose": {
+   "c1": {
+    "decode_med_tok_s": 102.5,
+    "ttft_med_s": 0.179,
+    "tokens_med": 1024,
+    "auto_score": 0.55,
+    "spec": {
+     "drafts": 0,
+     "accepted": 0,
+     "requests": 0
+    },
+    "foreign_requests": -5,
+    "items": [
+     {
+      "ttft_s": 0.163,
+      "ttft_content_s": 8.911,
+      "wall_s": 10.278,
+      "completion_tokens": 1019,
+      "prompt_tokens": 35,
+      "decode_tok_s": 100.6,
+      "finish": "stop",
+      "reasoning_chars": 3374,
+      "output": "Tensor parallelism is a way to make a very large math problem fit across several computers. In a neural network, the big objects are tensors\u2014matrices and arrays of numbers. Instead of putting the whole matrix on one GPU, you slice it into pieces and give each piece to a different GPU. Every GPU does its part of the same calculation, then the GPUs talk to each other and combine their partial answers. It\u2019s like a giant multiplication table split among teammates: each person handles a section, then everyone compares notes so the final table is complete. This is different from data parallelism, where each GPU gets a different batch of examples but the same model. Tensor parallelism helps when the model itself is too big for one machine, especially for huge language models. The catch is communication: the GPUs must exchange information constantly, so it works best with fast interconnects. It can speed up training and inference, but it also adds complexity and can slow things down if the network between GPUs is weak.",
+      "id": "prose1",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.183,
+      "ttft_content_s": 9.58,
+      "wall_s": 9.58,
+      "completion_tokens": 1024,
+      "prompt_tokens": 55,
+      "decode_tok_s": 108.9,
+      "finish": "length",
+      "reasoning_chars": 4129,
+      "output": "",
+      "id": "prose2",
+      "score": 0.75,
+      "fails": [
+       "words 0 in 80-120"
+      ],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.179,
+      "ttft_content_s": 4.278,
+      "wall_s": 4.83,
+      "completion_tokens": 505,
+      "prompt_tokens": 38,
+      "decode_tok_s": 108.4,
+      "finish": "stop",
+      "reasoning_chars": 1578,
+      "output": "Subject: Re: Meeting Request\n\nHi [Name],\n\nThank you for the invitation. I\u2019m unable to attend the requested meeting, but I\u2019d be glad to connect next week. Would Tuesday at 10:00 AM or Thursday at 2:30 PM work for you? If either time is unavailable, please send a couple of options and I can confirm.\n\nBest regards,  \n[Your Name]",
+      "id": "prose3",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.183,
+      "ttft_content_s": 9.065,
+      "wall_s": 10.161,
+      "completion_tokens": 1024,
+      "prompt_tokens": 39,
+      "decode_tok_s": 102.5,
+      "finish": "length",
+      "reasoning_chars": 3805,
+      "output": "I would argue against treating synthetic prompts as the primary benchmark for language models. Synthetic prompts are convenient: they are cheap, repeatable, and easy to generate at scale. But convenience is not validity. A synthetic benchmark usually measures whether a model can answer the kind of question the benchmark designer imagined, not whether it can handle the messy, underspecified, socially loaded requests people actually make. Real prompts contain ambiguity, missing context, conflicting goals, slang, domain jargon, emotional stakes, and changing constraints. Synthetic sets often flatten these into clean tasks with obvious answers, rewarding pattern matching rather than judgment. They also invite overfitting: once a benchmark is public, models can be tuned to its style, making scores look higher without improving real capability. Synthetic prompts can also be contaminated or duplicated across datasets, so apparent gains",
+      "id": "prose4",
+      "score": 0.0,
+      "fails": [
+       "words 135 in 150-200"
+      ],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.175,
+      "ttft_content_s": 11.729,
+      "wall_s": 11.729,
+      "completion_tokens": 1024,
+      "prompt_tokens": 48,
+      "decode_tok_s": 88.5,
+      "finish": "length",
+      "reasoning_chars": 4291,
+      "output": "",
+      "id": "prose5",
+      "score": 0.0,
+      "fails": [
+       "words 0 in 100-150"
+      ],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     }
+    ]
+   },
+   "levels": []
+  },
+  "narrative": {
+   "c1": {
+    "decode_med_tok_s": 88.5,
+    "ttft_med_s": 0.172,
+    "tokens_med": 1024,
+    "auto_score": 0.333,
+    "spec": {
+     "drafts": 0,
+     "accepted": 0,
+     "requests": 0
+    },
+    "foreign_requests": -5,
+    "items": [
+     {
+      "ttft_s": 0.175,
+      "ttft_content_s": 12.119,
+      "wall_s": 12.119,
+      "completion_tokens": 1024,
+      "prompt_tokens": 53,
+      "decode_tok_s": 85.7,
+      "finish": "length",
+      "reasoning_chars": 3353,
+      "output": "",
+      "id": "story1",
+      "score": 0.0,
+      "fails": [
+       "words 0 in 150-250",
+       "has lantern",
+       "has ledger",
+       "has thunder",
+       "dialogue>=2"
+      ],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.166,
+      "ttft_content_s": 8.426,
+      "wall_s": 9.8,
+      "completion_tokens": 1024,
+      "prompt_tokens": 43,
+      "decode_tok_s": 106.2,
+      "finish": "length",
+      "reasoning_chars": 2974,
+      "output": "Once, a fox named Clever wandered through a village where every animal had a talent. The owl knew the stars, the badger knew the roots, and the goat knew the rhythm of the market. Clever knew only one thing: how to listen.\n\nOne morning, the villagers argued over a dry riverbed. The frogs said it was their home; the ducks said it was a path; the shepherd said it was a shortcut. Clever listened to each side, then asked a simple question: what would the river need to return? The frogs admitted they needed clean water. The ducks admitted they needed a safe crossing. The shepherd admitted he needed a path that did not trample the banks.\n\nTogether, they built a small dam, a gravel crossing, and a fenced walkway. The river returned, not as a victory for one voice, but as a shared gift. Clever was proud, yet he",
+      "id": "story2",
+      "score": 0.6666666666666666,
+      "fails": [
+       "has Moral:"
+      ],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.178,
+      "ttft_content_s": 12.467,
+      "wall_s": 12.467,
+      "completion_tokens": 1024,
+      "prompt_tokens": 54,
+      "decode_tok_s": 83.2,
+      "finish": "length",
+      "reasoning_chars": 3265,
+      "output": "",
+      "id": "story3",
+      "score": 0.0,
+      "fails": [
+       "words 0 in 200-300",
+       "dialogue>=6"
+      ],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.169,
+      "ttft_content_s": 11.123,
+      "wall_s": 11.123,
+      "completion_tokens": 1024,
+      "prompt_tokens": 44,
+      "decode_tok_s": 93.4,
+      "finish": "length",
+      "reasoning_chars": 3610,
+      "output": "",
+      "id": "story4",
+      "score": 0.0,
+      "fails": [
+       "words 0 in 100-150",
+       "has you"
+      ],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.172,
+      "ttft_content_s": 7.066,
+      "wall_s": 9.081,
+      "completion_tokens": 789,
+      "prompt_tokens": 43,
+      "decode_tok_s": 88.5,
+      "finish": "stop",
+      "reasoning_chars": 1694,
+      "output": "Blip was a shiny little robot with a quick heart and a faster mouth. When he heard a squeak, he zoomed. When he saw a puddle, he splashed. When someone said, \u201cWait,\u201d Blip\u2019s gears clicked like they were itching to jump ahead.\n\nOne morning, Blip visited the park. A turtle named Tiny was crossing the path, slow as a sundial. Blip wanted to help, so he beeped, \u201cHurry up!\u201d The turtle wobbled. Blip beeped louder, \u201cFaster!\u201d Tiny dipped his head and slid into a leaf pile. Blip felt his red light blink, and his little arms felt heavy. He remembered the sign: \u201cBe patient.\u201d He tried to wait. His feet wanted to bounce. His antenna wanted to wiggle. He took one slow breath, then another.\n\nAt last, Tiny crawled out, dusty but smiling. Blip did not beep. He stood still and watched. \u201cYou did it,\u201d he said softly. Tiny nodded. Blip learned that waiting is not doing nothing. Waiting is a kind of helping. From then on, Blip waited for buses, for bread to rise, for friends to finish their sentences. He still moved fast, but now he moved with care.",
+      "id": "story5",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     }
+    ]
+   },
+   "levels": []
+  },
+  "summary": {
+   "c1": {
+    "decode_med_tok_s": 97.5,
+    "ttft_med_s": 0.231,
+    "tokens_med": 463,
+    "auto_score": 0.8,
+    "spec": {
+     "drafts": 0,
+     "accepted": 0,
+     "requests": 0
+    },
+    "foreign_requests": -5,
+    "items": [
+     {
+      "ttft_s": 0.242,
+      "ttft_content_s": 5.604,
+      "wall_s": 6.768,
+      "completion_tokens": 625,
+      "prompt_tokens": 398,
+      "decode_tok_s": 95.6,
+      "finish": "stop",
+      "reasoning_chars": 2054,
+      "output": "- Speculative decoding accelerates generation by having a small, cheap draft model propose several tokens that a large target model verifies in one forward pass, keeping only matches and replacing the first mismatch, so greedy output and random-sampling distribution are unchanged.\n- Its speedup depends on average accepted tokens per verification and the relative cost of verifying several tokens versus one; on memory-bound GPUs, checking eight tokens costs little more than one, so acceptance of three or four can more than double decode speed, provided drafting is much cheaper than a target step.\n- Acceptance is higher for predictable code, structured data and lists, lower for open-ended prose, and intermediate for math explanations, while larger batches make verification less nearly free and shrink the benefit; block-diffusion drafters predict whole blocks and may use multiple candidates plus a selector to raise accepted tokens.",
+      "id": "sum1",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.231,
+      "ttft_content_s": 8.013,
+      "wall_s": 8.37,
+      "completion_tokens": 1024,
+      "prompt_tokens": 397,
+      "decode_tok_s": 125.7,
+      "finish": "length",
+      "reasoning_chars": 3902,
+      "output": "Speculative decoding speeds generation: a small draft model proposes several tokens, and the large target verifies them in one pass. Matching guesses are kept; the first mismatch is replaced by the target\u2019s token, preserving greedy output and sampling distribution. Gains depend on",
+      "id": "sum2",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.248,
+      "ttft_content_s": 3.721,
+      "wall_s": 4.368,
+      "completion_tokens": 359,
+      "prompt_tokens": 396,
+      "decode_tok_s": 86.9,
+      "finish": "stop",
+      "reasoning_chars": 1189,
+      "output": "Acceptance means a draft token is kept when it matches what the target model would have produced, with the first mismatch replaced by the target\u2019s token, and the speed gain grows with the average number of accepted tokens per verification step. Acceptance is higher for predictable text such as code, structured data and lists, lower for open-ended prose, intermediate for math explanations, and is reduced by large batches/busy GPUs, while better or block-diffusion drafters with candidate selection can increase it.",
+      "id": "sum3",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.218,
+      "ttft_content_s": 2.262,
+      "wall_s": 3.869,
+      "completion_tokens": 357,
+      "prompt_tokens": 266,
+      "decode_tok_s": 97.5,
+      "finish": "stop",
+      "reasoning_chars": 825,
+      "output": "- Receiving: Three deliveries per week (Mon/Wed/Fri) are checked against purchase orders; staff count boxes, scan pairs, flag missing/extra sizes, and photograph damaged boxes for vendor return within 48 hours.\n- Releases: Release pairs are tagged on arrival and held in the back room until release morning; the store and online sales open at 10 a.m., and any pairs left after the first week move to the regular sales floor.\n- Reconciliation: Sunday night, system and shelf counts are compared style by style; differences larger than two pairs trigger a Monday recount before the first delivery, and the report goes to the buying team for reorder/markdown planning\u2014scanning every pair at receiving cut recounts by a third last quarter.",
+      "id": "sum4",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.218,
+      "ttft_content_s": 4.22,
+      "wall_s": 4.89,
+      "completion_tokens": 463,
+      "prompt_tokens": 263,
+      "decode_tok_s": 98.9,
+      "finish": "stop",
+      "reasoning_chars": 1279,
+      "output": "Downtown store: 3 deliveries/week (Mon/Wed/Fri), every box/pair checked vs PO; damaged boxes photographed for vendor return in 48h. Release pairs tagged, held back room, open 10am release day; leftovers move to floor after week. Sunday reconciliation; >2-pair diff triggers Monday recount; report guides reorders/markdowns. Scanning pairs cut recounts by a third.",
+      "id": "sum5",
+      "score": 0.0,
+      "fails": [
+       "chars 363<=280"
+      ],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     }
+    ]
+   },
+   "levels": []
+  },
+  "counting": {
+   "c1": {
+    "decode_med_tok_s": 150.8,
+    "ttft_med_s": 0.157,
+    "tokens_med": 929,
+    "auto_score": 0.6,
+    "spec": {
+     "drafts": 0,
+     "accepted": 0,
+     "requests": 0
+    },
+    "foreign_requests": -5,
+    "items": [
+     {
+      "ttft_s": 0.157,
+      "ttft_content_s": 4.494,
+      "wall_s": 6.003,
+      "completion_tokens": 1024,
+      "prompt_tokens": 39,
+      "decode_tok_s": 175.0,
+      "finish": "length",
+      "reasoning_chars": 1495,
+      "output": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155",
+      "id": "count1",
+      "score": 0.0,
+      "fails": [
+       "sequence mismatch (155 numbers)"
+      ],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.14,
+      "ttft_content_s": 4.179,
+      "wall_s": 5.664,
+      "completion_tokens": 823,
+      "prompt_tokens": 32,
+      "decode_tok_s": 148.8,
+      "finish": "stop",
+      "reasoning_chars": 1265,
+      "output": "150\n149\n148\n147\n146\n145\n144\n143\n142\n141\n140\n139\n138\n137\n136\n135\n134\n133\n132\n131\n130\n129\n128\n127\n126\n125\n124\n123\n122\n121\n120\n119\n118\n117\n116\n115\n114\n113\n112\n111\n110\n109\n108\n107\n106\n105\n104\n103\n102\n101\n100\n99\n98\n97\n96\n95\n94\n93\n92\n91\n90\n89\n88\n87\n86\n85\n84\n83\n82\n81\n80\n79\n78\n77\n76\n75\n74\n73\n72\n71\n70\n69\n68\n67\n66\n65\n64\n63\n62\n61\n60\n59\n58\n57\n56\n55\n54\n53\n52\n51\n50\n49\n48\n47\n46\n45\n44\n43\n42\n41\n40\n39\n38\n37\n36\n35\n34\n33\n32\n31\n30\n29\n28\n27\n26\n25\n24\n23\n22\n21\n20\n19\n18\n17\n16\n15\n14\n13\n12\n11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1",
+      "id": "count2",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.145,
+      "ttft_content_s": 4.256,
+      "wall_s": 6.297,
+      "completion_tokens": 929,
+      "prompt_tokens": 32,
+      "decode_tok_s": 150.8,
+      "finish": "stop",
+      "reasoning_chars": 1201,
+      "output": "2 4 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 42 44 46 48 50 52 54 56 58 60 62 64 66 68 70 72 74 76 78 80 82 84 86 88 90 92 94 96 98 100 102 104 106 108 110 112 114 116 118 120 122 124 126 128 130 132 134 136 138 140 142 144 146 148 150 152 154 156 158 160 162 164 166 168 170 172 174 176 178 180 182 184 186 188 190 192 194 196 198 200 202 204 206 208 210 212 214 216 218 220 222 224 226 228 230 232 234 236 238 240 242 244 246 248 250 252 254 256 258 260 262 264 266 268 270 272 274 276 278 280 282 284 286 288 290 292 294 296 298 300 302 304 306 308 310 312 314 316 318 320 322 324 326 328 330 332 334 336 338 340 342 344 346 348 350 352 354 356 358 360 362 364 366 368 370 372 374 376 378 380 382 384 386 388 390 392 394 396 398 400",
+      "id": "count3",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.157,
+      "ttft_content_s": 7.472,
+      "wall_s": 7.472,
+      "completion_tokens": 1024,
+      "prompt_tokens": 35,
+      "decode_tok_s": 139.8,
+      "finish": "length",
+      "reasoning_chars": 1845,
+      "output": "",
+      "id": "count4",
+      "score": 0.0,
+      "fails": [
+       "sequence mismatch (0 numbers)"
+      ],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     },
+     {
+      "ttft_s": 0.166,
+      "ttft_content_s": 3.73,
+      "wall_s": 5.238,
+      "completion_tokens": 811,
+      "prompt_tokens": 35,
+      "decode_tok_s": 159.7,
+      "finish": "stop",
+      "reasoning_chars": 1221,
+      "output": "101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250",
+      "id": "count5",
+      "score": 1.0,
+      "fails": [],
+      "spec": {
+       "drafts": 0,
+       "accepted": 0,
+       "requests": 0
+      }
+     }
+    ]
+   },
+   "levels": []
+  }
+ }
+}

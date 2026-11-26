@@ -1,0 +1,32 @@
+== 2026-11-26T16:22:06+01:00 speedbench full
+kindling-boxA: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 58.28, "geomean_tok_s": 57.98, "aggregate_tok_s": 56.1, "median_ttft_ms": 173.6, "truncated_frac": 0.918, "reasoning_token_frac": 0.0, "reasoning_char_frac": 0.757, "median_step_ms": 51.84, "median_tokens_per_step": 3.036, "steps_source": "metrics", "median_accept_rate": 0.296, "median_draft_per_step": 7.0, "median_step_ms_server": 51.088}, "sentinel": {"n": 4, "identical_text": 4, "drift_pct_identical": 0.096, "drift_pct_all": 0.096}}
+wrote $BENCH_ROOT/results/kindling-boxA/speedbench.json (6.2 min)
+== 2026-11-26T16:28:18+01:00 thinking load
+{"label": "kindling-boxA-c1", "started": "2026-11-26T16:28:18+01:00", "concurrency": 1, "requests": 3, "failed": 0, "max_tokens": 2048, "temperature": 0.8, "effort": "high", "wall_s": 111.0, "completion_tokens": 6144, "aggregate_tok_s": 55.4, "per_request_decode_tok_s_median": 56.3, "ttft_median_s": 0.21, "length_finishes": 3}
+{"label": "kindling-boxA-c8", "started": "2026-11-26T16:30:10+01:00", "concurrency": 8, "requests": 16, "failed": 0, "max_tokens": 4096, "temperature": 0.8, "effort": "high", "wall_s": 407.96, "completion_tokens": 57639, "aggregate_tok_s": 141.3, "per_request_decode_tok_s_median": 19.9, "ttft_median_s": 1.88, "length_finishes": 13}
+== 2026-11-26T16:36:57+01:00 decode table
+prose      c8  aggregate   139.8 tok/s  per-stream   38.9  ttft 7.124 s  failed 0
+code       c1  aggregate    None tok/s  per-stream   None  ttft None s  failed 3
+code       c8  aggregate     9.6 tok/s  per-stream  447.9  ttft 10.969 s  failed 15
+wrote $BENCH_ROOT/results/kindling-boxA/decode.json
+| prompt type | c1 | c8 |
+|---|---:|---:|
+| prose | 1201.2 | 139.8 (38.9) |
+| code | None | 9.6 (447.9) |
+== 2026-11-26T16:38:41+01:00 longctx
+32K      32703.0  11.231     2911.9      11.217       0.0       33.4 [29.2, 38.1]        -         -
+128K     130927.0 65.3       2005.0      65.309       0.0       16.7 [13.0, 21.4]        -         -
+wrote $BENCH_ROOT/results/kindling-boxA/longctx.json (8.0 min)
+== 2026-11-26T16:46:39+01:00 needle
+needle 128K                  PASS  {"prompt_tokens": 128023, "seconds": 66.4, "expected": "JUNIPER-COBALT-2002", "answer": "JUNIPER-COBALT-2002"}
+1 / 1 passed
+== 2026-11-26T16:47:45+01:00 quality guard
+kindling-boxA-guard: {"failed": 0, "valid_decode": 30, "ALL": {"n": 30, "median_tok_s": 58.37, "geomean_tok_s": 59.46, "aggregate_tok_s": 57.42, "median_ttft_ms": 174.2, "truncated_frac": 0.967, "reasoning_token_frac": 0.0, "reasoning_char_frac": 0.828, "median_step_ms": 50.27, "median_tokens_per_step": 3.053, "steps_source": "stream"}, "sentinel": {"n": 2, "identical_text": 2, "drift_pct_identical": 0.503, "drift_pct_all": 0.503}}
+kindling-boxA-guard: quality guard 30/30 passed
+wrote $BENCH_ROOT/results/kindling-boxA/guard.json (2.2 min)
+== 2026-11-26T16:49:54+01:00 quality inkqc
+[inkqc kindling-boxA seed 1] 288/295 {'gsm8k': [196, 200], 'qeval': [72, 75], 'lc': [20, 20]} in 1101.7 s; length 2, failed 0
+[inkqc kindling-boxA seed 2] 285/295 {'gsm8k': [196, 200], 'qeval': [69, 75], 'lc': [20, 20]} in 1078.7 s; length 4, failed 0
+[inkqc kindling-boxA seed 3] 288/295 {'gsm8k': [197, 200], 'qeval': [71, 75], 'lc': [20, 20]} in 1095.2 s; length 3, failed 0
+== 2026-11-26T17:44:30+01:00 done
+worst MemAvailable: 2026-11-26T17:29:46+01:00	8.19

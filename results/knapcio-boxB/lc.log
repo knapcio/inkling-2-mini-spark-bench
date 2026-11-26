@@ -1,0 +1,6 @@
+knapcio-boxB  longctx: 3.275 chars/token (tokenize)
+context  tokens   TTFT cold  prefill t/s TTFT cached  cached    decode tok/s [CI]        step ms   tok/step
+8K       8159.0   1.426      5721.6      0.25         None      -                        -         -
+32K      32702.0  6.162      5307.0      0.266        None      70.2 [52.5, 93.8]        -         -
+128K     130920.0 33.903     3861.6      17.078       None      49.2 [32.1, 75.4]        -         -
+wrote $BENCH_ROOT/results/knapcio-boxB/longctx.json (3.2 min)

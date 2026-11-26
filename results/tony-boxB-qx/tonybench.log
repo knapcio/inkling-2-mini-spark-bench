@@ -1,0 +1,49 @@
+  [tony-boxB-qx] c1 code1   score=1.00 ttft 0.21s decode  104.9 tok/s   281 tok AL 6.109
+  [tony-boxB-qx] c1 code2   score=1.00 ttft 0.22s decode   84.0 tok/s   897 tok AL 5.045
+  [tony-boxB-qx] c1 code3   score=1.00 ttft 0.19s decode   94.6 tok/s   237 tok AL 5.512
+  [tony-boxB-qx] c1 code4   score=1.00 ttft 0.23s decode   85.2 tok/s   222 tok AL 5.045
+  [tony-boxB-qx] c1 code5   score=1.00 ttft 0.18s decode  113.5 tok/s   409 tok AL 6.705
+  [tony-boxB-qx] coding    c1: decode 94.6 tok/s, AL 5.503, auto 1.0
+  [tony-boxB-qx] c1 math1   score=1.00 ttft 0.19s decode   92.0 tok/s   424 tok AL 5.367
+  [tony-boxB-qx] c1 math2   score=1.00 ttft 0.22s decode   81.3 tok/s   224 tok AL 4.667
+  [tony-boxB-qx] c1 math3   score=1.00 ttft 0.23s decode   76.1 tok/s   361 tok AL 4.525
+  [tony-boxB-qx] c1 math4   score=1.00 ttft 0.23s decode   72.5 tok/s   315 tok AL 4.257
+  [tony-boxB-qx] c1 math5   score=1.00 ttft 0.21s decode   93.9 tok/s   284 tok AL 5.259
+  [tony-boxB-qx] math      c1: decode 81.3 tok/s, AL 4.803, auto 1.0
+  [tony-boxB-qx] c1 json1   score=1.00 ttft 0.23s decode   86.5 tok/s   223 tok AL 5.068
+  [tony-boxB-qx] c1 json2   score=1.00 ttft 0.22s decode  111.2 tok/s   189 tok AL 6.552
+  [tony-boxB-qx] c1 json3   score=1.00 ttft 0.23s decode   64.5 tok/s   104 tok AL 3.714
+  [tony-boxB-qx] c1 json4   score=1.00 ttft 0.24s decode  103.6 tok/s   158 tok AL 6.154
+  [tony-boxB-qx] c1 json5   score=1.00 ttft 0.23s decode   90.2 tok/s   142 tok AL 5.296
+  [tony-boxB-qx] json      c1: decode 90.2 tok/s, AL 5.325, auto 1.0
+  [tony-boxB-qx] c1 html1   score=1.00 ttft 0.21s decode   92.0 tok/s   594 tok AL 5.613
+  [tony-boxB-qx] c1 html2   score=1.00 ttft 0.23s decode  112.3 tok/s   417 tok AL 6.726
+  [tony-boxB-qx] c1 html3   score=1.00 ttft 0.23s decode   82.7 tok/s   354 tok AL 5.057
+  [tony-boxB-qx] c1 html4   score=1.00 ttft 0.23s decode   81.4 tok/s   342 tok AL 4.886
+  [tony-boxB-qx] c1 html5   score=0.30 ttft 0.22s decode   67.6 tok/s  1024 tok AL 4.092 fails: imgx1; h2x1; px1; a>=1; a[class=btn]; img[alt]; balanced
+  [tony-boxB-qx] html      c1: decode 82.7 tok/s, AL 4.894, auto 0.86
+  [tony-boxB-qx] c1 prose1  score=1.00 ttft 0.19s decode   73.0 tok/s   972 tok AL 4.339
+  [tony-boxB-qx] c1 prose2  score=0.75 ttft 0.22s decode   84.1 tok/s  1024 tok AL 5.015 fails: words 0 in 80-120
+  [tony-boxB-qx] c1 prose3  score=1.00 ttft 0.20s decode   63.8 tok/s   281 tok AL 3.784
+  [tony-boxB-qx] c1 prose4  score=0.00 ttft 0.21s decode   69.3 tok/s  1024 tok AL 4.084 fails: words 0 in 150-200
+  [tony-boxB-qx] c1 prose5  score=0.00 ttft 0.18s decode   72.4 tok/s  1024 tok AL 4.339 fails: words 0 in 100-150
+  [tony-boxB-qx] prose     c1: decode 72.4 tok/s, AL 4.373, auto 0.55
+  [tony-boxB-qx] c1 story1  score=0.00 ttft 0.20s decode   71.1 tok/s  1024 tok AL 4.274 fails: words 0 in 150-250; has lantern; has ledger; has thunder; di
+  [tony-boxB-qx] c1 story2  score=1.00 ttft 0.17s decode   78.6 tok/s   943 tok AL 4.673
+  [tony-boxB-qx] c1 story3  score=0.00 ttft 0.21s decode   60.1 tok/s  1024 tok AL 3.724 fails: words 40 in 200-300; dialogue>=6
+  [tony-boxB-qx] c1 story4  score=0.50 ttft 0.22s decode   71.2 tok/s  1024 tok AL 4.285 fails: words 77 in 100-150
+  [tony-boxB-qx] c1 story5  score=0.00 ttft 0.21s decode   60.5 tok/s  1024 tok AL 3.658 fails: words 0 in 150-250; paragraphs=3
+  [tony-boxB-qx] narrative c1: decode 71.1 tok/s, AL 4.079, auto 0.3
+  [tony-boxB-qx] c1 sum1    score=1.00 ttft 0.30s decode   71.2 tok/s   484 tok AL 4.246
+  [tony-boxB-qx] c1 sum2    score=0.00 ttft 0.30s decode   85.4 tok/s  1024 tok AL 5.177 fails: words 0 in 20-80; paragraphs=1
+  [tony-boxB-qx] c1 sum3    score=1.00 ttft 0.31s decode   67.9 tok/s   317 tok AL 4.064
+  [tony-boxB-qx] c1 sum4    score=1.00 ttft 0.28s decode   77.1 tok/s   442 tok AL 4.753
+  [tony-boxB-qx] c1 sum5    score=0.00 ttft 0.28s decode   75.0 tok/s   464 tok AL 4.594 fails: chars 361<=280
+  [tony-boxB-qx] summary   c1: decode 75.0 tok/s, AL 4.678, auto 0.6
+  [tony-boxB-qx] c1 count1  score=0.00 ttft 0.19s decode  135.6 tok/s  1024 tok AL 7.146 fails: sequence mismatch (150 numbers)
+  [tony-boxB-qx] c1 count2  score=1.00 ttft 0.18s decode  118.3 tok/s   761 tok AL 6.187
+  [tony-boxB-qx] c1 count3  score=1.00 ttft 0.20s decode  130.6 tok/s   894 tok AL 6.78
+  [tony-boxB-qx] c1 count4  score=0.00 ttft 0.20s decode  117.5 tok/s  1024 tok AL 6.613 fails: sequence mismatch (0 numbers)
+  [tony-boxB-qx] c1 count5  score=1.00 ttft 0.19s decode  130.4 tok/s   685 tok AL 6.792
+  [tony-boxB-qx] counting  c1: decode 130.4 tok/s, AL 6.711, auto 0.6
+[tony-boxB-qx] -> $BENCH_ROOT/results/tony-boxB-qx/tonybench/bench_tony-boxB-qx.json

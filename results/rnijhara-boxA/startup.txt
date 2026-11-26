@@ -1,0 +1,8 @@
+recipe rnijhara label rnijhara-boxA host box-A start 2026-11-26T13:59:55+01:00
+pre MemAvailable 117 GiB
+0 %, 208 MHz, 3003 MHz, 53
+ready_s 369
+MemAvailable:   27412044 kB
+image sha256:efac853b46811ccb760545b7b29e7119bdf907537ccf6e863fac3011fe8b98de lmsysorg/sglang@sha256:efac853b46811ccb760545b7b29e7119bdf907537ccf6e863fac3011fe8b98de
+end 2026-11-26T15:05:04+01:00 post-containers: [none of this recipe] MemAvailable 117.3 GiB
+DONE

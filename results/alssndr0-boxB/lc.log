@@ -1,0 +1,6 @@
+alssndr0-boxB  longctx: 3.275 chars/token (tokenize)
+context  tokens   TTFT cold  prefill t/s TTFT cached  cached    decode tok/s [CI]        step ms   tok/step
+8K       8160.0   2.444      3338.8      0.996        None      -                        -         -
+32K      32703.0  7.59       4308.7      0.212        None      65.7 [45.4, 95.0]        -         -
+128K     130922.0 40.249     3252.8      39.681       None      40.2 [29.3, 55.1]        -         -
+wrote $BENCH_ROOT/results/alssndr0-boxB/longctx.json (4.5 min)

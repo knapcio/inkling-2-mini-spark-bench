@@ -1,0 +1,11 @@
+prose      c1  aggregate    42.5 tok/s  per-stream   44.4  ttft 0.169 s  failed 0
+prose      c8  aggregate   152.2 tok/s  per-stream   20.2  ttft 0.32 s  failed 0
+prose      c24 aggregate   291.2 tok/s  per-stream   13.0  ttft 0.632 s  failed 0
+code       c1  aggregate    53.0 tok/s  per-stream   54.4  ttft 0.186 s  failed 0
+code       c8  aggregate   159.7 tok/s  per-stream   21.6  ttft 0.452 s  failed 0
+code       c24 aggregate   310.4 tok/s  per-stream   14.7  ttft 0.88 s  failed 0
+wrote $BENCH_ROOT/results/rnijhara-boxA/decode.json
+| prompt type | c1 | c8 | c24 |
+|---|---:|---:|---:|
+| prose | 44.4 | 152.2 (20.2) | 291.2 (13.0) |
+| code | 54.4 | 159.7 (21.6) | 310.4 (14.7) |

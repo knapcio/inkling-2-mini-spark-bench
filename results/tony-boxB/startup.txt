@@ -1,0 +1,8 @@
+recipe tony label tony-boxB host box-B start 2026-11-26T12:57:32+01:00
+pre MemAvailable 117 GiB
+0 %, 208 MHz, 3003 MHz, 56
+ready_s 377
+MemAvailable:   23822068 kB
+image sha256:c2dc759f5984f69c1e2418c6af7c26eb756f5ed2a8934c768ae1253645d1449e vllm/vllm-openai@sha256:c2dc759f5984f69c1e2418c6af7c26eb756f5ed2a8934c768ae1253645d1449e
+end 2026-11-26T13:40:48+01:00 post-containers: [none of this recipe] MemAvailable 117.5 GiB
+DONE

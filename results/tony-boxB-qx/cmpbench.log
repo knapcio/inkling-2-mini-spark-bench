@@ -1,0 +1,26 @@
+== 2026-11-26T16:10:31+01:00 quality inkqc
+[inkqc tony-boxB-qx seed 1] 283/295 {'gsm8k': [194, 200], 'qeval': [69, 75], 'lc': [20, 20]} in 422.4 s; length 3, failed 0
+[inkqc tony-boxB-qx seed 2] 283/295 {'gsm8k': [196, 200], 'qeval': [67, 75], 'lc': [20, 20]} in 255.8 s; length 5, failed 0
+[inkqc tony-boxB-qx seed 3] 288/295 {'gsm8k': [197, 200], 'qeval': [71, 75], 'lc': [20, 20]} in 248.2 s; length 3, failed 0
+== 2026-11-26T16:25:58+01:00 cross-harness
+template {'none': 726, 'low': 590, 'high': 1437}
+top {'none': 726, 'low': 590, 'high': 1437}
+  [tony-boxB-qx] c1 story5  score=0.00 ttft 0.21s decode   60.5 tok/s  1024 tok AL 3.658 fails: words 0 in 150-250; paragraphs=3
+  [tony-boxB-qx] narrative c1: decode 71.1 tok/s, AL 4.079, auto 0.3
+  [tony-boxB-qx] c1 sum1    score=1.00 ttft 0.30s decode   71.2 tok/s   484 tok AL 4.246
+  [tony-boxB-qx] c1 sum2    score=0.00 ttft 0.30s decode   85.4 tok/s  1024 tok AL 5.177 fails: words 0 in 20-80; paragraphs=1
+  [tony-boxB-qx] c1 sum3    score=1.00 ttft 0.31s decode   67.9 tok/s   317 tok AL 4.064
+  [tony-boxB-qx] c1 sum4    score=1.00 ttft 0.28s decode   77.1 tok/s   442 tok AL 4.753
+  [tony-boxB-qx] c1 sum5    score=0.00 ttft 0.28s decode   75.0 tok/s   464 tok AL 4.594 fails: chars 361<=280
+  [tony-boxB-qx] summary   c1: decode 75.0 tok/s, AL 4.678, auto 0.6
+  [tony-boxB-qx] c1 count1  score=0.00 ttft 0.19s decode  135.6 tok/s  1024 tok AL 7.146 fails: sequence mismatch (150 numbers)
+  [tony-boxB-qx] c1 count2  score=1.00 ttft 0.18s decode  118.3 tok/s   761 tok AL 6.187
+  [tony-boxB-qx] c1 count3  score=1.00 ttft 0.20s decode  130.6 tok/s   894 tok AL 6.78
+  [tony-boxB-qx] c1 count4  score=0.00 ttft 0.20s decode  117.5 tok/s  1024 tok AL 6.613 fails: sequence mismatch (0 numbers)
+  [tony-boxB-qx] c1 count5  score=1.00 ttft 0.19s decode  130.4 tok/s   685 tok AL 6.792
+  [tony-boxB-qx] counting  c1: decode 130.4 tok/s, AL 6.711, auto 0.6
+[tony-boxB-qx] -> $BENCH_ROOT/results/tony-boxB-qx/tonybench/bench_tony-boxB-qx.json
+tony-boxB-qx-warm2: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 48.76, "geomean_tok_s": 51.68, "aggregate_tok_s": 49.89, "median_ttft_ms": 165.9, "truncated_frac": 0.89, "reasoning_token_frac": 0.676, "reasoning_char_frac": 0.75, "median_step_ms": 60.97, "median_tokens_per_step": 2.972, "steps_source": "metrics", "median_accept_rate": 0.2837, "median_draft_per_step": 7.0, "median_step_ms_server": 60.263}, "sentinel": {"n": 4, "identical_text": 4, "drift_pct_identical": -0.015, "drift_pct_all": -0.015}}
+wrote $BENCH_ROOT/results/tony-boxB-qx/speedbench-warm2.json (7.0 min)
+== 2026-11-26T16:39:11+01:00 done
+worst MemAvailable: 2026-11-26T16:13:00+01:00	18.64

@@ -1,0 +1,6 @@
+stock-boxB  longctx: 3.275 chars/token (tokenize)
+context  tokens   TTFT cold  prefill t/s TTFT cached  cached    decode tok/s [CI]        step ms   tok/step
+8K       8159.0   2.376      3433.9      0.285        None      -                        -         -
+32K      32702.0  10.126     3229.5      0.273        None      48.1 [28.5, 81.1]        -         -
+128K     130920.0 53.953     2426.6      27.04        None      36.4 [28.0, 47.3]        -         -
+wrote $BENCH_ROOT/results/stock-boxB/longctx.json (5.0 min)

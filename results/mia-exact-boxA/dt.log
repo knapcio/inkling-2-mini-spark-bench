@@ -1,0 +1,9 @@
+prose      c1  aggregate    47.5 tok/s  per-stream   50.1  ttft 0.16 s  failed 0
+prose      c8  aggregate   149.2 tok/s  per-stream   20.7  ttft 0.61 s  failed 0
+code       c1  aggregate    53.7 tok/s  per-stream   54.0  ttft 0.161 s  failed 0
+code       c8  aggregate   151.9 tok/s  per-stream   22.1  ttft 0.635 s  failed 0
+wrote $BENCH_ROOT/results/mia-exact-boxA/decode.json
+| prompt type | c1 | c8 |
+|---|---:|---:|
+| prose | 50.1 | 149.2 (20.7) |
+| code | 54.0 | 151.9 (22.1) |

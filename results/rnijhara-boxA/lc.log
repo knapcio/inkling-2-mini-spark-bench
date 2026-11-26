@@ -1,0 +1,6 @@
+rnijhara-boxA  longctx: 3.275 chars/token (tokenize)
+context  tokens   TTFT cold  prefill t/s TTFT cached  cached    decode tok/s [CI]        step ms   tok/step
+8K       8159.0   2.446      3335.7      0.24         None      -                        -         -
+32K      32702.0  10.485     3118.9      0.207        None      55.5 [41.6, 74.0]        -         -
+128K     130920.0 55.315     2366.8      27.643       None      39.9 [36.3, 43.8]        -         -
+wrote $BENCH_ROOT/results/rnijhara-boxA/longctx.json (4.9 min)

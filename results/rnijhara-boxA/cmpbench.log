@@ -1,0 +1,35 @@
+== 2026-11-26T14:06:04+01:00 speedbench full
+rnijhara-boxA: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 51.13, "geomean_tok_s": 51.18, "aggregate_tok_s": 49.62, "median_ttft_ms": 162.8, "truncated_frac": 0.932, "reasoning_token_frac": 0.655, "reasoning_char_frac": 0.715, "median_step_ms": 42.3, "median_tokens_per_step": 2.198, "steps_source": "response", "median_accept_rate": 0.3994, "median_draft_per_step": 3.0}, "sentinel": {"n": 4, "identical_text": 4, "drift_pct_identical": -0.329, "drift_pct_all": -0.329}}
+wrote $BENCH_ROOT/results/rnijhara-boxA/speedbench.json (6.9 min)
+== 2026-11-26T14:12:55+01:00 thinking load
+{"label": "rnijhara-boxA-c1", "started": "2026-11-26T14:12:55+01:00", "concurrency": 1, "requests": 3, "failed": 0, "max_tokens": 2048, "temperature": 0.8, "effort": "high", "wall_s": 78.97, "completion_tokens": 4799, "aggregate_tok_s": 60.8, "per_request_decode_tok_s_median": 62.5, "ttft_median_s": 0.21, "length_finishes": 2}
+{"label": "rnijhara-boxA-c8", "started": "2026-11-26T14:14:15+01:00", "concurrency": 8, "requests": 16, "failed": 0, "max_tokens": 4096, "temperature": 0.8, "effort": "high", "wall_s": 270.91, "completion_tokens": 56050, "aggregate_tok_s": 206.9, "per_request_decode_tok_s_median": 30.5, "ttft_median_s": 0.92, "length_finishes": 13}
+{"label": "rnijhara-boxA-c24", "started": "2026-11-26T14:18:45+01:00", "concurrency": 24, "requests": 48, "failed": 0, "max_tokens": 4096, "temperature": 0.8, "effort": "high", "wall_s": 459.84, "completion_tokens": 170365, "aggregate_tok_s": 370.5, "per_request_decode_tok_s_median": 17.9, "ttft_median_s": 0.73, "length_finishes": 38}
+== 2026-11-26T14:26:25+01:00 decode table
+code       c1  aggregate    53.0 tok/s  per-stream   54.4  ttft 0.186 s  failed 0
+code       c8  aggregate   159.7 tok/s  per-stream   21.6  ttft 0.452 s  failed 0
+code       c24 aggregate   310.4 tok/s  per-stream   14.7  ttft 0.88 s  failed 0
+wrote $BENCH_ROOT/results/rnijhara-boxA/decode.json
+| prompt type | c1 | c8 | c24 |
+|---|---:|---:|---:|
+| prose | 44.4 | 152.2 (20.2) | 291.2 (13.0) |
+| code | 54.4 | 159.7 (21.6) | 310.4 (14.7) |
+== 2026-11-26T14:29:34+01:00 longctx
+32K      32702.0  10.485     3118.9      0.207        None      55.5 [41.6, 74.0]        -         -
+128K     130920.0 55.315     2366.8      27.643       None      39.9 [36.3, 43.8]        -         -
+wrote $BENCH_ROOT/results/rnijhara-boxA/longctx.json (4.9 min)
+== 2026-11-26T14:34:31+01:00 needle
+needle 128K                  PASS  {"prompt_tokens": 128023, "seconds": 54.9, "expected": "JUNIPER-COBALT-2002", "answer": "JUNIPER-COBALT-2002"}
+1 / 1 passed
+needle 240K                  PASS  {"prompt_tokens": 240104, "seconds": 133.3, "expected": "WILLOW-FALCON-3624", "answer": "WILLOW-FALCON-3624"}
+1 / 1 passed
+== 2026-11-26T14:37:39+01:00 quality guard
+rnijhara-boxA-guard: {"failed": 0, "valid_decode": 30, "ALL": {"n": 30, "median_tok_s": 49.88, "geomean_tok_s": 51.34, "aggregate_tok_s": 49.94, "median_ttft_ms": 164.4, "truncated_frac": 0.967, "reasoning_token_frac": 0.776, "reasoning_char_frac": 0.828, "median_step_ms": 41.97, "median_tokens_per_step": 2.109, "steps_source": "stream"}, "sentinel": {"n": 2, "identical_text": 2, "drift_pct_identical": 0.317, "drift_pct_all": 0.317}}
+rnijhara-boxA-guard: quality guard 30/30 passed
+wrote $BENCH_ROOT/results/rnijhara-boxA/guard.json (2.4 min)
+== 2026-11-26T14:40:05+01:00 quality inkqc
+[inkqc rnijhara-boxA seed 1] 284/295 {'gsm8k': [196, 200], 'qeval': [68, 75], 'lc': [20, 20]} in 497.9 s; length 3, failed 0
+[inkqc rnijhara-boxA seed 2] 288/295 {'gsm8k': [198, 200], 'qeval': [70, 75], 'lc': [20, 20]} in 489.3 s; length 4, failed 0
+[inkqc rnijhara-boxA seed 3] 284/295 {'gsm8k': [195, 200], 'qeval': [69, 75], 'lc': [20, 20]} in 505.5 s; length 5, failed 0
+== 2026-11-26T15:04:58+01:00 done
+worst MemAvailable: 2026-11-26T14:47:33+01:00	24.72

@@ -1,0 +1,57 @@
+  [mia-boxB-qx] c1 code1   score=1.00 ttft 0.07s decode   89.4 tok/s   292 tok AL -
+  [mia-boxB-qx] c1 code2   score=1.00 ttft 0.19s decode  109.5 tok/s   613 tok AL -
+  [mia-boxB-qx] c1 code3   score=1.00 ttft 0.17s decode  108.0 tok/s   239 tok AL -
+  [mia-boxB-qx] c1 code4   score=1.00 ttft 0.21s decode   89.2 tok/s   247 tok AL -
+  [mia-boxB-qx] c1 code5   score=1.00 ttft 0.15s decode   97.2 tok/s   593 tok AL -
+  !! -5 foreign request(s) during coding c1
+  [mia-boxB-qx] coding    c1: decode 97.2 tok/s, AL None, auto 1.0
+  [mia-boxB-qx] c1 math1   score=1.00 ttft 0.18s decode  110.5 tok/s   454 tok AL -
+  [mia-boxB-qx] c1 math2   score=1.00 ttft 0.18s decode   94.1 tok/s   269 tok AL -
+  [mia-boxB-qx] c1 math3   score=1.00 ttft 0.19s decode   90.7 tok/s   418 tok AL -
+  [mia-boxB-qx] c1 math4   score=1.00 ttft 0.19s decode  103.3 tok/s   278 tok AL -
+  [mia-boxB-qx] c1 math5   score=1.00 ttft 0.17s decode  109.2 tok/s   337 tok AL -
+  !! -5 foreign request(s) during math c1
+  [mia-boxB-qx] math      c1: decode 103.3 tok/s, AL None, auto 1.0
+  [mia-boxB-qx] c1 json1   score=1.00 ttft 0.20s decode   90.4 tok/s   218 tok AL -
+  [mia-boxB-qx] c1 json2   score=1.00 ttft 0.18s decode  123.6 tok/s   189 tok AL -
+  [mia-boxB-qx] c1 json3   score=1.00 ttft 0.17s decode  107.0 tok/s   166 tok AL -
+  [mia-boxB-qx] c1 json4   score=1.00 ttft 0.19s decode  106.7 tok/s   161 tok AL -
+  [mia-boxB-qx] c1 json5   score=1.00 ttft 0.19s decode  120.5 tok/s   128 tok AL -
+  !! -5 foreign request(s) during json c1
+  [mia-boxB-qx] json      c1: decode 107.0 tok/s, AL None, auto 1.0
+  [mia-boxB-qx] c1 html1   score=1.00 ttft 0.18s decode   92.2 tok/s   364 tok AL -
+  [mia-boxB-qx] c1 html2   score=1.00 ttft 0.19s decode  121.2 tok/s   421 tok AL -
+  [mia-boxB-qx] c1 html3   score=1.00 ttft 0.18s decode   98.5 tok/s   416 tok AL -
+  [mia-boxB-qx] c1 html4   score=1.00 ttft 0.19s decode   98.5 tok/s   362 tok AL -
+  [mia-boxB-qx] c1 html5   score=1.00 ttft 0.17s decode   95.0 tok/s   707 tok AL -
+  !! -5 foreign request(s) during html c1
+  [mia-boxB-qx] html      c1: decode 98.5 tok/s, AL None, auto 1.0
+  [mia-boxB-qx] c1 prose1  score=0.00 ttft 0.15s decode   84.9 tok/s  1024 tok AL - fails: words 0 in 120-180
+  [mia-boxB-qx] c1 prose2  score=0.75 ttft 0.17s decode  100.5 tok/s  1024 tok AL - fails: words 0 in 80-120
+  [mia-boxB-qx] c1 prose3  score=1.00 ttft 0.14s decode   94.7 tok/s   584 tok AL -
+  [mia-boxB-qx] c1 prose4  score=0.00 ttft 0.15s decode   77.6 tok/s   856 tok AL - fails: words 254 in 150-200
+  [mia-boxB-qx] c1 prose5  score=0.00 ttft 0.16s decode   82.1 tok/s  1024 tok AL - fails: words 0 in 100-150
+  !! -5 foreign request(s) during prose c1
+  [mia-boxB-qx] prose     c1: decode 84.9 tok/s, AL None, auto 0.35
+  [mia-boxB-qx] c1 story1  score=0.80 ttft 0.16s decode   62.3 tok/s   791 tok AL - fails: words 271 in 150-250
+  [mia-boxB-qx] c1 story2  score=0.33 ttft 0.15s decode   87.7 tok/s  1024 tok AL - fails: words 94 in 120-200; has Moral:
+  [mia-boxB-qx] c1 story3  score=0.00 ttft 0.17s decode   73.6 tok/s  1024 tok AL - fails: words 0 in 200-300; dialogue>=6
+  [mia-boxB-qx] c1 story4  score=0.00 ttft 0.15s decode   96.4 tok/s  1024 tok AL - fails: words 0 in 100-150; has you
+  [mia-boxB-qx] c1 story5  score=0.50 ttft 0.15s decode   92.2 tok/s  1024 tok AL - fails: words 143 in 150-250
+  !! -5 foreign request(s) during narrative c1
+  [mia-boxB-qx] narrative c1: decode 87.7 tok/s, AL None, auto 0.327
+  [mia-boxB-qx] c1 sum1    score=1.00 ttft 0.27s decode   80.5 tok/s   474 tok AL -
+  [mia-boxB-qx] c1 sum2    score=0.00 ttft 0.26s decode  109.4 tok/s  1024 tok AL - fails: words 0 in 20-80; paragraphs=1
+  [mia-boxB-qx] c1 sum3    score=1.00 ttft 0.26s decode   78.7 tok/s   318 tok AL -
+  [mia-boxB-qx] c1 sum4    score=1.00 ttft 0.25s decode   76.0 tok/s   393 tok AL -
+  [mia-boxB-qx] c1 sum5    score=0.00 ttft 0.24s decode   93.8 tok/s   539 tok AL - fails: chars 333<=280
+  !! -5 foreign request(s) during summary c1
+  [mia-boxB-qx] summary   c1: decode 80.5 tok/s, AL None, auto 0.6
+  [mia-boxB-qx] c1 count1  score=0.00 ttft 0.15s decode  162.2 tok/s  1024 tok AL - fails: sequence mismatch (159 numbers)
+  [mia-boxB-qx] c1 count2  score=1.00 ttft 0.14s decode  144.1 tok/s   724 tok AL -
+  [mia-boxB-qx] c1 count3  score=1.00 ttft 0.14s decode  144.9 tok/s   910 tok AL -
+  [mia-boxB-qx] c1 count4  score=1.00 ttft 0.14s decode  129.7 tok/s   812 tok AL -
+  [mia-boxB-qx] c1 count5  score=1.00 ttft 0.14s decode  158.1 tok/s   691 tok AL -
+  !! -5 foreign request(s) during counting c1
+  [mia-boxB-qx] counting  c1: decode 144.9 tok/s, AL None, auto 0.8
+[mia-boxB-qx] -> $BENCH_ROOT/results/mia-boxB-qx/tonybench/bench_mia-boxB-qx.json

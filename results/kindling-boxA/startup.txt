@@ -1,0 +1,8 @@
+recipe kindling label kindling-boxA host box-A start 2026-11-26T16:21:51+01:00
+pre MemAvailable 117 GiB
+0 %, 208 MHz, 3003 MHz, 52
+ready_s 15
+MemAvailable:   11167188 kB
+image sha256:63465222330e8b938da2a5b6543912e2ddcd0fbb280b932eb5e7485df16b991c ghcr.io/kindlingai/gr8@sha256:63465222330e8b938da2a5b6543912e2ddcd0fbb280b932eb5e7485df16b991c
+end 2026-11-26T17:44:33+01:00 post-containers: [none of this recipe] MemAvailable 117.3 GiB
+DONE

@@ -1,0 +1,6 @@
+maxrio-boxA  longctx: 3.275 chars/token (tokenize)
+context  tokens   TTFT cold  prefill t/s TTFT cached  cached    decode tok/s [CI]        step ms   tok/step
+8K       8160.0   9.057      901.0       0.326        7936.0    -                        -         -
+32K      32703.0  37.792     865.3       0.235        32640.0   51.2 [43.9, 59.7]        -         -
+128K     130922.0 168.196    778.4       84.422       65280.0   43.3 [34.6, 54.2]        -         -
+wrote $BENCH_ROOT/results/maxrio-boxA/longctx.json (13.6 min)

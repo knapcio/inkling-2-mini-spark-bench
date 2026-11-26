@@ -1,0 +1,3 @@
+[inkqc tony-boxB-qx seed 1] 283/295 {'gsm8k': [194, 200], 'qeval': [69, 75], 'lc': [20, 20]} in 422.4 s; length 3, failed 0
+[inkqc tony-boxB-qx seed 2] 283/295 {'gsm8k': [196, 200], 'qeval': [67, 75], 'lc': [20, 20]} in 255.8 s; length 5, failed 0
+[inkqc tony-boxB-qx seed 3] 288/295 {'gsm8k': [197, 200], 'qeval': [71, 75], 'lc': [20, 20]} in 248.2 s; length 3, failed 0

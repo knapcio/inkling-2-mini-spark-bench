@@ -1,0 +1,31 @@
+== 2026-11-26T13:03:49+01:00 speedbench full
+tony-boxB: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 48.77, "geomean_tok_s": 51.5, "aggregate_tok_s": 49.72, "median_ttft_ms": 176.0, "truncated_frac": 0.89, "reasoning_token_frac": 0.676, "reasoning_char_frac": 0.75, "median_step_ms": 61.09, "median_tokens_per_step": 2.972, "steps_source": "metrics", "median_accept_rate": 0.2837, "median_draft_per_step": 7.0, "median_step_ms_server": 60.61}, "sentinel": {"n": 4, "identical_text": 4, "drift_pct_identical": -0.922, "drift_pct_all": -0.922}}
+wrote $BENCH_ROOT/results/tony-boxB/speedbench.json (7.2 min)
+== 2026-11-26T13:11:04+01:00 thinking load
+{"label": "tony-boxB-c1", "started": "2026-11-26T13:11:04+01:00", "concurrency": 1, "requests": 3, "failed": 0, "max_tokens": 2048, "temperature": 0.8, "effort": "high", "wall_s": 109.13, "completion_tokens": 6144, "aggregate_tok_s": 56.3, "per_request_decode_tok_s_median": 57.7, "ttft_median_s": 0.26, "length_finishes": 3}
+{"label": "tony-boxB-c8", "started": "2026-11-26T13:12:53+01:00", "concurrency": 8, "requests": 16, "failed": 0, "max_tokens": 4096, "temperature": 0.8, "effort": "high", "wall_s": 283.12, "completion_tokens": 53224, "aggregate_tok_s": 188.0, "per_request_decode_tok_s_median": 29.4, "ttft_median_s": 1.51, "length_finishes": 10}
+{"label": "tony-boxB-c24", "started": "2026-11-26T13:17:36+01:00", "concurrency": 24, "requests": 48, "failed": 0, "max_tokens": 4096, "temperature": 0.8, "effort": "high", "wall_s": 424.86, "completion_tokens": 163567, "aggregate_tok_s": 385.0, "per_request_decode_tok_s_median": 19.8, "ttft_median_s": 2.77, "length_finishes": 37}
+== 2026-11-26T13:24:41+01:00 decode table
+code       c1  aggregate    46.7 tok/s  per-stream   47.0  ttft 0.221 s  failed 0
+code       c8  aggregate   165.2 tok/s  per-stream   24.1  ttft 0.449 s  failed 0
+code       c24 aggregate   350.9 tok/s  per-stream   18.3  ttft 1.831 s  failed 0
+wrote $BENCH_ROOT/results/tony-boxB/decode.json
+| prompt type | c1 | c8 | c24 |
+|---|---:|---:|---:|
+| prose | 43.1 | 165.6 (23.0) | 338.1 (16.4) |
+| code | 47.0 | 165.2 (24.1) | 350.9 (18.3) |
+== 2026-11-26T13:27:37+01:00 longctx
+32K      32703.0  13.655     2394.9      0.261        None      43.0 [31.9, 57.9]        -         -
+128K     130922.0 67.279     1946.0      66.372       None      33.3 [28.1, 39.4]        -         -
+wrote $BENCH_ROOT/results/tony-boxB/longctx.json (7.2 min)
+== 2026-11-26T13:34:51+01:00 needle
+needle 128K                  PASS  {"prompt_tokens": 128023, "seconds": 64.8, "expected": "JUNIPER-COBALT-2002", "answer": "JUNIPER-COBALT-2002"}
+1 / 1 passed
+needle 240K                  PASS  {"prompt_tokens": 240104, "seconds": 150.2, "expected": "WILLOW-FALCON-3624", "answer": "WILLOW-FALCON-3624"}
+1 / 1 passed
+== 2026-11-26T13:38:26+01:00 quality guard
+tony-boxB-guard: {"failed": 0, "valid_decode": 30, "ALL": {"n": 30, "median_tok_s": 48.51, "geomean_tok_s": 53.03, "aggregate_tok_s": 51.02, "median_ttft_ms": 164.6, "truncated_frac": 0.967, "reasoning_token_frac": 0.77, "reasoning_char_frac": 0.829, "median_step_ms": 60.51, "median_tokens_per_step": 2.905, "steps_source": "stream"}, "sentinel": {"n": 2, "identical_text": 2, "drift_pct_identical": -0.195, "drift_pct_all": -0.195}}
+tony-boxB-guard: quality guard 30/30 passed
+wrote $BENCH_ROOT/results/tony-boxB/guard.json (2.2 min)
+== 2026-11-26T13:40:40+01:00 done
+worst MemAvailable: 2026-11-26T13:36:12+01:00	20.44

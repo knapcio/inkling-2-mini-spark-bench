@@ -1,0 +1,30 @@
+== 2026-11-26T12:46:09+01:00 speedbench full
+mia-boxA: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 56.15, "geomean_tok_s": 58.08, "aggregate_tok_s": 57.31, "median_ttft_ms": 69.2, "truncated_frac": 0.918, "reasoning_token_frac": 0.672, "reasoning_char_frac": 0.742, "median_step_ms": 34.95, "median_tokens_per_step": 1.889, "steps_source": "stream"}, "sentinel": {"n": 4, "identical_text": 4, "drift_pct_identical": -4.673, "drift_pct_all": -4.673}}
+wrote $BENCH_ROOT/results/mia-boxA/speedbench.json (5.9 min)
+== 2026-11-26T12:52:05+01:00 thinking load
+{"label": "mia-boxA-c1", "started": "2026-11-26T12:52:05+01:00", "concurrency": 1, "requests": 3, "failed": 0, "max_tokens": 2048, "temperature": 0.8, "effort": "high", "wall_s": 76.41, "completion_tokens": 5130, "aggregate_tok_s": 67.1, "per_request_decode_tok_s_median": 66.3, "ttft_median_s": 0.18, "length_finishes": 2}
+{"label": "mia-boxA-c8", "started": "2026-11-26T12:53:21+01:00", "concurrency": 8, "requests": 16, "failed": 0, "max_tokens": 4096, "temperature": 0.8, "effort": "high", "wall_s": 265.62, "completion_tokens": 50444, "aggregate_tok_s": 189.9, "per_request_decode_tok_s_median": 28.5, "ttft_median_s": 0.68, "length_finishes": 11}
+== 2026-11-26T12:57:47+01:00 decode table
+prose      c8  aggregate   152.8 tok/s  per-stream   23.3  ttft 0.518 s  failed 0
+code       c1  aggregate    63.4 tok/s  per-stream   65.8  ttft 0.146 s  failed 0
+code       c8  aggregate   160.6 tok/s  per-stream   22.4  ttft 0.579 s  failed 0
+wrote $BENCH_ROOT/results/mia-boxA/decode.json
+| prompt type | c1 | c8 |
+|---|---:|---:|
+| prose | 58.5 | 152.8 (23.3) |
+| code | 65.8 | 160.6 (22.4) |
+== 2026-11-26T12:59:24+01:00 longctx
+32K      32704.0  11.004     2972.0      1.61         28686.0   62.1 [53.5, 72.1]        -         -
+128K     130922.0 58.807     2226.3      30.695       63502.0   46.3 [37.0, 57.9]        -         -
+wrote $BENCH_ROOT/results/mia-boxA/longctx.json (5.3 min)
+== 2026-11-26T13:04:40+01:00 needle
+needle 128K                  PASS  {"prompt_tokens": 128023, "seconds": 58.8, "expected": "JUNIPER-COBALT-2002", "answer": "JUNIPER-COBALT-2002"}
+1 / 1 passed
+needle 240K                  PASS  {"prompt_tokens": 240104, "seconds": 140.1, "expected": "WILLOW-FALCON-3624", "answer": "WILLOW-FALCON-3624"}
+1 / 1 passed
+== 2026-11-26T13:07:59+01:00 quality guard
+mia-boxA-guard: {"failed": 0, "valid_decode": 30, "ALL": {"n": 30, "median_tok_s": 56.06, "geomean_tok_s": 57.7, "aggregate_tok_s": 57.12, "median_ttft_ms": 69.6, "truncated_frac": 0.967, "reasoning_token_frac": 0.773, "reasoning_char_frac": 0.832, "median_step_ms": 34.8, "median_tokens_per_step": 1.975, "steps_source": "stream"}, "sentinel": {"n": 2, "identical_text": 2, "drift_pct_identical": 0.652, "drift_pct_all": 0.652}}
+mia-boxA-guard: quality guard 30/30 passed
+wrote $BENCH_ROOT/results/mia-boxA/guard.json (2.1 min)
+== 2026-11-26T13:10:04+01:00 done
+worst MemAvailable: 2026-11-26T13:07:56+01:00	35.00
