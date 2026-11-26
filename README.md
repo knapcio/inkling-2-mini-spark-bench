@@ -13,7 +13,28 @@ A same-harness comparison of the public recipes for serving
 - Numbers that the authors publish from their own harnesses are in [Author-claimed numbers](#author-claimed-numbers) and are
   not mixed into the tables.
 
-## Results
+## At a glance
+
+Decode tok/s with reasoning on (speedbench full, 73 prompts, c1), aggregate thinking throughput, and the small quality
+test. Two-box rows are averaged; every column and both boxes are in [Full results](#full-results).
+
+| recipe | lossy? | all-73 c1 | prose c1 | code c1 | thinking c24 (agg) | quality /295 |
+|---|---|---:|---:|---:|---:|---:|
+| [knapcio v2.9.7](recipes/knapcio-v2.9.7.md) (author's) | no | **73.5** | **65.6** | **82.2** | **538** | 287.3 |
+| [Maxrio9 TensorFold EXL3](recipes/maxrio9-tensorfold-exl3.md) | **yes** (EXL3 4.0 bpw, FP8 KV) | 63.8 | 57.5 | 72.3 | 8 slots | 284.3 |
+| [MiaAI-Lab TensorFold](recipes/miaai-lab-tensorfold.md) defaults | **yes** (FP8 KV, FP8 attention) | 58.1 | 55.0 | 66.9 | 8 slots | 284.3 |
+| [KindlingAI gr8 EXLR8](recipes/kindlingai-gr8-exlr8.md) | **yes** (3.25 bpw re-quant) | 58.0 | 52.3 | 68.1 | 8 slots | 287.0 |
+| [Alssndr0 vLLM fastest](recipes/alssndr0-vllm-fastest.md) | **yes** (INT8 decode weights) | 53.7 | 42.8 | 66.9 | 404 | 283.7 |
+| [tonyd2wild vLLM DFlash2](recipes/tonyd2wild-vllm-dflash2.md) | no | 51.5 | 45.1 | 59.2 | 385 | 284.7 |
+| [rnijhara SGLang](recipes/rnijhara-sglang.md) | no | 51.2 | 44.6 | 58.0 | 371 | 285.3 |
+| [MiaAI-Lab TensorFold](recipes/miaai-lab-tensorfold.md) exact switches | no | 50.4 | 46.0 | 60.0 | 8 slots | 285.7 |
+| [sxuff vLLM q8](recipes/sxuff-vllm-q8.md) | no | 45.2 | 36.3 | 52.9 | 234 (8 running) | 286.7 |
+| [SGLang cookbook cell](recipes/sglang-cookbook-stock.md) (stock) | no | 39.3 | 31.6 | 46.5 | 362 | 284.3 |
+
+On tonyd2wild's own harness (reasoning off, 1,024 tokens) the same servers score higher, in the same order: knapcio 112.0,
+Mia defaults 100.5, tonyd2wild 87.2 (mean of 8 prompt types). See [Why the authors' own numbers are higher](#why-the-authors-own-numbers-are-higher).
+
+## Full results
 
 Speed metrics are single runs (they swing by a few %); quality is the mean and the min-max of three runs. Definitions are
 in [METHOD.md](METHOD.md#harness). Recipes with 8 request slots cannot run the c24 cells.
