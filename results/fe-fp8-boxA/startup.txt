@@ -1,0 +1,8 @@
+recipe fe label fe-fp8-boxA host box-A start 2026-11-27T19:56:51+01:00
+pre MemAvailable 117 GiB
+0 %, 208 MHz, 3003 MHz, 52
+ready_s 15
+MemAvailable:   66067120 kB
+image sha256:7d2f6a8c2071d911524f95061a0db363e24d27aa51ec831fcccf9e76eb72bc92 nvidia/cuda@sha256:7d2f6a8c2071d911524f95061a0db363e24d27aa51ec831fcccf9e76eb72bc92
+end 2026-11-27T20:47:49+01:00 post-containers: [] MemAvailable 117.6 GiB
+DONE-all

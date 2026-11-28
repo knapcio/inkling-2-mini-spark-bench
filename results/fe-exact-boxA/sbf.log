@@ -1,0 +1,2 @@
+fe-exact-boxA: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 73.96, "geomean_tok_s": 76.77, "aggregate_tok_s": 74.81, "median_ttft_ms": 54.2, "truncated_frac": 0.918, "reasoning_char_frac": 0.715, "median_step_ms": 38.47, "median_tokens_per_step": 2.802, "steps_source": "stream"}, "sentinel": {"n": 4, "identical_text": 4, "drift_pct_identical": 0.006, "drift_pct_all": 0.006}}
+wrote $BENCH_ROOT/results/fe-exact-boxA/speedbench.json (4.6 min)

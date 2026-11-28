@@ -1,0 +1,2 @@
+miaink-default-boxA: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 56.27, "geomean_tok_s": 58.6, "aggregate_tok_s": 57.71, "median_ttft_ms": 68.8, "truncated_frac": 0.932, "reasoning_token_frac": 0.677, "reasoning_char_frac": 0.742, "median_step_ms": 33.88, "median_tokens_per_step": 1.861, "steps_source": "stream"}, "sentinel": {"n": 4, "identical_text": 4, "drift_pct_identical": -0.354, "drift_pct_all": -0.354}}
+wrote $BENCH_ROOT/results/miaink-default-boxA/speedbench.json (5.9 min)

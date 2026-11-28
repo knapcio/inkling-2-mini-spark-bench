@@ -1,0 +1,11 @@
+prose      c1  aggregate    62.4 tok/s  per-stream   66.1  ttft 0.172 s  failed 0
+prose      c8  aggregate   153.9 tok/s  per-stream   21.8  ttft 0.783 s  failed 0
+prose      c24 aggregate   312.9 tok/s  per-stream   15.0  ttft 1.987 s  failed 0
+code       c1  aggregate    68.6 tok/s  per-stream   73.9  ttft 0.175 s  failed 0
+code       c8  aggregate   159.3 tok/s  per-stream   23.0  ttft 0.86 s  failed 0
+code       c24 aggregate   316.8 tok/s  per-stream   16.2  ttft 0.869 s  failed 0
+wrote $BENCH_ROOT/results/fe-exact-boxA/decode.json
+| prompt type | c1 | c8 | c24 |
+|---|---:|---:|---:|
+| prose | 66.1 | 153.9 (21.8) | 312.9 (15.0) |
+| code | 73.9 | 159.3 (23.0) | 316.8 (16.2) |

@@ -1,0 +1,128 @@
+[
+ {
+  "field": "template",
+  "effort": "none",
+  "prompt": 0,
+  "completion_tokens": 127,
+  "reasoning_chars": 307
+ },
+ {
+  "field": "template",
+  "effort": "none",
+  "prompt": 1,
+  "completion_tokens": 204,
+  "reasoning_chars": 304
+ },
+ {
+  "field": "template",
+  "effort": "none",
+  "prompt": 2,
+  "completion_tokens": 229,
+  "reasoning_chars": 747
+ },
+ {
+  "field": "template",
+  "effort": "low",
+  "prompt": 0,
+  "completion_tokens": 214,
+  "reasoning_chars": 365
+ },
+ {
+  "field": "template",
+  "effort": "low",
+  "prompt": 1,
+  "completion_tokens": 192,
+  "reasoning_chars": 301
+ },
+ {
+  "field": "template",
+  "effort": "low",
+  "prompt": 2,
+  "completion_tokens": 247,
+  "reasoning_chars": 768
+ },
+ {
+  "field": "template",
+  "effort": "high",
+  "prompt": 0,
+  "completion_tokens": 285,
+  "reasoning_chars": 470
+ },
+ {
+  "field": "template",
+  "effort": "high",
+  "prompt": 1,
+  "completion_tokens": 1079,
+  "reasoning_chars": 2193
+ },
+ {
+  "field": "template",
+  "effort": "high",
+  "prompt": 2,
+  "completion_tokens": 227,
+  "reasoning_chars": 747
+ },
+ {
+  "field": "top",
+  "effort": "none",
+  "prompt": 0,
+  "completion_tokens": 127,
+  "reasoning_chars": 307
+ },
+ {
+  "field": "top",
+  "effort": "none",
+  "prompt": 1,
+  "completion_tokens": 204,
+  "reasoning_chars": 304
+ },
+ {
+  "field": "top",
+  "effort": "none",
+  "prompt": 2,
+  "completion_tokens": 229,
+  "reasoning_chars": 747
+ },
+ {
+  "field": "top",
+  "effort": "low",
+  "prompt": 0,
+  "completion_tokens": 214,
+  "reasoning_chars": 365
+ },
+ {
+  "field": "top",
+  "effort": "low",
+  "prompt": 1,
+  "completion_tokens": 192,
+  "reasoning_chars": 301
+ },
+ {
+  "field": "top",
+  "effort": "low",
+  "prompt": 2,
+  "completion_tokens": 247,
+  "reasoning_chars": 768
+ },
+ {
+  "field": "top",
+  "effort": "high",
+  "prompt": 0,
+  "completion_tokens": 285,
+  "reasoning_chars": 470
+ },
+ {
+  "field": "top",
+  "effort": "high",
+  "prompt": 1,
+  "completion_tokens": 1079,
+  "reasoning_chars": 2193
+ },
+ {
+  "field": "top",
+  "effort": "high",
+  "prompt": 2,
+  "completion_tokens": 227,
+  "reasoning_chars": 747
+ }
+]

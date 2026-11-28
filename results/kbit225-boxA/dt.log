@@ -1,0 +1,9 @@
+prose      c1  aggregate    76.7 tok/s  per-stream  116.8  ttft 1.253 s  failed 0
+prose      c8  aggregate   187.6 tok/s  per-stream   49.8  ttft 5.603 s  failed 0
+code       c1  aggregate    None tok/s  per-stream   None  ttft None s  failed 3
+code       c8  aggregate    11.8 tok/s  per-stream   55.7  ttft 4.913 s  failed 15
+wrote $BENCH_ROOT/results/kbit225-boxA/decode.json
+| prompt type | c1 | c8 |
+|---|---:|---:|
+| prose | 116.8 | 187.6 (49.8) |
+| code | None | 11.8 (55.7) |

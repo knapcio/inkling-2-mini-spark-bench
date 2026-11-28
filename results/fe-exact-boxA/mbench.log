@@ -1,0 +1,35 @@
+== 2026-11-27T20:48:08+01:00 speedbench full
+fe-exact-boxA: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 73.96, "geomean_tok_s": 76.77, "aggregate_tok_s": 74.81, "median_ttft_ms": 54.2, "truncated_frac": 0.918, "reasoning_char_frac": 0.715, "median_step_ms": 38.47, "median_tokens_per_step": 2.802, "steps_source": "stream"}, "sentinel": {"n": 4, "identical_text": 4, "drift_pct_identical": 0.006, "drift_pct_all": 0.006}}
+wrote $BENCH_ROOT/results/fe-exact-boxA/speedbench.json (4.6 min)
+== 2026-11-27T20:52:45+01:00 thinking load
+{"label": "fe-exact-boxA-c1", "started": "2026-11-27T20:52:45+01:00", "concurrency": 1, "requests": 3, "failed": 0, "max_tokens": 2048, "temperature": 0.8, "effort": "high", "wall_s": 83.44, "completion_tokens": 6144, "aggregate_tok_s": 73.6, "per_request_decode_tok_s_median": 75.6, "ttft_median_s": 0.2, "length_finishes": 3}
+{"label": "fe-exact-boxA-c8", "started": "2026-11-27T20:54:09+01:00", "concurrency": 8, "requests": 16, "failed": 0, "max_tokens": 4096, "temperature": 0.8, "effort": "high", "wall_s": 297.84, "completion_tokens": 56771, "aggregate_tok_s": 190.6, "per_request_decode_tok_s_median": 28.6, "ttft_median_s": 1.02, "length_finishes": 12}
+{"label": "fe-exact-boxA-c24", "started": "2026-11-27T20:59:07+01:00", "concurrency": 24, "requests": 48, "failed": 0, "max_tokens": 4096, "temperature": 0.8, "effort": "high", "wall_s": 451.14, "completion_tokens": 166760, "aggregate_tok_s": 369.6, "per_request_decode_tok_s_median": 19.0, "ttft_median_s": 1.48, "length_finishes": 37}
+== 2026-11-27T21:06:38+01:00 decode table
+code       c1  aggregate    68.6 tok/s  per-stream   73.9  ttft 0.175 s  failed 0
+code       c8  aggregate   159.3 tok/s  per-stream   23.0  ttft 0.86 s  failed 0
+code       c24 aggregate   316.8 tok/s  per-stream   16.2  ttft 0.869 s  failed 0
+wrote $BENCH_ROOT/results/fe-exact-boxA/decode.json
+| prompt type | c1 | c8 | c24 |
+|---|---:|---:|---:|
+| prose | 66.1 | 153.9 (21.8) | 312.9 (15.0) |
+| code | 73.9 | 159.3 (23.0) | 316.8 (16.2) |
+== 2026-11-27T21:09:27+01:00 longctx
+32K      37081.0  9.446      3925.6      9.47         0.0       68.3 [40.3, 115.9]       -         -
+128K     147600.0 51.796     2849.6      51.582       0.0       43.8 [35.7, 53.6]        -         -
+wrote $BENCH_ROOT/results/fe-exact-boxA/longctx.json (5.8 min)
+== 2026-11-27T21:15:17+01:00 needle
+needle 128K                  PASS  {"prompt_tokens": 128023, "seconds": 43.5, "expected": "JUNIPER-COBALT-2002", "answer": "JUNIPER-COBALT-2002"}
+1 / 1 passed
+needle 240K                  PASS  {"prompt_tokens": 240104, "seconds": 110.6, "expected": "WILLOW-FALCON-3624", "answer": "WILLOW-FALCON-3624"}
+1 / 1 passed
+== 2026-11-27T21:17:52+01:00 quality guard
+fe-exact-boxA-guard: {"failed": 0, "valid_decode": 30, "ALL": {"n": 30, "median_tok_s": 74.76, "geomean_tok_s": 79.48, "aggregate_tok_s": 77.5, "median_ttft_ms": 54.4, "truncated_frac": 0.967, "reasoning_char_frac": 0.851, "median_step_ms": 37.95, "median_tokens_per_step": 2.839, "steps_source": "stream"}, "sentinel": {"n": 2, "identical_text": 2, "drift_pct_identical": -0.061, "drift_pct_all": -0.061}}
+fe-exact-boxA-guard: quality guard 30/30 passed
+wrote $BENCH_ROOT/results/fe-exact-boxA/guard.json (1.6 min)
+== 2026-11-27T21:19:30+01:00 quality inkqc
+[inkqc fe-exact-boxA seed 1] 288/295 {'gsm8k': [196, 200], 'qeval': [72, 75], 'lc': [20, 20]} in 484.3 s; length 2, failed 0
+[inkqc fe-exact-boxA seed 2] 286/295 {'gsm8k': [196, 200], 'qeval': [70, 75], 'lc': [20, 20]} in 466.7 s; length 4, failed 0
+[inkqc fe-exact-boxA seed 3] 286/295 {'gsm8k': [197, 200], 'qeval': [69, 75], 'lc': [20, 20]} in 508.3 s; length 4, failed 0
+== 2026-11-27T21:43:50+01:00 done
+worst MemAvailable: 2026-11-27T21:40:02+01:00	38.04

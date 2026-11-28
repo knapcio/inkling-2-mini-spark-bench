@@ -1,0 +1,6 @@
+fe-fp8-boxA  longctx: 3.275 chars/token (chat usage)
+context  tokens   TTFT cold  prefill t/s TTFT cached  cached    decode tok/s [CI]        step ms   tok/step
+8K       9188.0   1.969      4666.3      1.969        0.0       -                        -         -
+32K      37082.0  7.984      4644.5      7.998        0.0       81.6 [53.1, 125.4]       -         -
+128K     147600.0 39.12      3773.0      39.077       0.0       58.8 [48.1, 71.8]        -         -
+wrote $BENCH_ROOT/results/fe-fp8-boxA/longctx.json (4.5 min)

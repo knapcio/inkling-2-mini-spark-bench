@@ -1,0 +1,3 @@
+[inkqc miaink-default-boxA seed 1] 287/295 {'gsm8k': [195, 200], 'qeval': [72, 75], 'lc': [20, 20]} in 768.1 s; length 2, failed 0
+[inkqc miaink-default-boxA seed 2] 290/295 {'gsm8k': [197, 200], 'qeval': [73, 75], 'lc': [20, 20]} in 763.0 s; length 2, failed 0
+[inkqc miaink-default-boxA seed 3] 289/295 {'gsm8k': [197, 200], 'qeval': [72, 75], 'lc': [20, 20]} in 750.7 s; length 1, failed 0

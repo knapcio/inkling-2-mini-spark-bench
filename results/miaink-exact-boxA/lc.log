@@ -1,0 +1,6 @@
+miaink-exact-boxA  longctx: 3.275 chars/token (tokenize)
+context  tokens   TTFT cold  prefill t/s TTFT cached  cached    decode tok/s [CI]        step ms   tok/step
+8K       8159.0   2.513      3246.7      2.516        14.0      -                        -         -
+32K      32702.0  10.465     3124.9      6.636        12302.0   48.8 [47.1, 50.6]        -         -
+128K     130920.0 49.55      2642.2      49.482       14.0      37.4 [24.9, 56.1]        -         -
+wrote $BENCH_ROOT/results/miaink-exact-boxA/longctx.json (5.7 min)

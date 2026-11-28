@@ -1,0 +1,2 @@
+miaink-exact-boxA: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 48.82, "geomean_tok_s": 51.86, "aggregate_tok_s": 50.94, "median_ttft_ms": 76.7, "truncated_frac": 0.959, "reasoning_token_frac": 0.647, "reasoning_char_frac": 0.715, "median_step_ms": 37.45, "median_tokens_per_step": 1.875, "steps_source": "stream"}, "sentinel": {"n": 4, "identical_text": 4, "drift_pct_identical": -4.261, "drift_pct_all": -4.261}}
+wrote $BENCH_ROOT/results/miaink-exact-boxA/speedbench.json (6.7 min)

@@ -7,15 +7,21 @@ rows = {r["label"]: r for r in json.load(open(os.path.join(base, "summary.json")
 
 # speed label, quality label, recipe (link), engine, weights, KV, LOSSY (why), max concurrency, KV pool, max context
 META = [
-    ("knapcio-boxB", "knapcio-boxA-q", "[knapcio v2.9.7](recipes/knapcio-v2.9.7.md) (author's)", "SGLang + overlays, DFlash2",
+    ("kbit225-boxA", "kbit225-boxA", "[KindlingAI gr8 bit225 fast](recipes/kindlingai-gr8-bit225.md)", "gr8, DFlash",
+     "EXLR8 2.25 bpw re-quant", "not stated", "**yes**: 2.25 bpw re-quantised weights, MXFP8 dense / LM head", "8", "1,179,648", 147456),
+    ("fe-fp8-boxA", "fe-fp8-boxA", "[Frankengine TP=1 FP8](recipes/frankengine-fp8.md)", "Frankengine, DFlash2 / DSpark",
+     "official + FP8 dense / NVFP4 head copies", "FP8", "**yes**: FP8 KV + dense, NVFP4 head", "32 (32K per slot; 262K solo)", "unknown", 262144),
+    ("fe-exact-boxA", "fe-exact-boxA", "[Frankengine TP=1 exact](recipes/frankengine-exact.md)", "Frankengine, DFlash2 / DSpark",
+     "official, PICO12 + CERT_HEAD", "BF16", "no", "32 (32K per slot; 262K solo)", "unknown", 262144),
+    ("knapcio-boxB", "knapcio-boxA-q", "[knapcio v2.9.8](recipes/knapcio-v2.9.8.md) (author's)", "SGLang + overlays, DFlash2",
      "official", "packed 12-bit global KV, bit-exact", "no", "48", "2,338,048", 262144),
-    ("knapcio-boxA", "knapcio-boxA-q", "[knapcio v2.9.7](recipes/knapcio-v2.9.7.md) (author's), 2nd box", "same", "official", "same", "no",
+    ("knapcio-boxA", "knapcio-boxA-q", "[knapcio v2.9.8](recipes/knapcio-v2.9.8.md) (author's), 2nd box", "same", "official", "same", "no",
      "48", "2,338,048", 262144),
-    ("mia-boxA", "mia-boxB-qx", "[MiaAI-Lab TensorFold](recipes/miaai-lab-tensorfold.md) defaults", "TensorFold, DFlash2",
-     "official", "FP8", "**yes**: FP8 KV, FP8 attention projections, FP4 / MXFP8 prefill activations", "8 (rejects above)",
-     "8 x 262,144 + 20 GiB prompt cache", 262144),
-    ("mia-exact-boxA", "mia-exact-boxA", "[MiaAI-Lab TensorFold](recipes/miaai-lab-tensorfold.md) exact switches",
-     "TensorFold, DFlash2", "official", "BF16", "no", "8 (rejects above)", "8 x 262,144 + 7.6 GiB prompt cache", 262144),
+    ("miaink-default-boxA", "miaink-default-boxA", "[MiaAI-Lab TensorFold](recipes/miaai-lab-tensorfold.md) defaults", "TensorFold, DFlash2",
+     "official", "FP8", "**yes**: FP8 KV, FP8 attention projections and prompt attention, FP4 / MXFP8 prefill activations",
+     "8", "unknown", 262144),
+    ("miaink-exact-boxA", "miaink-exact-boxA", "[MiaAI-Lab TensorFold exact](recipes/miaai-lab-tensorfold-exact.md)",
+     "TensorFold, DFlash2", "official", "BF16", "no", "4", "unknown", 262144),
     ("tony-boxB", "tony-boxB-qx", "[tonyd2wild vLLM DFlash2](recipes/tonyd2wild-vllm-dflash2.md)", "vLLM, DFlash2", "official",
      "BF16", "no", "vLLM default (>= 24)", "1,514,439", 262144),
     ("sxuff-boxB", "sxuff-boxB", "[sxuff vLLM q8](recipes/sxuff-vllm-q8.md)", "vLLM, DSpark (INT8 draft copies)", "official",
@@ -65,7 +71,7 @@ for lab, ql, name, eng, w, kv, lossy, mc, pool, ctx in META:
     pf = " / ".join(f(r.get(k), 0) for k in ("pf_8k", "pf_32k", "pf_128k"))
     print(f"| {name} | {box} | {eng} | {w} | {kv} | {lossy} | {f(r.get('sb_ALL'), 2)} | {f(r.get('sb_prose'), 2)} | "
           f"{f(r.get('sb_code'), 2)} | {f(r.get('think_c1_med'))} | {f(r.get('think_c8_agg'))} | "
-          f"{f(r.get('think_c24_agg')) if r.get('think_c24_agg') else 'n/a (8 slots)'} | {mc} | {pf} | "
+          f"{f(r.get('think_c24_agg')) if r.get('think_c24_agg') else ('n/a (4 slots)' if lab == 'miaink-exact-boxA' else 'n/a (8 slots)')} | {mc} | {pf} | "
           f"{f(r.get('ttft_cached_32k'), 2)} | {ctx:,}, {needles(r)} | {POOLS.get(pool, pool)} | {f(r.get('ready_s'), 0)} | "
           f"{f(r.get('mem_worst_gib'), 1)} | {q(rows.get(ql))} |")
 
@@ -82,7 +88,7 @@ for lab, ql, name, *_ in META:
     box = "A" if lab.endswith("boxA") else "B"
     pr = " / ".join(f(r.get(f"dt_prose_c{c}")) for c in (1, 8, 24))
     co = " / ".join(f(r.get(f"dt_code_c{c}")) for c in (1, 8, 24))
-    if lab.startswith("kindling"):
+    if lab.startswith(("kindling", "kbit225")):
         pr = co = "n/a (see notes)"
     print(f"| {name} | {box} | {pr} | {co} | {f(r.get('dec_32k'))} / {f(r.get('dec_128k'))} | {f(r.get('sb_tps'), 2)} | "
           f"{f(r.get('think_c24_med'))} | {q(qr, 'q_gsm8k')} | {q(qr, 'q_qeval')} | {q(qr, 'q_lc')} | {r.get('guard', '-')} |")

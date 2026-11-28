@@ -1,0 +1,2 @@
+fe-fp8-boxA: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 81.05, "geomean_tok_s": 85.32, "aggregate_tok_s": 83.14, "median_ttft_ms": 49.9, "truncated_frac": 0.945, "reasoning_char_frac": 0.699, "median_step_ms": 34.37, "median_tokens_per_step": 2.833, "steps_source": "stream"}, "sentinel": {"n": 4, "identical_text": 4, "drift_pct_identical": -0.158, "drift_pct_all": -0.158}}
+wrote $BENCH_ROOT/results/fe-fp8-boxA/speedbench.json (4.2 min)

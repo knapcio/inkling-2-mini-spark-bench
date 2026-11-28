@@ -1,0 +1,8 @@
+recipe miaink label miaink-exact-boxA host box-A start 2026-11-28T00:16:13+01:00
+pre MemAvailable 117 GiB
+0 %, 208 MHz, 3003 MHz, 55
+ready_s 66
+MemAvailable:   54057344 kB
+image sha256:380464c5215fc9beb0274a7f63208e29de4827b88eddc075a91fd65d87f63c76 tensorfold-inkling2:c4-dc2ca8a
+end 2026-11-28T01:38:52+01:00 post-containers: [] MemAvailable 117.1 GiB
+DONE-all

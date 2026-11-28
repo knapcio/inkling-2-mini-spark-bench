@@ -19,6 +19,10 @@ check in the README), and all raw results are in `results/`.
   After every recipe: container stopped and removed, port free.
 - The client ran on the same box as the server, over 127.0.0.1, for every recipe. Total client concurrency never exceeded 24.
 
+The 2026-11-27 update adds five runs on box A using the same client harness. Mia's runs cross midnight into
+2026-11-28 Europe/Warsaw; the result timestamps are retained. knapcio v2.9.8 reuses the v2.9.7 text measurements because
+`MM=0` leaves the text path unchanged. Historical fairness / cross-harness checks below refer to the November 26 versions.
+
 ## Harness
 
 | metric | tool and settings |
@@ -31,12 +35,13 @@ check in the README), and all raw results are in `results/`.
 | needle | `scripts/sanity.py needle`: a passphrase at 128,023 prompt tokens for every recipe; at 240,104 tokens where the recipe's per-request limit allows it |
 | startup | from the start command to the first successful 1-token chat completion; caches warm where the recipe keeps them (Mia's and the KindlingAI image builds/downloads are not included) |
 | memory | MemAvailable every 2 s from the end of start-up to the end of the quality runs; a watchdog would stop the container below 3.5 GiB (it never fired) |
-| KV pool | from the server's start-up log |
+| KV pool | explicitly stated in a saved result log; otherwise unknown. bit225: `server.log`, 1,179,648 rows |
 
 Each speed metric ran once per recipe; single runs swing by a few % (this author's recipe on box A vs box B: all-73 73.33 vs
-73.70, thinking c24 547.5 vs 528.2). Recipes with 8 request slots (Mia, KindlingAI, Maxrio9) reject or queue requests
+73.70, thinking c24 547.5 vs 528.2). Recipes with 8 request slots (Mia defaults, KindlingAI, Maxrio9) reject or queue requests
 above 8, so their concurrent cells stop at c8; sxuff's recipe runs at most 8 sequences and queues the rest, so its c24 cells
-measure 8 running streams.
+measure 8 running streams. Updated Mia exact has 4 slots; its c8 thinking / decode / quality requests queue over
+four slots (not a measured c4 run), and no c24 cell was run. Frankengine serves 32 slots at 32K or one 262K request.
 
 ## Fairness audit
 
@@ -44,7 +49,7 @@ measure 8 running streams.
 |---|---|
 | (a) reasoning effort | `scripts/effprobe.py` sent 3 fixed prompts at effort none / low / high through `chat_template_kwargs` and through the top-level OpenAI field. SGLang (this author's recipe) and vLLM (tonyd2wild) honour both fields identically (completion tokens over the 3 prompts, none / low / high: SGLang 553 / 622 / 1,726, vLLM 726 / 590 / 1,437); TensorFold (Mia) 576 / 598 / 1,745. In every speedbench run, on every engine (gr8 and the prebuilt TensorFold included), the share of reasoning characters in the output is 0.71-0.76 and the reasoning token share 0.65-0.68 where the engine reports it, so all engines reasoned at a similar effort |
 | (b) warm-up | speedbench's sentinel prompts run first and last; their speed at the end differed from the start by -5.7 % to +1.5 % (Maxrio9 +1.5 %, KindlingAI +0.1 %, this author's recipe -0.6 / +0.1 %, all others negative), so no recipe lost more than 1.5 % to a cold start. A second, warm speedbench pass on the same server gave tonyd2wild 51.68 vs 51.50, this author's recipe 73.82 vs 73.70, and Mia's defaults 57.98 (box B) vs 58.08 (box A) |
-| (c) recommended settings | every recipe ran its documented default, or its documented fastest lossless tier (tonyd2wild: `launch_dflash2.sh`). Documented faster but lossier tiers that were not run: KindlingAI `bit225` / `k2`, Alssndr0 none (`fastest` is the default and was run), Mia none (its defaults already enable its lossy speed switches). Draft settings were each recipe's own (DSpark 7 or DFlash2 7 tokens; rnijhara block 4) |
+| (c) recommended settings | every recipe ran its documented default, or its documented fastest lossless tier (tonyd2wild: `launch_dflash2.sh`). At the original November 26 audit, KindlingAI `bit225` / `k2` were not run (bit225 fast was added November 27); Alssndr0 none (`fastest` is the default and was run), Mia none (its defaults already enable its lossy speed switches). Draft settings were each recipe's own (DSpark 7 or DFlash2 7 tokens; rnijhara block 4) |
 | (d) client | loopback on the serving box for every recipe; same Python scripts; no proxy |
 
 ## Quality test
@@ -58,7 +63,7 @@ measure 8 running streams.
 - 20 long-context lookups (5 each at about 4K / 8K / 16K / 32K tokens; single and two-hop), max 1,024 tokens.
 
 Every recipe: reasoning effort low, temperature 0.6, top_p 1, the same max tokens, three runs with seeds 1, 2, 3 (each
-request's seed = 1,000,003 x run seed + item index), all 295 items in one pool at c24 (c8 for recipes with 8 slots).
+request's seed = 1,000,003 x run seed + item index), all 295 items in one pool at c24 (c8 offered load for recipes with 8 slots and the updated four-slot Mia exact profile).
 Every engine honoured the seed: between two runs of the same server, 61-75 of the 295 replies were identical.
 
 What it can and cannot show. The detection limit below is the smallest difference between two recipes' 3-run means that

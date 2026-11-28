@@ -1,0 +1,32 @@
+== 2026-11-27T21:45:46+01:00 speedbench full
+kbit225-boxA: {"failed": 0, "valid_decode": 73, "ALL": {"n": 73, "median_tok_s": 83.6, "geomean_tok_s": 86.9, "aggregate_tok_s": 85.24, "median_ttft_ms": 119.9, "truncated_frac": 0.945, "reasoning_token_frac": 0.0, "reasoning_char_frac": 0.749, "median_step_ms": 31.17, "median_tokens_per_step": 2.629, "steps_source": "metrics", "median_accept_rate": 0.5, "median_draft_per_step": 3.38, "median_step_ms_server": 31.035}, "sentinel": {"n": 4, "identical_text": 3, "drift_pct_identical": -0.116, "drift_pct_all": -1.986}}
+wrote $BENCH_ROOT/results/kbit225-boxA/speedbench.json (4.3 min)
+== 2026-11-27T21:50:03+01:00 thinking load
+{"label": "kbit225-boxA-c1", "started": "2026-11-27T21:50:03+01:00", "concurrency": 1, "requests": 3, "failed": 0, "max_tokens": 2048, "temperature": 0.8, "effort": "high", "wall_s": 81.17, "completion_tokens": 6144, "aggregate_tok_s": 75.7, "per_request_decode_tok_s_median": 74.5, "ttft_median_s": 0.16, "length_finishes": 3}
+{"label": "kbit225-boxA-c8", "started": "2026-11-27T21:51:24+01:00", "concurrency": 8, "requests": 16, "failed": 0, "max_tokens": 4096, "temperature": 0.8, "effort": "high", "wall_s": 383.58, "completion_tokens": 62041, "aggregate_tok_s": 161.7, "per_request_decode_tok_s_median": 22.1, "ttft_median_s": 1.01, "length_finishes": 14}
+== 2026-11-27T21:57:48+01:00 decode table
+prose      c8  aggregate   187.6 tok/s  per-stream   49.8  ttft 5.603 s  failed 0
+code       c1  aggregate    None tok/s  per-stream   None  ttft None s  failed 3
+code       c8  aggregate    11.8 tok/s  per-stream   55.7  ttft 4.913 s  failed 15
+wrote $BENCH_ROOT/results/kbit225-boxA/decode.json
+| prompt type | c1 | c8 |
+|---|---:|---:|
+| prose | 116.8 | 187.6 (49.8) |
+| code | None | 11.8 (55.7) |
+== 2026-11-27T21:59:03+01:00 longctx
+32K      32702.0  11.227     2912.8      11.211       0.0       49.7 [43.7, 56.5]        -         -
+128K     130926.0 65.334     2003.9      65.328       0.0       25.7 [22.7, 29.2]        -         -
+wrote $BENCH_ROOT/results/kbit225-boxA/longctx.json (7.4 min)
+== 2026-11-27T22:06:28+01:00 needle
+needle 128K                  PASS  {"prompt_tokens": 128023, "seconds": 65.4, "expected": "JUNIPER-COBALT-2002", "answer": "JUNIPER-COBALT-2002"}
+1 / 1 passed
+== 2026-11-27T22:07:33+01:00 quality guard
+kbit225-boxA-guard: {"failed": 0, "valid_decode": 30, "ALL": {"n": 30, "median_tok_s": 84.43, "geomean_tok_s": 88.19, "aggregate_tok_s": 86.38, "median_ttft_ms": 118.7, "truncated_frac": 0.967, "reasoning_token_frac": 0.0, "reasoning_char_frac": 0.834, "median_step_ms": 30.69, "median_tokens_per_step": 2.638, "steps_source": "stream"}, "sentinel": {"n": 2, "identical_text": 0, "drift_pct_identical": null, "drift_pct_all": -0.68}}
+kbit225-boxA-guard: quality guard 30/30 passed
+wrote $BENCH_ROOT/results/kbit225-boxA/guard.json (1.6 min)
+== 2026-11-27T22:09:06+01:00 quality inkqc
+[inkqc kbit225-boxA seed 1] 280/295 {'gsm8k': [193, 200], 'qeval': [67, 75], 'lc': [20, 20]} in 1171.8 s; length 7, failed 0
+[inkqc kbit225-boxA seed 2] 282/295 {'gsm8k': [195, 200], 'qeval': [67, 75], 'lc': [20, 20]} in 1176.9 s; length 8, failed 0
+[inkqc kbit225-boxA seed 3] 289/295 {'gsm8k': [198, 200], 'qeval': [71, 75], 'lc': [20, 20]} in 1135.7 s; length 5, failed 0
+== 2026-11-27T23:07:11+01:00 done
+worst MemAvailable: 2026-11-27T23:07:11+01:00	9.68

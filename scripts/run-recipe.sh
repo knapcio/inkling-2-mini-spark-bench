@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # run-recipe.sh RECIPE LABEL: start one recipe (fresh container), wait until a chat completion works, run cmpbench,
-# save logs, stop and remove the container. Recipes: knapcio stock tony sxuff rnijhara mia mia-exact alssndr0 kindling maxrio (build-mia: image only)
+# save logs, stop and remove the container. Recipes: knapcio stock tony sxuff rnijhara mia mia-exact alssndr0 kindling kbit225 fe-fp8 fe-exact maxrio (build-mia: image only)
 # Third-party repos are cloned at the pinned commits (recipes/*.md) into $BENCH_ROOT/src/<name>; the knapcio recipe into
 # $BENCH_ROOT/src/knapcio. Ports bind to 127.0.0.1 only. MODEL_DIR / DRAFT_DIR: the official weights and the DFlash2 drafter.
 set -uo pipefail
@@ -79,9 +79,9 @@ case $R in
              --tool-call-parser inkling2 --host 127.0.0.1 --port 8000; set +x; }
          down() { docker stop -t 30 inkling2-mini-sglang; docker rm -f inkling2-mini-sglang; } ;;
   mia|mia-exact) URL=http://127.0.0.1:8888; MODEL=Inkling-2-Mini; CT=inkling2-mini-tf; MAXK=262; ENG=tensorfold
-         export THINK_C=8 DT_CONC=1,8   # PARALLEL=8 slots; requests beyond the slots are rejected, not queued
+         export THINK_C=8 DT_CONC=1,8   # c8 offered load; updated exact mode serves 4 slots and queues the rest
          MENV=(HOST=127.0.0.1 MODEL_DIR=$M DRAFTER_DIR=$D MODEL_FETCH=0 DRAFTER_FETCH=0)
-         [[ $R == mia-exact ]] && MENV+=(KV_DTYPE=bf16 TF_INKLING2_ATTN_FP8=0 TF_INKLING2_PREFILL_TC=0)
+         [[ $R == mia-exact ]] && MENV+=(KV_DTYPE=bf16 PARALLEL=4 TF_INKLING2_ATTN_FP8=0 TF_INKLING2_PREFILL_TC=0 TF_INKLING2_ATTN_FP8_TC=0)
          up() { (cd $S/mia && env "${MENV[@]}" ./start.sh); }
          down() { (cd $S/mia && env "${MENV[@]}" ./stop.sh); } ;;
   alssndr0) URL=http://127.0.0.1:8000; MODEL=thinkingmachines/Inkling-2-Mini; CT=inkling; MAXK=262; ENG=vllm
@@ -129,6 +129,28 @@ case $R in
                --context \$verdict --parallel 8 --kv-cache fp8 --host 0.0.0.0 --port 8080 --name inkling-2-mini --drafter /drafter"
            set +x; }
          down() { docker stop -t 30 inkling-exl3-tf; docker rm -f inkling-exl3-tf; } ;;
+  fe-fp8|fe-exact) URL=http://127.0.0.1:8834; MODEL=inkling-2-mini; CT=frankengine-tp1; MAXK=262; ENG=frankengine
+         FEI=nvidia/cuda@sha256:7d2f6a8c2071d911524f95061a0db363e24d27aa51ec831fcccf9e76eb72bc92
+         FEENV=(); [[ $R == fe-exact ]] && FEENV=(-e DENSE_FP8=0 -e KV_FP8=0 -e HEAD_NVFP4=0 -e DENSE_PICO12=1 -e CERT_HEAD=1)
+         up() { mkdir -p $C/cache/fe-state; docker run -d --name frankengine-tp1 --restart no --gpus all --network host --ipc host \
+  --ulimit memlock=-1 -v $S/frankengine:/fe:ro -v $M:/models/Inkling-2-Mini:ro \
+  -v $D:/models/Inkling-2-Mini-DFlash2:ro -v $C/cache/fe-state:/state \
+  -e BUILD_DIR=/fe/engine/native/build-121a -e HEAD_MODEL_DIR=/models/Inkling-2-Mini -e DFLASH2_DIR=/models/Inkling-2-Mini-DFlash2 \
+  -e STATE_DIR=/state -e LOG_DIR=/state/logs -e HOST=127.0.0.1 -e PORT=8834 "${FEENV[@]}" --entrypoint bash $FEI /fe/scripts/serve_tp1.sh; }
+         down() { docker stop -t 30 frankengine-tp1; docker rm -f frankengine-tp1; } ;;
+  kbit225) URL=http://127.0.0.1:8100; MODEL=inkling-2-mini; CT=inkling-2-mini-1x-spark; MAXK=144; ENG=gr8
+         export THINK_C=8 DT_CONC=1,8
+         KM=$C/models/inkling-2-mini-exlr8-k2-k3-k4
+         up() { docker run -d --name inkling-2-mini-1x-spark --restart no --network host --pid host --gpus all \
+  --ulimit memlock=-1 --ulimit core=0 --cap-drop ALL --cap-add IPC_LOCK --security-opt no-new-privileges:true \
+  --read-only --tmpfs /tmp:size=2g,mode=1777 --oom-score-adj 1000 --init \
+  -e MODEL_DIR=/models/inkling-2-mini-exlr8-k2-k3-k4 -e WORK_DIR=/tmp/ink2-gr8 -e ENGINE_ROOT=/opt/gr8 -e PY=/usr/bin/python3 \
+  -e CAP=147456 -e SESSIONS=8 -e VARIANT=bit225 -e MTP=7 -e PREFILL=4096 -e PORT=8100 -e CHUNK=8 -e HOST=127.0.0.1 \
+  -e REASONING_EFFORT=none -e GR8_INK2_DF2_Q8=0 -e GR8_INK2_PF_MX8_MOE=2 -e GR8_INK2_MX8_DENSE=1 -e GR8_INK2_MX8_LM_HEAD=1 \
+  -e GR8_S2_ADAPT=1 -e GR8_INK2_S2_COST=14.0,2.5,2.0,0.4,0.0,0.0 \
+  -v $S/kbit225/inkling-2-mini/dgx-spark/1x/exlr8-gr8/serve.sh:/recipe/serve.sh:ro -v $KM:/models/inkling-2-mini-exlr8-k2-k3-k4:ro \
+  --entrypoint /bin/bash ghcr.io/kindlingai/gr8@sha256:63465222330e8b938da2a5b6543912e2ddcd0fbb280b932eb5e7485df16b991c /recipe/serve.sh; }
+         down() { docker stop -t 30 inkling-2-mini-1x-spark; docker rm -f inkling-2-mini-1x-spark; } ;;
   *) echo "unknown recipe $R"; exit 2 ;;
 esac
 T0=$(date +%s)

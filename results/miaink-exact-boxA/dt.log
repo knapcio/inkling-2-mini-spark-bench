@@ -1,0 +1,9 @@
+prose      c1  aggregate    48.1 tok/s  per-stream   49.0  ttft 0.154 s  failed 0
+prose      c8  aggregate   106.6 tok/s  per-stream   30.1  ttft 8.782 s  failed 0
+code       c1  aggregate    55.0 tok/s  per-stream   55.7  ttft 0.159 s  failed 0
+code       c8  aggregate   115.0 tok/s  per-stream   32.4  ttft 8.277 s  failed 0
+wrote $BENCH_ROOT/results/miaink-exact-boxA/decode.json
+| prompt type | c1 | c8 |
+|---|---:|---:|
+| prose | 49.0 | 106.6 (30.1) |
+| code | 55.7 | 115.0 (32.4) |
